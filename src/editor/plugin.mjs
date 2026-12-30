@@ -1,4 +1,14 @@
-import { EDITOR_LANGUAGES, LANGUAGE_STORAGE_KEY, resolveLanguage, dictFor, BACKGROUND_STORAGE_KEY, BACKGROUND_PRESETS, presetById, backgroundFor, DICT } from './preferences.mjs'
+import {
+  EDITOR_LANGUAGES,
+  LANGUAGE_STORAGE_KEY,
+  resolveLanguage,
+  dictFor,
+  BACKGROUND_STORAGE_KEY,
+  BACKGROUND_PRESETS,
+  presetById,
+  backgroundFor,
+  DICT,
+} from './preferences.mjs'
 import { createSessionEditor } from './surface.mjs'
 import { createEditorApi } from './api.mjs'
 
@@ -111,43 +121,67 @@ export function createEditorPlugin(React, options = {}) {
       }
       // Body and title first, so the tab type never points at a missing cell.
       try {
-        ctx.effect(() => slots.inject('sidebar.right.pane.tab', () => slots.register({
-          name: 'sidebar.right.pane.tab',
-          key: EDITOR_TAB_ID,
-          locale: EDITOR_NS,
-          inject: (sessionId) => ({ sessionId, hooks: { theme: themeFace, locale: localeFace } }),
-        }, SessionEditor)), 'dsh-excalidraw: editor tab body')
+        ctx.effect(
+          () =>
+            slots.inject('sidebar.right.pane.tab', () =>
+              slots.register(
+                {
+                  name: 'sidebar.right.pane.tab',
+                  key: EDITOR_TAB_ID,
+                  locale: EDITOR_NS,
+                  inject: (sessionId) => ({ sessionId, hooks: { theme: themeFace, locale: localeFace } }),
+                },
+                SessionEditor,
+              ),
+            ),
+          'dsh-excalidraw: editor tab body',
+        )
         status.body = true
       } catch (error) {
         fail('tab body', error)
       }
       try {
-        ctx.effect(() => slots.inject('sidebar.right.pane.tab.title', () => slots.register({
-          name: 'sidebar.right.pane.tab.title',
-          key: EDITOR_TAB_ID,
-          locale: EDITOR_NS,
-        }, (props) => {
-          const info = typeof props.useTabInfo === 'function' ? props.useTabInfo() : undefined
-          const label = info?.tab?.title ?? t('tab.title')
-          return h('span', { className: 'dsh-exc-title' }, label)
-        })), 'dsh-excalidraw: editor tab title')
+        ctx.effect(
+          () =>
+            slots.inject('sidebar.right.pane.tab.title', () =>
+              slots.register(
+                {
+                  name: 'sidebar.right.pane.tab.title',
+                  key: EDITOR_TAB_ID,
+                  locale: EDITOR_NS,
+                },
+                (props) => {
+                  const info = typeof props.useTabInfo === 'function' ? props.useTabInfo() : undefined
+                  const label = info?.tab?.title ?? t('tab.title')
+                  return h('span', { className: 'dsh-exc-title' }, label)
+                },
+              ),
+            ),
+          'dsh-excalidraw: editor tab title',
+        )
         status.title = true
       } catch (error) {
         fail('tab title', error)
       }
       try {
-        ctx.effect(() => tabTypes.register({
-          id: EDITOR_TAB_ID,
-          kind: EDITOR_KIND,
-          keepMounted: true,
-          title: () => t('tab.title'),
-          guide: [{
-            id: 'board',
-            order: 30,
-            title: () => t('tab.title'),
-            description: () => t('tab.guide'),
-          }],
-        }), 'dsh-excalidraw: editor tab type')
+        ctx.effect(
+          () =>
+            tabTypes.register({
+              id: EDITOR_TAB_ID,
+              kind: EDITOR_KIND,
+              keepMounted: true,
+              title: () => t('tab.title'),
+              guide: [
+                {
+                  id: 'board',
+                  order: 30,
+                  title: () => t('tab.title'),
+                  description: () => t('tab.guide'),
+                },
+              ],
+            }),
+          'dsh-excalidraw: editor tab type',
+        )
         status.type = true
       } catch (error) {
         fail('tab type', error)
@@ -157,4 +191,13 @@ export function createEditorPlugin(React, options = {}) {
   }
 }
 
-export { EDITOR_LANGUAGES, LANGUAGE_STORAGE_KEY, resolveLanguage, dictFor, BACKGROUND_STORAGE_KEY, BACKGROUND_PRESETS, presetById, backgroundFor }
+export {
+  EDITOR_LANGUAGES,
+  LANGUAGE_STORAGE_KEY,
+  resolveLanguage,
+  dictFor,
+  BACKGROUND_STORAGE_KEY,
+  BACKGROUND_PRESETS,
+  presetById,
+  backgroundFor,
+}

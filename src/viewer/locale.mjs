@@ -1,4 +1,4 @@
-export const LOCALE_NS = 'excalidraw';
+export const LOCALE_NS = 'excalidraw'
 export const DICT = {
   en: {
     title: 'Excalidraw',
@@ -52,71 +52,75 @@ export const DICT = {
     resetZoom: '重置为 100%',
     fitToScreen: '适应窗口',
   },
-};
+}
 
-export const LITERAL_FALLBACK = DICT.en;
+export const LITERAL_FALLBACK = DICT.en
 
-const translateCache = new WeakMap();
+const translateCache = new WeakMap()
 /** Translation seat: the locale service when present, plain literals otherwise. */
 export function createTranslate(ctx) {
   if (ctx !== null && typeof ctx === 'object') {
-    const cached = translateCache.get(ctx);
-    if (cached !== undefined) return cached;
-    const fresh = buildTranslate(ctx);
-    translateCache.set(ctx, fresh);
-    return fresh;
+    const cached = translateCache.get(ctx)
+    if (cached !== undefined) return cached
+    const fresh = buildTranslate(ctx)
+    translateCache.set(ctx, fresh)
+    return fresh
   }
-  return buildTranslate(ctx);
+  return buildTranslate(ctx)
 }
 
 function buildTranslate(ctx) {
-  let bound = null;
-  let active = LITERAL_FALLBACK;
-  let unsubscribe = null;
+  let bound = null
+  let active = LITERAL_FALLBACK
+  let unsubscribe = null
   try {
     ctx.inject(['locale'], (lctx) => {
-      const service = lctx.locale;
-      if (service === undefined) return;
+      const service = lctx.locale
+      if (service === undefined) return
       try {
-        service.register(LOCALE_NS, DICT);
+        service.register(LOCALE_NS, DICT)
       } catch (error) {
         // A duplicate namespace registration must not take the tab down.
-        if (ctx.logger !== undefined) ctx.logger.warn?.(`dsh-excalidraw: locale register failed: ${String(error)}`);
+        if (ctx.logger !== undefined) ctx.logger.warn?.(`dsh-excalidraw: locale register failed: ${String(error)}`)
       }
-      const snapshot = service.getSnapshot?.();
-      if (snapshot?.language !== undefined) active = DICT[snapshot.language] ?? LITERAL_FALLBACK;
+      const snapshot = service.getSnapshot?.()
+      if (snapshot?.language !== undefined) active = DICT[snapshot.language] ?? LITERAL_FALLBACK
       try {
         const stop = service.subscribe?.((snap) => {
-          active = DICT[snap?.language] ?? LITERAL_FALLBACK;
-        });
-        if (typeof stop === 'function') unsubscribe = stop;
+          active = DICT[snap?.language] ?? LITERAL_FALLBACK
+        })
+        if (typeof stop === 'function') unsubscribe = stop
       } catch {
         /* subscribe is best-effort */
       }
-      bound = service.bind?.(LOCALE_NS) ?? null;
-    });
+      bound = service.bind?.(LOCALE_NS) ?? null
+    })
   } catch {
     /* no locale service: literals */
   }
   const translate = (key) => {
     if (typeof bound === 'function') {
       try {
-        const text = bound(key);
-        if (typeof text === 'string' && text !== key) return text;
+        const text = bound(key)
+        if (typeof text === 'string' && text !== key) return text
       } catch {
         /* fall through to the literal */
       }
     }
-    return active[key] ?? LITERAL_FALLBACK[key] ?? key;
-  };
+    return active[key] ?? LITERAL_FALLBACK[key] ?? key
+  }
   // The locale service keeps the listener until it is released; the plugin's
   // own dispose must release it (one per context, so this is the only one).
   if (typeof unsubscribe === 'function') {
     const dispose = () => {
-      try { unsubscribe(); } catch { /* already gone */ }
-      translateCache.delete(ctx);
-    };
-    if (ctx?.effect !== undefined) ctx.effect(() => dispose, 'dsh-excalidraw: locale subscription');
+      try {
+        unsubscribe()
+      } catch {
+        /* already gone */
+      }
+      translateCache.delete(ctx)
+    }
+    if (ctx?.effect !== undefined) ctx.effect(() => dispose, 'dsh-excalidraw: locale subscription')
   }
-  return translate;
+  return translate
 }

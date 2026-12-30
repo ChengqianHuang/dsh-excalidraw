@@ -1,36 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { setImmediate as settle } from 'node:timers/promises'
-import { createUseEditorScene } from '../src/editor/use-editor-scene.mjs'
+import { createSceneController } from '../src/editor/controller.mjs'
 import { createEditorApi } from '../src/editor/api.mjs'
 
 const doc = (version) => ({ elements: [{ id: 'box', version }] })
 const error = (code) => Object.assign(new Error(code), { code })
 
-// Keep hook slots across reads, run mount effects once, and control every
-// response and debounce tick without React, a DOM, or a real host.
 async function editor(t, { load, write, revision = 1 } = {}) {
   t.mock.timers.enable({ apis: ['setTimeout'] })
-  const slots = []
-  const effects = []
-  let cursor = 0
-  const React = {
-    useRef(initial) {
-      const index = cursor++
-      return slots[index] ??= { current: initial }
-    },
-    useState(initial) {
-      const cell = React.useRef(initial)
-      return [cell.current, (value) => {
-        cell.current = typeof value === 'function' ? value(cell.current) : value
-      }]
-    },
-    useCallback: (fn) => fn,
-    useEffect(fn) { effects.push(fn) },
-  }
   const writes = []
   const reads = []
-  const useScene = createUseEditorScene(React, {
+  const transport = {
     async getJson(path, params, onResponse) {
       if (path === '/rev') return { revision }
       if (path === '/scenes') return { revision: 1, items: [{ slug: 'b' }] }
@@ -44,19 +25,15 @@ async function editor(t, { load, write, revision = 1 } = {}) {
       writes.push({ path, ...payload })
       return write ? write(path, writes.length) : { ok: true, revision: 2, version: 'b'.repeat(40) }
     },
-  })
+  }
   const library = {
     getSceneVersion: (elements) => elements[0]?.version ?? 0,
     hashElementsVersion: (elements) => elements[0]?.versionNonce ?? 0,
     serializeAsJSON: (elements) => JSON.stringify({ elements }),
   }
-  function state() {
-    cursor = 0
-    return useScene({ initialSlug: 'a', sessionId: 'one', library, t: (key) => key })
-  }
-  const first = state()
-  const cleanups = effects.map((fn) => fn())
-  t.after(() => { for (const cleanup of cleanups) cleanup?.() })
+  const controller = createSceneController({ initialSlug: 'a', sessionId: 'one', library, transport, t: (key) => key })
+  const state = () => ({ ...controller.getSnapshot(), ...controller })
+  t.after(controller.start())
   await settle()
   let elements = state().body?.elements ?? []
   function change(version, nonce) {
@@ -64,7 +41,7 @@ async function editor(t, { load, write, revision = 1 } = {}) {
     if (nonce !== undefined) elements[0].versionNonce = nonce
     state().onChange(elements)
   }
-  first.apiRef.current = {
+  controller.apiRef.current = {
     getSceneElements: () => elements,
     getAppState: () => ({}),
     getFiles: () => ({}),

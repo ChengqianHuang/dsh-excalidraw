@@ -1,14 +1,14 @@
-export const DEFAULT_PADDING = 24;
+export const DEFAULT_PADDING = 24
 /** Coordinates beyond this are clamped: a scene of 1e308 made the viewBox Infinity. */
-export const MAX_COORD = 1e7;
+export const MAX_COORD = 1e7
 
 /** Clamp one coordinate into the renderable range. */
 export function clampCoord(value) {
-  return Math.max(-MAX_COORD, Math.min(MAX_COORD, value));
+  return Math.max(-MAX_COORD, Math.min(MAX_COORD, value))
 }
-export const DEFAULT_STROKE = '#1e1e1e';
-export const DEFAULT_FONT_SIZE = 20;
-export const DEFAULT_LINE_HEIGHT = 1.25;
+export const DEFAULT_STROKE = '#1e1e1e'
+export const DEFAULT_FONT_SIZE = 20
+export const DEFAULT_LINE_HEIGHT = 1.25
 
 export const SUPPORTED_TYPES = Object.freeze([
   'rectangle',
@@ -19,9 +19,9 @@ export const SUPPORTED_TYPES = Object.freeze([
   'text',
   'frame',
   'image',
-]);
+])
 
-export const SUPPORTED_TYPE_SET = new Set(SUPPORTED_TYPES);
+export const SUPPORTED_TYPE_SET = new Set(SUPPORTED_TYPES)
 
 /**
  * Excalidraw font families, mapped to web-safe fallback stacks. The first name
@@ -37,18 +37,18 @@ const FONT_FAMILIES = Object.freeze({
   6: "Nunito, 'Segoe UI', sans-serif",
   7: "'Lilita One', Nunito, 'Segoe UI', sans-serif",
   8: "'Comic Shanns', 'Comic Mono', monospace",
-});
+})
 
 /* ------------------------------------------------------------------ */
 /* Small validation / formatting helpers                               */
 /* ------------------------------------------------------------------ */
 
 export function isFiniteNumber(value) {
-  return typeof value === 'number' && Number.isFinite(value);
+  return typeof value === 'number' && Number.isFinite(value)
 }
 
 export function positiveNumber(value) {
-  return isFiniteNumber(value) && value > 0 ? value : null;
+  return isFiniteNumber(value) && value > 0 ? value : null
 }
 
 /**
@@ -56,10 +56,10 @@ export function positiveNumber(value) {
  * or `-0`, and never scientific notation for ordinary scene coordinates.
  */
 export function fmt(value) {
-  if (!isFiniteNumber(value)) return '0';
-  const rounded = Math.round((value + Number.EPSILON) * 1000) / 1000;
-  if (Object.is(rounded, -0)) return '0';
-  return String(rounded);
+  if (!isFiniteNumber(value)) return '0'
+  const rounded = Math.round((value + Number.EPSILON) * 1000) / 1000
+  if (Object.is(rounded, -0)) return '0'
+  return String(rounded)
 }
 
 /**
@@ -67,14 +67,16 @@ export function fmt(value) {
  * double-quoted attribute values.
  */
 export function escapeXml(value) {
-  return String(value)
-    // A C0 control character is not a legal XML character: it made the whole
-    // SVG unparsable (review round 5).
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return (
+    String(value)
+      // A C0 control character is not a legal XML character: it made the whole
+      // SVG unparsable (review round 5).
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+  )
 }
 
 /**
@@ -83,29 +85,29 @@ export function escapeXml(value) {
  * `transparent` to SVG's `none`.
  */
 export function cssColor(value, fallback) {
-  if (typeof value !== 'string') return fallback;
+  if (typeof value !== 'string') return fallback
   // Control characters are not legal XML text: strip them before the shape
   // checks, or a hostile colour breaks the whole exported document.
-  const trimmed = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '').trim();
-  if (!trimmed) return fallback;
-  if (/[<>"'&\r\n]/.test(trimmed)) return fallback;
-  if (/url\s*\(/i.test(trimmed)) return fallback;
-  if (trimmed.toLowerCase() === 'transparent') return 'none';
-  return trimmed;
+  const trimmed = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '').trim()
+  if (!trimmed) return fallback
+  if (/[<>"'&\r\n]/.test(trimmed)) return fallback
+  if (/url\s*\(/i.test(trimmed)) return fallback
+  if (trimmed.toLowerCase() === 'transparent') return 'none'
+  return trimmed
 }
 
 /** The CSS stack the renderer uses for one Excalidraw family key. */
 export function fontStackOf(value) {
-  const key = typeof value === 'string' ? Number(value) : value;
-  if (isFiniteNumber(key) && key !== 0 && FONT_FAMILIES[key]) return FONT_FAMILIES[key];
-  return FONT_FAMILIES[5];
+  const key = typeof value === 'string' ? Number(value) : value
+  if (isFiniteNumber(key) && key !== 0 && FONT_FAMILIES[key]) return FONT_FAMILIES[key]
+  return FONT_FAMILIES[5]
 }
 
 export function fontFamilyOf(value) {
   if (typeof value === 'string' && value.trim() && !/[<>"&]/.test(value)) {
-    return value.trim();
+    return value.trim()
   }
-  const key = typeof value === 'string' ? Number(value) : value;
-  if (isFiniteNumber(key) && FONT_FAMILIES[key]) return FONT_FAMILIES[key];
-  return FONT_FAMILIES[5];
+  const key = typeof value === 'string' ? Number(value) : value
+  if (isFiniteNumber(key) && FONT_FAMILIES[key]) return FONT_FAMILIES[key]
+  return FONT_FAMILIES[5]
 }

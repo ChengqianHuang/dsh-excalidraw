@@ -36,6 +36,7 @@ function makeReactStub() {
     createElement: (type, props, ...children) => ({ type, props: props ?? {}, children }),
     useState: (initial) => [typeof initial === 'function' ? initial() : initial, () => {}],
     useEffect: () => {},
+    useSyncExternalStore: (_, snapshot) => snapshot(),
     useMemo: (factory) => factory(),
     useRef: (initial) => ({ current: initial }),
     useCallback: (fn) => fn,

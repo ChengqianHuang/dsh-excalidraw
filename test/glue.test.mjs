@@ -71,6 +71,9 @@ function fakeResponse() {
 
 async function mount(t, options = {}) {
   const cwd = options.cwd ?? (await mkdtemp(join(tmpdir(), 'dsh-excalidraw-glue-')))
+  const home = process.env.DSH_HOME
+  process.env.DSH_HOME = join(cwd, "test-dsh-home")
+  t.after(() => { if (home === undefined) delete process.env.DSH_HOME; else process.env.DSH_HOME = home })
   if (options.cwd === undefined) t.after(() => rm(cwd, { recursive: true, force: true, maxRetries: 10, retryDelay: 20 }))
   const state = {
     cwd,
@@ -1289,4 +1292,16 @@ test('a slow MCP refresh cannot overwrite a newer editor save', async (t) => {
   const result = await service.refresh({ slug })
   assert.equal(result.error, 'conflict')
   assert.deepEqual(JSON.parse((await store.readScene(slug)).text), local)
+})
+
+test('restored DSH sessions resolve the persisted workspace when the live session is gone', async (t) => {
+  const { state, cwd } = await mount(t)
+  const storages = join(process.env.DSH_HOME, 'storages')
+  await mkdir(storages, { recursive: true })
+  await writeFile(join(storages, 'workspace.json'), JSON.stringify({
+    tables: { workspaces: { first: { path: cwd, sessionIds: ['restored'] } } },
+  }))
+  const result = await call(state, ROUTE_PATHS.save, { method: 'POST', body: { session: 'restored', slug: 'abc', scene: DOCUMENT } })
+  assert.equal(result.statusCode, 200)
+  assert.deepEqual(JSON.parse(await readFile(join(cwd, '.dsh/excalidraw/abc.excalidraw'), 'utf8')), DOCUMENT)
 })

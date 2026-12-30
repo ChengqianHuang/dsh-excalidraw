@@ -1,7 +1,7 @@
 import { resolveHostUrl } from '../shared/api.mjs'
 import { FONTS } from '../fonts-data.mjs'
 
-const STYLE_ID = 'dsh-excalidraw-styles';
+const STYLE_ID = 'dsh-excalidraw-styles'
 const CSS = `
 .dsh-xcal { display:flex; flex-direction:column; height:100%; min-height:0; font-size:12px; color:currentColor; background:transparent; }
 /* The native conversation view fills the conversation pane, which may not be a
@@ -37,7 +37,7 @@ const CSS = `
 .dsh-xcal-dot.stale { background:#fab005; }
 .dsh-xcal-dot.error { background:#fa5252; }
 .dsh-xcal-grow { flex:1 1 auto; }
-`;
+`
 
 /** The URL one shipped font is served from (versioned: the route is immutable). */
 export function fontUrl(ctx, font) {
@@ -50,8 +50,10 @@ export function fontFaceRule(ctx, font) {
   const url = fontUrl(ctx, font)
   if (url === '') return ''
   const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : ''
-  return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");`
-    + `font-weight:${font.weight ?? 400};font-style:${font.style ?? 'normal'};font-display:swap${range}}`
+  return (
+    `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");` +
+    `font-weight:${font.weight ?? 400};font-style:${font.style ?? 'normal'};font-display:swap${range}}`
+  )
 }
 
 /**
@@ -65,9 +67,10 @@ export function injectFontFaces(ctx) {
   }
   // Idempotent: a second apply (hot reload, two mount points) reuses the rules
   // already in the document instead of stacking another <style>.
-  const existing = typeof document.head.querySelector === 'function'
-    ? document.head.querySelector('[data-dsh-excalidraw="fonts"]')
-    : null;
+  const existing =
+    typeof document.head.querySelector === 'function'
+      ? document.head.querySelector('[data-dsh-excalidraw="fonts"]')
+      : null
   if (existing !== null) return () => {}
   const rules = FONTS.map((font) => fontFaceRule(ctx, font)).filter((rule) => rule !== '')
   if (rules.length === 0) return () => {}
@@ -78,14 +81,16 @@ export function injectFontFaces(ctx) {
   // User-supplied fonts (config.extraFontsDir) arrive asynchronously; a failed
   // fetch must never affect the bundled faces already applied.
   fetchExtraFonts(ctx, element).catch(() => {})
-  return () => { element.remove?.() }
+  return () => {
+    element.remove?.()
+  }
 }
 
 /** Append `@font-face` rules for the fonts the user supplied (Excalifont). */
 export async function fetchExtraFonts(ctx, element) {
   // Only a real page has a navigator; a non-browser host (tests, SSR) must not
   // open a network probe for optional fonts.
-  if (typeof navigator === 'undefined' || typeof navigator.userAgent !== 'string') return;
+  if (typeof navigator === 'undefined' || typeof navigator.userAgent !== 'string') return
   // Optional fonts must never hold the page open: bound the probe and always
   // clear its timer (a lingering timeout keeps a test process alive).
   const controller = typeof AbortController === 'function' ? new AbortController() : null
@@ -102,26 +107,29 @@ export async function fetchExtraFonts(ctx, element) {
   if (!listed.ok) return
   const body = await listed.json()
   const extra = Array.isArray(body?.extra) ? body.extra : []
-  const rules = extra.map((font) => {
-    if (typeof font?.family !== 'string' || typeof font?.url !== 'string') return ''
-    const url = String(resolveHostUrl(ctx, font.url.replace(/^\/+/, '')))
-    const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : ''
-    return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");`
-      + `font-weight:${font.weight ?? 400};font-style:${font.style ?? 'normal'};font-display:swap${range}}`
-  }).filter((rule) => rule !== '')
+  const rules = extra
+    .map((font) => {
+      if (typeof font?.family !== 'string' || typeof font?.url !== 'string') return ''
+      const url = String(resolveHostUrl(ctx, font.url.replace(/^\/+/, '')))
+      const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : ''
+      return (
+        `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");` +
+        `font-weight:${font.weight ?? 400};font-style:${font.style ?? 'normal'};font-display:swap${range}}`
+      )
+    })
+    .filter((rule) => rule !== '')
   if (rules.length === 0) return
   element.textContent = `${element.textContent}\n${rules.join('\n')}`
 }
 
-
 export function ensureStyles() {
-  if (typeof document === 'undefined') return () => {};
-  if (document.getElementById(STYLE_ID) !== null) return () => {};
-  const style = document.createElement('style');
-  style.id = STYLE_ID;
-  style.textContent = CSS;
-  document.head.appendChild(style);
+  if (typeof document === 'undefined') return () => {}
+  if (document.getElementById(STYLE_ID) !== null) return () => {}
+  const style = document.createElement('style')
+  style.id = STYLE_ID
+  style.textContent = CSS
+  document.head.appendChild(style)
   return () => {
-    if (style.parentNode !== null) style.parentNode.removeChild(style);
-  };
+    if (style.parentNode !== null) style.parentNode.removeChild(style)
+  }
 }

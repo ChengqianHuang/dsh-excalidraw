@@ -128,6 +128,7 @@ export function apply(ctx, config) {
   }
 
   const sessionResolver = createSessionResolver({
+    persistedCwd,
     getSession: (sessionId) => ctx.sessions.get(sessionId),
     getWorkingDirectory: () => ctx.get('workingDirectory'),
     // The real host exposes `sessions.list()` returning `Session[]`; an older

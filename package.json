@@ -31,7 +31,10 @@
     "LICENSE",
     "TUTORIAL.md",
     "AGENTS.md",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "eslint.config.mjs",
+    ".prettierrc.json",
+    ".prettierignore"
   ],
   "scripts": {
     "build": "node scripts/gen-fonts-data.mjs && node scripts/copy-editor-assets.mjs && node scripts/build-client.mjs",
@@ -39,7 +42,10 @@
     "render": "node scripts/render-scene.mjs",
     "release": "node scripts/release.mjs",
     "verify": "node scripts/gen-fonts-data.mjs --check && node --test --test-force-exit test/ && node scripts/copy-editor-assets.mjs && node scripts/build-client.mjs && node --test --test-force-exit test/client.test.mjs",
-    "prepack": "node scripts/gen-fonts-data.mjs && node scripts/copy-editor-assets.mjs && node scripts/build-client.mjs"
+    "prepack": "node scripts/gen-fonts-data.mjs && node scripts/copy-editor-assets.mjs && node scripts/build-client.mjs",
+    "lint": "eslint src lib index.js scripts",
+    "format": "prettier --write src lib index.js",
+    "format:check": "prettier --check src lib index.js"
   },
   "dsh": {
     "bundle": {
@@ -92,7 +98,10 @@
   "devDependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
     "esbuild": "^0.19.10",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
     "jsdom": "^25.0.1",
+    "prettier": "3.6.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }

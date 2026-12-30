@@ -148,7 +148,7 @@ export const DICT = {
     loading: 'Loading scene…',
     retry: 'Retry',
     empty: 'No scene yet.',
-    'new': 'New',
+    new: 'New',
     'new.name': 'Scene name',
     create: 'Create',
     cancel: 'Cancel',
@@ -179,7 +179,8 @@ export const DICT = {
     'bg.slate': 'Slate',
     'bg.navy': 'Navy',
     'readable.label': 'DSH readable',
-    'readable.hint': 'Tell the agent about this canvas in its system prompt. Off: the plugin injects no prompt section at all.',
+    'readable.hint':
+      'Tell the agent about this canvas in its system prompt. Off: the plugin injects no prompt section at all.',
   },
   zh: {
     'tab.title': 'Excalidraw',
@@ -187,7 +188,7 @@ export const DICT = {
     loading: '正在载入场景…',
     retry: '重试',
     empty: '还没有场景。',
-    'new': '新建',
+    new: '新建',
     'new.name': '场景名称',
     create: '创建',
     cancel: '取消',

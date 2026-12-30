@@ -1,4 +1,15 @@
-import { resolveLanguage, dictFor, pickLocaleId, readLanguageChoice, BACKGROUND_PRESETS, presetById, backgroundFor, readBackgroundChoice, writeBackgroundChoice, isDarkTheme } from './preferences.mjs'
+import {
+  resolveLanguage,
+  dictFor,
+  pickLocaleId,
+  readLanguageChoice,
+  BACKGROUND_PRESETS,
+  presetById,
+  backgroundFor,
+  readBackgroundChoice,
+  writeBackgroundChoice,
+  isDarkTheme,
+} from './preferences.mjs'
 import { createToolbar } from './toolbar.mjs'
 import { createUseEditorScene } from './use-editor-scene.mjs'
 
@@ -38,9 +49,8 @@ function initialAppState(appState) {
 /** Read the slug an `openTab` call carried in its navigation params, if any. */
 function slugOfTab(tab) {
   try {
-    const navigation = typeof tab?.navigation?.getSnapshot === 'function'
-      ? tab.navigation.getSnapshot()
-      : tab?.navigation
+    const navigation =
+      typeof tab?.navigation?.getSnapshot === 'function' ? tab.navigation.getSnapshot() : tab?.navigation
     const value = navigation?.params?.slug
     return typeof value === 'string' && value !== '' ? value : undefined
   } catch {
@@ -67,7 +77,12 @@ export function createSessionEditor(React, options, transport) {
   const useToolbar = createToolbar(React, postJson)
   const useEditorScene = createUseEditorScene(React, transport)
   const css = typeof options.css === 'string' ? options.css : ''
-  const load = typeof options.load === 'function' ? options.load : () => { throw new Error('no editor loader') }
+  const load =
+    typeof options.load === 'function'
+      ? options.load
+      : () => {
+          throw new Error('no editor loader')
+        }
   const h = React.createElement
   const { useEffect, useMemo, useState } = React
 
@@ -142,8 +157,8 @@ export function createSessionEditor(React, options, transport) {
         live = false
       }
     }, [])
-    const dshLocale = pickLocaleId(localeSnapshot)
-      ?? (typeof document !== 'undefined' ? document.documentElement?.lang : undefined)
+    const dshLocale =
+      pickLocaleId(localeSnapshot) ?? (typeof document !== 'undefined' ? document.documentElement?.lang : undefined)
     const editorLanguage = resolveLanguage(language, dshLocale)
     const t = (key) => {
       if (language !== 'auto' || typeof props.t !== 'function') {
@@ -195,9 +210,15 @@ export function createSessionEditor(React, options, transport) {
     }
 
     const banner = conflict
-      ? h('div', { className: 'dsh-exc-banner' },
+      ? h(
+          'div',
+          { className: 'dsh-exc-banner' },
           h('span', null, t('reload.banner')),
-          h('button', { type: 'button', className: 'dsh-exc-button', disabled: busy, onClick: onReload }, t('reload.action')),
+          h(
+            'button',
+            { type: 'button', className: 'dsh-exc-button', disabled: busy, onClick: onReload },
+            t('reload.action'),
+          ),
         )
       : null
 
@@ -206,93 +227,123 @@ export function createSessionEditor(React, options, transport) {
       const detail = loaded.error instanceof Error ? loaded.error.message : String(loaded.error ?? '')
       canvas = h('div', { className: 'dsh-exc-hint' }, `${t('editor.unavailable')}${detail === '' ? '' : ` ${detail}`}`)
     } else if (body === null) {
-      canvas = h('div', { className: 'dsh-exc-hint' }, problem && !busy
-        ? h('button', { type: 'button', className: 'dsh-exc-button', onClick: onReload }, t('retry'))
-        : t('loading'))
+      canvas = h(
+        'div',
+        { className: 'dsh-exc-hint' },
+        problem && !busy
+          ? h('button', { type: 'button', className: 'dsh-exc-button', onClick: onReload }, t('retry'))
+          : t('loading'),
+      )
     } else {
       // Excalidraw swaps its main menu for host children (the menu tunnel). We
       // render the standard items and replace the fixed canvas-background
       // swatches with our presets: the built-in five are light colours that the
       // dark theme's `--theme-filter` inverts into five dark squares, and none
       // of them is a dark background.
-      const menu = typeof library.MainMenu === 'function' ? h(library.MainMenu, null,
-        h(library.MainMenu.DefaultItems.Export),
-        h(library.MainMenu.DefaultItems.SaveAsImage),
-        h(library.MainMenu.DefaultItems.SearchMenu),
-        h(library.MainMenu.DefaultItems.Help),
-        h(library.MainMenu.DefaultItems.ClearCanvas),
-        h(library.MainMenu.Separator),
-        h(library.MainMenu.Group, { title: 'Excalidraw links' }, h(library.MainMenu.DefaultItems.Socials)),
-        h(library.MainMenu.Separator),
-        h('div', { className: 'dsh-exc-bgmenu' },
-          h('div', { className: 'dsh-exc-bgmenu-label' }, t('bg.label')),
-          h('div', { className: 'dsh-exc-swatches', role: 'group', 'aria-label': t('bg.label') },
-            h('button', {
-              type: 'button',
-              key: 'auto',
-              className: `dsh-exc-swatch dsh-exc-swatch-auto${background === 'auto' ? ' is-active' : ''}`,
-              title: t('bg.auto'),
-              'aria-label': t('bg.auto'),
-              'data-testid': 'dsh-exc-swatch-auto',
-              onClick: () => chooseBackground('auto'),
-            }),
-            backgroundOptions.map((preset) => h('button', {
-              type: 'button',
-              key: preset.id,
-              className: `dsh-exc-swatch${background === preset.id ? ' is-active' : ''}`,
-              title: `${t(preset.key)} · ${preset.color}`,
-              'aria-label': t(preset.key),
-              'data-testid': `dsh-exc-swatch-${preset.id}`,
-              style: { backgroundColor: preset.color },
-              onClick: () => chooseBackground(preset.id),
-            })),
+      const menu =
+        typeof library.MainMenu === 'function'
+          ? h(
+              library.MainMenu,
+              null,
+              h(library.MainMenu.DefaultItems.Export),
+              h(library.MainMenu.DefaultItems.SaveAsImage),
+              h(library.MainMenu.DefaultItems.SearchMenu),
+              h(library.MainMenu.DefaultItems.Help),
+              h(library.MainMenu.DefaultItems.ClearCanvas),
+              h(library.MainMenu.Separator),
+              h(library.MainMenu.Group, { title: 'Excalidraw links' }, h(library.MainMenu.DefaultItems.Socials)),
+              h(library.MainMenu.Separator),
+              h(
+                'div',
+                { className: 'dsh-exc-bgmenu' },
+                h('div', { className: 'dsh-exc-bgmenu-label' }, t('bg.label')),
+                h(
+                  'div',
+                  { className: 'dsh-exc-swatches', role: 'group', 'aria-label': t('bg.label') },
+                  h('button', {
+                    type: 'button',
+                    key: 'auto',
+                    className: `dsh-exc-swatch dsh-exc-swatch-auto${background === 'auto' ? ' is-active' : ''}`,
+                    title: t('bg.auto'),
+                    'aria-label': t('bg.auto'),
+                    'data-testid': 'dsh-exc-swatch-auto',
+                    onClick: () => chooseBackground('auto'),
+                  }),
+                  backgroundOptions.map((preset) =>
+                    h('button', {
+                      type: 'button',
+                      key: preset.id,
+                      className: `dsh-exc-swatch${background === preset.id ? ' is-active' : ''}`,
+                      title: `${t(preset.key)} · ${preset.color}`,
+                      'aria-label': t(preset.key),
+                      'data-testid': `dsh-exc-swatch-${preset.id}`,
+                      style: { backgroundColor: preset.color },
+                      onClick: () => chooseBackground(preset.id),
+                    }),
+                  ),
+                ),
+              ),
+            )
+          : null
+      canvas = h(
+        'div',
+        { className: 'dsh-exc-canvas', inert: busy },
+        h(
+          EditorBoundary,
+          {
+            label: t('editor.unavailable'),
+            onError: (error) => report('render-error', String(error?.message ?? error)),
+          },
+          h(
+            library.Excalidraw,
+            {
+              key: body.slug,
+              initialData: {
+                elements: body.elements,
+                appState: {
+                  ...initialAppState(body.appState),
+                  // The chosen preset wins; `auto` keeps the scene's own colour or
+                  // the theme default, so opening a saved scene looks as it was.
+                  viewBackgroundColor: backgroundFor(background, dark, body.appState?.viewBackgroundColor),
+                },
+                files: body.files,
+                scrollToContent: true,
+              },
+              theme: dark ? 'dark' : 'light',
+              // Excalidraw re-reads this prop on update (componentDidUpdate →
+              // updateLanguage), so switching the toolbar choice re-labels the
+              // canvas in place without remounting the scene.
+              langCode: editorLanguage,
+              excalidrawAPI: (api) => {
+                apiRef.current = api
+              },
+              onChange,
+              UIOptions: {
+                canvasActions: {
+                  loadScene: false,
+                  saveToActiveFile: false,
+                  export: { saveFileToDisk: true },
+                  saveAsImage: true,
+                  clearCanvas: true,
+                  // The default picker is replaced by ours in the menu tunnel.
+                  changeViewBackgroundColor: false,
+                },
+              },
+            },
+            menu,
           ),
-        ),
-      ) : null
-      canvas = h('div', { className: 'dsh-exc-canvas', inert: busy },
-        h(EditorBoundary, { label: t('editor.unavailable'), onError: (error) => report('render-error', String(error?.message ?? error)) },
-          h(library.Excalidraw, {
-            key: body.slug,
-            initialData: {
-              elements: body.elements,
-              appState: {
-                ...initialAppState(body.appState),
-                // The chosen preset wins; `auto` keeps the scene's own colour or
-                // the theme default, so opening a saved scene looks as it was.
-                viewBackgroundColor: backgroundFor(background, dark, body.appState?.viewBackgroundColor),
-              },
-              files: body.files,
-              scrollToContent: true,
-            },
-            theme: dark ? 'dark' : 'light',
-            // Excalidraw re-reads this prop on update (componentDidUpdate →
-            // updateLanguage), so switching the toolbar choice re-labels the
-            // canvas in place without remounting the scene.
-            langCode: editorLanguage,
-            excalidrawAPI: (api) => { apiRef.current = api },
-            onChange,
-            UIOptions: {
-              canvasActions: {
-                loadScene: false,
-                saveToActiveFile: false,
-                export: { saveFileToDisk: true },
-                saveAsImage: true,
-                clearCanvas: true,
-                // The default picker is replaced by ours in the menu tunnel.
-                changeViewBackgroundColor: false,
-              },
-            },
-          }, menu),
         ),
       )
     }
 
-    return h('div', {
-      className: 'dsh-exc-root',
-      // Tells the browser to draw native widgets (notably the open <select>
-      // popup and its scrollbar) in the app's colour scheme.
-      'data-app-theme': dark ? 'dark' : 'light',
-    },
+    return h(
+      'div',
+      {
+        className: 'dsh-exc-root',
+        // Tells the browser to draw native widgets (notably the open <select>
+        // popup and its scrollbar) in the app's colour scheme.
+        'data-app-theme': dark ? 'dark' : 'light',
+      },
       bar,
       problem === '' ? null : h('div', { className: 'dsh-exc-problem', role: 'alert' }, problem),
       banner,

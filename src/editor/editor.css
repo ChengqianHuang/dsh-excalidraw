@@ -120,7 +120,7 @@
 }
 
 .dsh-exc-switch-track::after {
-  content: "";
+  content: '';
   position: absolute;
   top: 2px;
   left: 2px;
@@ -412,8 +412,9 @@
  * stay legible; the theme chip in the toolbar decides which of them is used.
  */
 .dsh-exc-root .excalidraw {
-  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Microsoft YaHei", "Noto Sans SC", Roboto, Helvetica, Arial, sans-serif;
+  --ui-font:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', Roboto, Helvetica,
+    Arial, sans-serif;
 }
 
 /* The canvas is the diagram, not chrome: draw it in literal colours.

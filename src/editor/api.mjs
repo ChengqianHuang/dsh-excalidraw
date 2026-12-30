@@ -15,8 +15,11 @@ export function createEditorApi(baseUrl, ctx) {
 
   function sendReport(stage, detail, sessionId) {
     if (!reporting) return
-    postJson('/diagnostic', { sessionId, stage, detail: typeof detail === 'string' ? detail : JSON.stringify(detail ?? null) })
-      .catch(() => {})
+    postJson('/diagnostic', {
+      sessionId,
+      stage,
+      detail: typeof detail === 'string' ? detail : JSON.stringify(detail ?? null),
+    }).catch(() => {})
   }
 
   return { getJson, postJson, sendReport }
