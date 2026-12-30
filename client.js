@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE — edit the sources under src/ and run `npm run build`.
- * sources-signature: 1de8cc4835322c72
+ * sources-signature: 09f5eecb214a4d68
  * Registers the dsh-excalidraw client half into DSH's browser module table.
  */
 (function () {
@@ -618,7 +618,268 @@ var dshClient = (() => {
     createClient: () => createClient
   });
 
-  // src/renderer.mjs
+  // src/shared/api.mjs
+  var API_BASE = "excalidraw/api";
+  var REQUEST_TIMEOUT = 1e4;
+  function resolveHostUrl(ctx, path) {
+    const relative = String(path).replace(/^\/+/, "");
+    const service = typeof ctx?.get === "function" ? ctx.get("betterSidebar") : void 0;
+    if (service !== void 0 && typeof service.hostRouteUrl === "function") {
+      try {
+        const resolved = service.hostRouteUrl(relative);
+        if (resolved !== void 0 && resolved !== null) {
+          return resolved instanceof URL ? resolved : new URL(String(resolved), document.baseURI);
+        }
+      } catch {
+      }
+    }
+    const base = typeof document !== "undefined" && typeof document.baseURI === "string" && document.baseURI !== "" ? document.baseURI : `${window.location.origin}${window.location.pathname}`;
+    return new URL(relative, base);
+  }
+  function createRequest(ctx, base) {
+    return async (method, path, { params, body, etag, onResponse } = {}) => {
+      const relative = base || (typeof document === "undefined" && !ctx ? "/excalidraw/api" : null);
+      const url = relative ? new URL(relative + path, "http://localhost") : resolveHostUrl(ctx, API_BASE + path);
+      for (const [key, value] of Object.entries(params ?? {})) {
+        if (value !== void 0 && value !== null && value !== "")
+          url.searchParams.set(key, String(value));
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+      try {
+        const target = relative?.startsWith("/") ? url.pathname + url.search : url;
+        const response = await fetch(target, {
+          method,
+          credentials: "same-origin",
+          headers: {
+            accept: "application/json",
+            ...body === void 0 ? {} : { "content-type": "application/json" },
+            ...etag === void 0 ? {} : { "if-none-match": etag }
+          },
+          body: body === void 0 ? void 0 : JSON.stringify(body),
+          signal: controller.signal
+        });
+        if (response.status === 304)
+          return { notModified: true, etag: response.headers.get("etag") };
+        const text = await response.text();
+        let payload = null;
+        if (text !== "") {
+          try {
+            payload = JSON.parse(text);
+          } catch {
+            if (response.ok)
+              throw new Error("Invalid JSON response");
+          }
+        }
+        if (!response.ok) {
+          const code = typeof payload?.error === "string" && payload.error !== "" ? payload.error : `http-${response.status}`;
+          const message = typeof payload?.message === "string" && payload.message.trim() !== "" ? payload.message.trim() : `HTTP ${response.status}`;
+          throw Object.assign(new Error(message), { code, status: response.status });
+        }
+        onResponse?.(response);
+        return { payload, etag: response.headers.get("etag") };
+      } catch (error) {
+        if (error?.name === "AbortError") {
+          throw Object.assign(new Error("request timed out"), { code: "timeout" });
+        }
+        throw error;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+  }
+  function createApi(ctx) {
+    const request = createRequest(ctx);
+    return {
+      rev: (params, etag) => request("GET", "/rev", { params, etag }),
+      focus: () => request("GET", "/focus"),
+      scenes: (params) => request("GET", "/scenes", { params }),
+      scene: (params, etag) => request("GET", "/scene", { params, etag }),
+      health: (params) => request("GET", "/health", { params }),
+      refresh: (body) => request("POST", "/refresh", { body })
+    };
+  }
+
+  // src/fonts-data.mjs
+  var FONTS = [
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-279a7b317d12eb88de06167bd672b4b4.woff2",
+      weight: 400,
+      style: "normal",
+      version: "fa930fce",
+      unicodeRange: "U+20-7e,U+a1-a6,U+a8,U+ab-ac,U+af-b1,U+b4,U+b8,U+bb-bc,U+bf-cf,U+d1-d7,U+d9-de,U+e0-ef,U+f1-f7,U+f9-ff,U+131,U+152-153,U+2c6,U+2da,U+2dc,U+2013-2014,U+2018-201a,U+201c-201d,U+2020-2022,U+2026,U+2039-203a,U+2044,U+20ac,U+2191,U+2193,U+2212"
+    },
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-fcb0fc02dcbee4c9846b3e2508668039.woff2",
+      weight: 400,
+      style: "normal",
+      version: "ee641c2e",
+      unicodeRange: "U+100-10f,U+112-125,U+128-130,U+134-137,U+139-13c,U+141-148,U+14c-151,U+154-161,U+164-165,U+168-17f,U+1bf,U+1f7,U+218-21b,U+237,U+1e80-1e85,U+1ef2-1ef3,U+a75b"
+    },
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-dc6a8806fa96795d7b3be5026f989a17.woff2",
+      weight: 400,
+      style: "normal",
+      version: "61c376d3",
+      unicodeRange: "U+2c7,U+2d8-2d9,U+2db,U+2dd,U+315,U+2190,U+2192,U+2200,U+2203-2204,U+2264-2265,U+f6c3"
+    },
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-6e066e8de2ac57ea9283adb9c24d7f0c.woff2",
+      weight: 400,
+      style: "normal",
+      version: "782f2408",
+      unicodeRange: "U+3bb"
+    },
+    {
+      family: "Virgil",
+      file: "Virgil-Regular.woff2",
+      weight: 400,
+      style: "normal",
+      version: "2279cf7d"
+    },
+    {
+      family: "Lilita One",
+      file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYEF8RXi4EwQ.woff2",
+      weight: 400,
+      style: "normal",
+      version: "8d6cd0f2",
+      unicodeRange: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+    },
+    {
+      family: "Lilita One",
+      file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYE98RXi4EwSsbg.woff2",
+      weight: 400,
+      style: "normal",
+      version: "2b6568c7",
+      unicodeRange: "U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+    }
+  ];
+
+  // src/viewer/styles.mjs
+  var STYLE_ID = "dsh-excalidraw-styles";
+  var CSS = `
+.dsh-xcal { display:flex; flex-direction:column; height:100%; min-height:0; font-size:12px; color:currentColor; background:transparent; }
+/* The native conversation view fills the conversation pane, which may not be a
+ flex column with a definite height: give it the frame it expects. */
+.dsh-xcal-native { position:relative; min-height:320px; height:100%; }
+.dsh-xcal-head { display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1px solid rgba(128,128,128,.22); flex:0 0 auto; }
+.dsh-xcal-titles { display:flex; flex-direction:column; min-width:0; flex:1 1 auto; }
+.dsh-xcal-title { font-weight:600; font-size:13px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dsh-xcal-sub { font-size:11px; opacity:.62; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dsh-xcal-rev { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; opacity:.6; padding:2px 6px; border:1px solid rgba(128,128,128,.28); border-radius:999px; white-space:nowrap; }
+.dsh-xcal-btn { appearance:none; border:1px solid rgba(128,128,128,.32); background:transparent; color:inherit; border-radius:6px; font:inherit; font-size:11px; line-height:1; padding:6px 9px; cursor:pointer; white-space:nowrap; }
+.dsh-xcal-btn:hover:not(:disabled) { background:rgba(128,128,128,.14); }
+.dsh-xcal-btn:disabled { opacity:.45; cursor:default; }
+.dsh-xcal-btn-primary { border-color:#3b5bdb; color:#3b5bdb; }
+.dsh-xcal-tools { display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid rgba(128,128,128,.14); flex:0 0 auto; }
+.dsh-xcal-select { appearance:none; border:1px solid rgba(128,128,128,.32); background:transparent; color:inherit; border-radius:6px; font:inherit; font-size:11px; padding:5px 6px; max-width:170px; }
+.dsh-xcal-canvas { position:relative; flex:1 1 auto; min-height:0; overflow:hidden; cursor:grab; touch-action:none; background:transparent; }
+.dsh-xcal-canvas.dragging { cursor:grabbing; }
+.dsh-xcal-canvas:focus-visible { outline:2px solid #6965db; outline-offset:-2px; }
+.dsh-xcal-sel { position:absolute; border:1.5px solid #6965db; border-radius:4px; pointer-events:none; }
+.dsh-xcal-marquee { position:absolute; border:1px solid #6965db; background:rgba(105,101,219,.10); border-radius:2px; pointer-events:none; }
+.dsh-xcal-hint { position:absolute; left:10px; bottom:10px; font-size:10px; opacity:.58; pointer-events:none; max-width:60%; }
+.dsh-xcal-zoom { position:absolute; right:10px; bottom:10px; display:flex; align-items:center; gap:2px; padding:2px; border:1px solid rgba(128,128,128,.28); border-radius:8px; background:rgba(127,127,127,.10); }
+.dsh-xcal-zbtn { appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-size:11px; line-height:1; min-width:24px; height:24px; padding:0 6px; border-radius:6px; cursor:pointer; }
+.dsh-xcal-zbtn:hover { background:rgba(128,128,128,.16); }
+.dsh-xcal-viewport { position:absolute; inset:0; pointer-events:none; }
+.dsh-xcal-viewport > div { position:absolute; left:50%; top:50%; transform-origin:center center; will-change:transform; }
+.dsh-xcal-viewport svg { display:block; max-width:none; }
+.dsh-xcal-note { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; opacity:.7; font-size:12px; line-height:1.6; pointer-events:none; }
+.dsh-xcal-note-error { color:#c92a2a; opacity:.95; }
+.dsh-xcal-foot { display:flex; align-items:center; gap:8px; padding:6px 10px; border-top:1px solid rgba(128,128,128,.14); font-size:10px; opacity:.72; flex:0 0 auto; }
+.dsh-xcal-dot { width:6px; height:6px; border-radius:50%; background:#40c057; flex:0 0 auto; }
+.dsh-xcal-dot.stale { background:#fab005; }
+.dsh-xcal-dot.error { background:#fa5252; }
+.dsh-xcal-grow { flex:1 1 auto; }
+`;
+  function fontUrl(ctx, font) {
+    const relative = `excalidraw/fonts/${encodeURIComponent(font.file)}${font.version ? `?v=${font.version}` : ""}`;
+    return String(resolveHostUrl(ctx, relative));
+  }
+  function fontFaceRule(ctx, font) {
+    const url = fontUrl(ctx, font);
+    if (url === "")
+      return "";
+    const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
+    return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"};font-display:swap${range}}`;
+  }
+  function injectFontFaces(ctx) {
+    if (typeof document === "undefined" || typeof document.head?.appendChild !== "function") {
+      return () => {
+      };
+    }
+    const existing = typeof document.head.querySelector === "function" ? document.head.querySelector('[data-dsh-excalidraw="fonts"]') : null;
+    if (existing !== null)
+      return () => {
+      };
+    const rules = FONTS.map((font) => fontFaceRule(ctx, font)).filter((rule) => rule !== "");
+    if (rules.length === 0)
+      return () => {
+      };
+    const element = document.createElement("style");
+    element.setAttribute("data-dsh-excalidraw", "fonts");
+    element.textContent = rules.join("\n");
+    document.head.appendChild(element);
+    fetchExtraFonts(ctx, element).catch(() => {
+    });
+    return () => {
+      element.remove?.();
+    };
+  }
+  async function fetchExtraFonts(ctx, element) {
+    if (typeof navigator === "undefined" || typeof navigator.userAgent !== "string")
+      return;
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller === null ? null : setTimeout(() => controller.abort(), 4e3);
+    let listed;
+    try {
+      listed = await fetch(String(resolveHostUrl(ctx, "excalidraw/api/fonts")), {
+        credentials: "same-origin",
+        ...controller === null ? {} : { signal: controller.signal }
+      });
+    } finally {
+      if (timer !== null)
+        clearTimeout(timer);
+    }
+    if (!listed.ok)
+      return;
+    const body = await listed.json();
+    const extra = Array.isArray(body?.extra) ? body.extra : [];
+    const rules = extra.map((font) => {
+      if (typeof font?.family !== "string" || typeof font?.url !== "string")
+        return "";
+      const url = String(resolveHostUrl(ctx, font.url.replace(/^\/+/, "")));
+      const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
+      return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"};font-display:swap${range}}`;
+    }).filter((rule) => rule !== "");
+    if (rules.length === 0)
+      return;
+    element.textContent = `${element.textContent}
+${rules.join("\n")}`;
+  }
+  function ensureStyles() {
+    if (typeof document === "undefined")
+      return () => {
+      };
+    if (document.getElementById(STYLE_ID) !== null)
+      return () => {
+      };
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = CSS;
+    document.head.appendChild(style);
+    return () => {
+      if (style.parentNode !== null)
+        style.parentNode.removeChild(style);
+    };
+  }
+
+  // src/renderer/primitives.mjs
   var DEFAULT_PADDING = 24;
   var MAX_COORD = 1e7;
   function clampCoord(value) {
@@ -694,106 +955,67 @@ var dshClient = (() => {
       return FONT_FAMILIES[key];
     return FONT_FAMILIES[5];
   }
-  function strokeWidthOf(el) {
-    if (isFiniteNumber(el.strokeWidth)) {
-      return el.strokeWidth > 0 ? Math.min(el.strokeWidth, 100) : 1;
-    }
-    return 2;
-  }
-  function dashArrayOf(style, strokeWidth) {
-    if (style === "dashed")
-      return `${fmt(strokeWidth * 4)} ${fmt(strokeWidth * 2)}`;
-    if (style === "dotted")
-      return `${fmt(strokeWidth * 0.1)} ${fmt(strokeWidth * 2)}`;
-    return null;
-  }
-  function opacityOf(el) {
-    if (!isFiniteNumber(el.opacity))
-      return null;
-    const clamped = Math.max(0, Math.min(100, el.opacity));
-    if (clamped >= 100)
-      return null;
-    return fmt(clamped / 100);
-  }
-  function hatchPatternOf(hatch, style, color, strokeWidth) {
-    if (!hatch || !(hatch.ids instanceof Map) || !Array.isArray(hatch.defs))
-      return null;
-    const gap = Math.max(4, Math.min(24, strokeWidth * 4));
-    const width = Math.max(1, strokeWidth);
-    const key = `${style}|${color}|${fmt(gap)}|${fmt(width)}`;
-    const existing = hatch.ids.get(key);
-    if (existing !== void 0)
-      return existing;
-    const id = `hatch-${hatch.ids.size + 1}`;
-    hatch.ids.set(key, id);
-    const tile = (angle) => `<pattern id="${id}-${angle < 0 ? "b" : "a"}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}" patternTransform="rotate(${angle})"><line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" stroke-width="${fmt(width)}"/></pattern>`;
-    if (style === "cross-hatch") {
-      hatch.defs.push(tile(41), tile(-41));
-      hatch.defs.push(
-        `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}"><rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-a)"/><rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-b)"/></pattern>`
-      );
-    } else {
-      hatch.defs.push(
-        `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}" patternTransform="rotate(${style === "zigzag" ? 0 : 41})"><line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" stroke-width="${fmt(width)}"/></pattern>`
-      );
-    }
-    return id;
-  }
-  function fillAttrsOf(el, hatch) {
-    const fill = cssColor(el.backgroundColor, "none");
-    if (fill === "none")
-      return 'fill="none"';
-    const style = el.fillStyle;
-    if (style === "hachure" || style === "cross-hatch" || style === "zigzag") {
-      const id = hatchPatternOf(hatch, style, fill, strokeWidthOf(el));
-      if (id !== null)
-        return `fill="url(#${id})"`;
-      return `fill="${fill}" fill-opacity="0.35"`;
-    }
-    return `fill="${fill}"`;
-  }
-  function commonPaint(el, hatch) {
-    const strokeWidth = strokeWidthOf(el);
-    const attrs = [
-      fillAttrsOf(el, hatch),
-      `stroke="${cssColor(el.strokeColor, DEFAULT_STROKE)}"`,
-      `stroke-width="${fmt(strokeWidth)}"`
-    ];
-    const dash = dashArrayOf(el.strokeStyle, strokeWidth);
-    if (dash) {
-      attrs.push(`stroke-dasharray="${dash}"`);
-      if (el.strokeStyle === "dotted")
-        attrs.push('stroke-linecap="round"');
-    }
-    const opacity = opacityOf(el);
-    if (opacity)
-      attrs.push(`opacity="${opacity}"`);
-    return attrs.join(" ");
-  }
-  function group(type, id, inner, transform = "") {
-    const idAttr = typeof id === "string" && id.length > 0 ? ` data-id="${escapeXml(id)}"` : "";
-    return `<g data-el="${type}"${idAttr}${transform}>${inner}</g>`;
-  }
-  function rotationFor(el, box) {
-    if (!isFiniteNumber(el.angle) || el.angle === 0)
+
+  // src/renderer/arrows.mjs
+  function arrowHeadPath(points, atStart, type, strokeWidth = 2, strokeColor = DEFAULT_STROKE) {
+    if (!Array.isArray(points) || points.length < 2)
       return "";
-    const cx = box.x + box.width / 2;
-    const cy = box.y + box.height / 2;
-    const degrees = el.angle * 180 / Math.PI;
-    return ` transform="rotate(${fmt(degrees)} ${fmt(cx)} ${fmt(cy)})"`;
+    const kind = typeof type === "string" ? type.toLowerCase() : "";
+    if (!kind || kind === "none" || kind === "null" || kind === "undefined")
+      return "";
+    const tipIndex = atStart ? 0 : points.length - 1;
+    const tip = points[tipIndex];
+    if (!Array.isArray(tip) || !isFiniteNumber(tip[0]) || !isFiniteNumber(tip[1])) {
+      return "";
+    }
+    let previous = null;
+    if (atStart) {
+      for (let i = 1; i < points.length; i += 1) {
+        if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
+          previous = points[i];
+          break;
+        }
+      }
+    } else {
+      for (let i = points.length - 2; i >= 0; i -= 1) {
+        if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
+          previous = points[i];
+          break;
+        }
+      }
+    }
+    if (!previous)
+      return "";
+    const direction = Math.atan2(tip[1] - previous[1], tip[0] - previous[0]);
+    const sw = isFiniteNumber(strokeWidth) && strokeWidth > 0 ? Math.min(strokeWidth, 100) : 2;
+    const size = Math.max(12, Math.min(30, sw * 6));
+    const ux = Math.cos(direction);
+    const uy = Math.sin(direction);
+    const px = -uy;
+    const py = ux;
+    const stroke = cssColor(strokeColor, DEFAULT_STROKE);
+    const bx1 = tip[0] - ux * size + px * size * 0.55;
+    const by1 = tip[1] - uy * size + py * size * 0.55;
+    const bx2 = tip[0] - ux * size - px * size * 0.55;
+    const by2 = tip[1] - uy * size - py * size * 0.55;
+    if (kind === "arrow") {
+      return `<path d="M ${fmt(bx1)} ${fmt(by1)} L ${fmt(tip[0])} ${fmt(tip[1])} L ${fmt(bx2)} ${fmt(by2)}" fill="none" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    if (kind === "triangle" || kind === "triangle_outline") {
+      const fill = kind === "triangle" ? stroke : "none";
+      return `<path d="M ${fmt(tip[0])} ${fmt(tip[1])} L ${fmt(bx1)} ${fmt(by1)} L ${fmt(bx2)} ${fmt(by2)} Z" fill="${fill}" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linejoin="round"/>`;
+    }
+    if (kind === "bar") {
+      const half = size * 0.6;
+      return `<line x1="${fmt(tip[0] + px * half)}" y1="${fmt(tip[1] + py * half)}" x2="${fmt(tip[0] - px * half)}" y2="${fmt(tip[1] - py * half)}" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linecap="round"/>`;
+    }
+    if (kind === "dot" || kind === "circle") {
+      return `<circle cx="${fmt(tip[0])}" cy="${fmt(tip[1])}" r="${fmt(size * 0.35)}" fill="${stroke}" stroke="none"/>`;
+    }
+    return "";
   }
-  function cornerRadiusOf(el, box) {
-    if (!el.roundness || typeof el.roundness !== "object")
-      return 0;
-    const type = el.roundness.type;
-    if (type !== 1 && type !== 2 && type !== 3)
-      return 0;
-    const shortest = Math.min(box.width, box.height);
-    if (!(shortest > 0))
-      return 0;
-    const radius = Math.min(32, shortest * 0.25);
-    return radius >= 0.5 ? radius : 0;
-  }
+
+  // src/renderer/geometry.mjs
   function normalizeBox(el) {
     if (!el || typeof el !== "object")
       return null;
@@ -1071,63 +1293,110 @@ var dshClient = (() => {
       return [];
     return geometries.filter((geometry) => intersectsRect(geometry, rect));
   }
-  function arrowHeadPath(points, atStart, type, strokeWidth = 2, strokeColor = DEFAULT_STROKE) {
-    if (!Array.isArray(points) || points.length < 2)
-      return "";
-    const kind = typeof type === "string" ? type.toLowerCase() : "";
-    if (!kind || kind === "none" || kind === "null" || kind === "undefined")
-      return "";
-    const tipIndex = atStart ? 0 : points.length - 1;
-    const tip = points[tipIndex];
-    if (!Array.isArray(tip) || !isFiniteNumber(tip[0]) || !isFiniteNumber(tip[1])) {
-      return "";
+
+  // src/renderer/paint.mjs
+  function strokeWidthOf(el) {
+    if (isFiniteNumber(el.strokeWidth)) {
+      return el.strokeWidth > 0 ? Math.min(el.strokeWidth, 100) : 1;
     }
-    let previous = null;
-    if (atStart) {
-      for (let i = 1; i < points.length; i += 1) {
-        if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
-          previous = points[i];
-          break;
-        }
-      }
-    } else {
-      for (let i = points.length - 2; i >= 0; i -= 1) {
-        if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
-          previous = points[i];
-          break;
-        }
-      }
-    }
-    if (!previous)
-      return "";
-    const direction = Math.atan2(tip[1] - previous[1], tip[0] - previous[0]);
-    const sw = isFiniteNumber(strokeWidth) && strokeWidth > 0 ? Math.min(strokeWidth, 100) : 2;
-    const size = Math.max(12, Math.min(30, sw * 6));
-    const ux = Math.cos(direction);
-    const uy = Math.sin(direction);
-    const px = -uy;
-    const py = ux;
-    const stroke = cssColor(strokeColor, DEFAULT_STROKE);
-    const bx1 = tip[0] - ux * size + px * size * 0.55;
-    const by1 = tip[1] - uy * size + py * size * 0.55;
-    const bx2 = tip[0] - ux * size - px * size * 0.55;
-    const by2 = tip[1] - uy * size - py * size * 0.55;
-    if (kind === "arrow") {
-      return `<path d="M ${fmt(bx1)} ${fmt(by1)} L ${fmt(tip[0])} ${fmt(tip[1])} L ${fmt(bx2)} ${fmt(by2)}" fill="none" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linecap="round" stroke-linejoin="round"/>`;
-    }
-    if (kind === "triangle" || kind === "triangle_outline") {
-      const fill = kind === "triangle" ? stroke : "none";
-      return `<path d="M ${fmt(tip[0])} ${fmt(tip[1])} L ${fmt(bx1)} ${fmt(by1)} L ${fmt(bx2)} ${fmt(by2)} Z" fill="${fill}" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linejoin="round"/>`;
-    }
-    if (kind === "bar") {
-      const half = size * 0.6;
-      return `<line x1="${fmt(tip[0] + px * half)}" y1="${fmt(tip[1] + py * half)}" x2="${fmt(tip[0] - px * half)}" y2="${fmt(tip[1] - py * half)}" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linecap="round"/>`;
-    }
-    if (kind === "dot" || kind === "circle") {
-      return `<circle cx="${fmt(tip[0])}" cy="${fmt(tip[1])}" r="${fmt(size * 0.35)}" fill="${stroke}" stroke="none"/>`;
-    }
-    return "";
+    return 2;
   }
+  function dashArrayOf(style, strokeWidth) {
+    if (style === "dashed")
+      return `${fmt(strokeWidth * 4)} ${fmt(strokeWidth * 2)}`;
+    if (style === "dotted")
+      return `${fmt(strokeWidth * 0.1)} ${fmt(strokeWidth * 2)}`;
+    return null;
+  }
+  function opacityOf(el) {
+    if (!isFiniteNumber(el.opacity))
+      return null;
+    const clamped = Math.max(0, Math.min(100, el.opacity));
+    if (clamped >= 100)
+      return null;
+    return fmt(clamped / 100);
+  }
+  function hatchPatternOf(hatch, style, color, strokeWidth) {
+    if (!hatch || !(hatch.ids instanceof Map) || !Array.isArray(hatch.defs))
+      return null;
+    const gap = Math.max(4, Math.min(24, strokeWidth * 4));
+    const width = Math.max(1, strokeWidth);
+    const key = `${style}|${color}|${fmt(gap)}|${fmt(width)}`;
+    const existing = hatch.ids.get(key);
+    if (existing !== void 0)
+      return existing;
+    const id = `hatch-${hatch.ids.size + 1}`;
+    hatch.ids.set(key, id);
+    const tile = (angle) => `<pattern id="${id}-${angle < 0 ? "b" : "a"}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}" patternTransform="rotate(${angle})"><line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" stroke-width="${fmt(width)}"/></pattern>`;
+    if (style === "cross-hatch") {
+      hatch.defs.push(tile(41), tile(-41));
+      hatch.defs.push(
+        `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}"><rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-a)"/><rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-b)"/></pattern>`
+      );
+    } else {
+      hatch.defs.push(
+        `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}" patternTransform="rotate(${style === "zigzag" ? 0 : 41})"><line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" stroke-width="${fmt(width)}"/></pattern>`
+      );
+    }
+    return id;
+  }
+  function fillAttrsOf(el, hatch) {
+    const fill = cssColor(el.backgroundColor, "none");
+    if (fill === "none")
+      return 'fill="none"';
+    const style = el.fillStyle;
+    if (style === "hachure" || style === "cross-hatch" || style === "zigzag") {
+      const id = hatchPatternOf(hatch, style, fill, strokeWidthOf(el));
+      if (id !== null)
+        return `fill="url(#${id})"`;
+      return `fill="${fill}" fill-opacity="0.35"`;
+    }
+    return `fill="${fill}"`;
+  }
+  function commonPaint(el, hatch) {
+    const strokeWidth = strokeWidthOf(el);
+    const attrs = [
+      fillAttrsOf(el, hatch),
+      `stroke="${cssColor(el.strokeColor, DEFAULT_STROKE)}"`,
+      `stroke-width="${fmt(strokeWidth)}"`
+    ];
+    const dash = dashArrayOf(el.strokeStyle, strokeWidth);
+    if (dash) {
+      attrs.push(`stroke-dasharray="${dash}"`);
+      if (el.strokeStyle === "dotted")
+        attrs.push('stroke-linecap="round"');
+    }
+    const opacity = opacityOf(el);
+    if (opacity)
+      attrs.push(`opacity="${opacity}"`);
+    return attrs.join(" ");
+  }
+  function group(type, id, inner, transform = "") {
+    const idAttr = typeof id === "string" && id.length > 0 ? ` data-id="${escapeXml(id)}"` : "";
+    return `<g data-el="${type}"${idAttr}${transform}>${inner}</g>`;
+  }
+  function rotationFor(el, box) {
+    if (!isFiniteNumber(el.angle) || el.angle === 0)
+      return "";
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    const degrees = el.angle * 180 / Math.PI;
+    return ` transform="rotate(${fmt(degrees)} ${fmt(cx)} ${fmt(cy)})"`;
+  }
+  function cornerRadiusOf(el, box) {
+    if (!el.roundness || typeof el.roundness !== "object")
+      return 0;
+    const type = el.roundness.type;
+    if (type !== 1 && type !== 2 && type !== 3)
+      return 0;
+    const shortest = Math.min(box.width, box.height);
+    if (!(shortest > 0))
+      return 0;
+    const radius = Math.min(32, shortest * 0.25);
+    return radius >= 0.5 ? radius : 0;
+  }
+
+  // src/renderer/shapes.mjs
   function renderRectangle(el, info, hatch) {
     const b = info.box;
     const radius = cornerRadiusOf(el, b);
@@ -1231,6 +1500,8 @@ var dshClient = (() => {
       rotationFor(el, b)
     );
   }
+
+  // src/renderer/text.mjs
   function findContainer(el, byId) {
     if (typeof el.containerId !== "string" || el.containerId.length === 0)
       return null;
@@ -1326,6 +1597,8 @@ var dshClient = (() => {
     const textMarkup = `<text text-anchor="${textAnchor}" font-family="${escapeXml(font)}" font-size="${fmt(fontSize)}" fill="${color}" dominant-baseline="central" xml:space="preserve"${opacity ? ` opacity="${opacity}"` : ""}>${tspans}</text>`;
     return group("text", el.id, chip + textMarkup, rotationFor(rotationSource, rotationBox));
   }
+
+  // src/renderer.mjs
   function renderElement(el, info, state) {
     switch (el.type) {
       case "rectangle":
@@ -1428,920 +1701,455 @@ var dshClient = (() => {
     return { svg, width, height, bounds, rendered, skipped };
   }
 
-  // src/fonts-data.mjs
-  var FONTS = [
-    {
-      family: "Comic Shanns",
-      file: "ComicShanns-Regular-279a7b317d12eb88de06167bd672b4b4.woff2",
-      weight: 400,
-      style: "normal",
-      version: "fa930fce",
-      unicodeRange: "U+20-7e,U+a1-a6,U+a8,U+ab-ac,U+af-b1,U+b4,U+b8,U+bb-bc,U+bf-cf,U+d1-d7,U+d9-de,U+e0-ef,U+f1-f7,U+f9-ff,U+131,U+152-153,U+2c6,U+2da,U+2dc,U+2013-2014,U+2018-201a,U+201c-201d,U+2020-2022,U+2026,U+2039-203a,U+2044,U+20ac,U+2191,U+2193,U+2212"
-    },
-    {
-      family: "Comic Shanns",
-      file: "ComicShanns-Regular-fcb0fc02dcbee4c9846b3e2508668039.woff2",
-      weight: 400,
-      style: "normal",
-      version: "ee641c2e",
-      unicodeRange: "U+100-10f,U+112-125,U+128-130,U+134-137,U+139-13c,U+141-148,U+14c-151,U+154-161,U+164-165,U+168-17f,U+1bf,U+1f7,U+218-21b,U+237,U+1e80-1e85,U+1ef2-1ef3,U+a75b"
-    },
-    {
-      family: "Comic Shanns",
-      file: "ComicShanns-Regular-dc6a8806fa96795d7b3be5026f989a17.woff2",
-      weight: 400,
-      style: "normal",
-      version: "61c376d3",
-      unicodeRange: "U+2c7,U+2d8-2d9,U+2db,U+2dd,U+315,U+2190,U+2192,U+2200,U+2203-2204,U+2264-2265,U+f6c3"
-    },
-    {
-      family: "Comic Shanns",
-      file: "ComicShanns-Regular-6e066e8de2ac57ea9283adb9c24d7f0c.woff2",
-      weight: 400,
-      style: "normal",
-      version: "782f2408",
-      unicodeRange: "U+3bb"
-    },
-    {
-      family: "Virgil",
-      file: "Virgil-Regular.woff2",
-      weight: 400,
-      style: "normal",
-      version: "2279cf7d"
-    },
-    {
-      family: "Lilita One",
-      file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYEF8RXi4EwQ.woff2",
-      weight: 400,
-      style: "normal",
-      version: "8d6cd0f2",
-      unicodeRange: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
-    },
-    {
-      family: "Lilita One",
-      file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYE98RXi4EwSsbg.woff2",
-      weight: 400,
-      style: "normal",
-      version: "2b6568c7",
-      unicodeRange: "U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+  // src/viewer/export.mjs
+  var MAX_PNG_DIMENSION = 2048;
+  var MIN_PNG_SCALE = 5e-4;
+  function downloadBlob(filename, blob) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4e3);
+  }
+  var SHIPPED_FAMILY = Object.freeze({
+    // Family 5 falls through to Virgil in the renderer stack (Excalifont is not
+    // redistributable), so its exports need Virgil embedded too.
+    1: "Virgil",
+    5: "Virgil",
+    7: "Lilita One",
+    8: "Comic Shanns"
+  });
+  var SYSTEM_FAMILY_KEYS = /* @__PURE__ */ new Set([2, 3, 4, 6]);
+  function base64Of(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binary = "";
+    for (let index = 0; index < bytes.length; index += 32768) {
+      binary += String.fromCharCode(...bytes.subarray(index, index + 32768));
     }
-  ];
-
-  // src/client.mjs
-  function createPlugin(React) {
-    const h = React.createElement;
-    const { useState, useEffect, useMemo, useRef, useCallback } = React;
-    const API_BASE = "excalidraw/api";
-    const TAB_TYPE = "excalidraw";
-    const LOCALE_NS = "excalidraw";
-    const POLL_FLOOR = 500;
-    const POLL_CEIL = 1e4;
-    const REQUEST_TIMEOUT = 1e4;
-    const FOCUS_POLL = 6e3;
-    const DEFAULT_POLL_MS = 1500;
-    const MAX_PNG_DIMENSION = 2048;
-    const MIN_SCALE = 1e-3;
-    const MIN_PNG_SCALE = 5e-4;
-    const MAX_SCALE = 8;
-    const DICT2 = {
-      en: {
-        title: "Excalidraw",
-        description: "Live Excalidraw scene of this workspace",
-        refresh: "Refresh",
-        refreshTitle: "Pull the newest scene from Excalidraw+",
-        empty: "No scene yet. Ask the agent to refresh from Excalidraw+ or import a local scene.",
-        loading: "Loading scene\u2026",
-        error: "Could not load the scene",
-        updated: "Updated",
-        elements: "elements",
-        noScene: "No scene yet",
-        readonly: "Read-only",
-        exportSvg: "SVG",
-        exportPng: "PNG",
-        exportSvgTitle: "Download the scene as SVG",
-        exportPngTitle: "Download the scene as PNG (up to 2x, capped at 2048 px)",
-        exportFailed: "Export failed",
-        follow: "Follow",
-        emptyHint: "Ask the agent to refresh or import a scene first",
-        canvasHint: "Drag to pan \xB7 \u2318/Ctrl + wheel or pinch to zoom \xB7 Shift-drag to select",
-        selected: "selected",
-        zoomIn: "Zoom in",
-        zoomOut: "Zoom out",
-        resetZoom: "Reset zoom to 100%",
-        fitToScreen: "Fit to screen"
-      },
-      zh: {
-        title: "Excalidraw \u56FE",
-        description: "\u5F53\u524D\u5DE5\u4F5C\u533A\u7684\u5B9E\u65F6 Excalidraw \u573A\u666F",
-        refresh: "\u5237\u65B0",
-        refreshTitle: "\u4ECE Excalidraw+ \u62C9\u53D6\u6700\u65B0\u573A\u666F",
-        empty: "\u8FD8\u6CA1\u6709\u573A\u666F\u3002\u8BA9 agent \u4ECE Excalidraw+ \u5237\u65B0\uFF0C\u6216\u5BFC\u5165\u672C\u5730\u573A\u666F\u3002",
-        loading: "\u6B63\u5728\u52A0\u8F7D\u573A\u666F\u2026",
-        error: "\u573A\u666F\u52A0\u8F7D\u5931\u8D25",
-        updated: "\u66F4\u65B0\u4E8E",
-        elements: "\u4E2A\u5143\u7D20",
-        noScene: "\u6682\u65E0\u573A\u666F",
-        readonly: "\u53EA\u8BFB",
-        exportSvg: "SVG",
-        exportPng: "PNG",
-        exportSvgTitle: "\u628A\u5F53\u524D\u573A\u666F\u4E0B\u8F7D\u4E3A SVG",
-        exportPngTitle: "\u628A\u5F53\u524D\u573A\u666F\u4E0B\u8F7D\u4E3A PNG\uFF08\u6700\u591A 2 \u500D\uFF0C\u957F\u8FB9\u4E0A\u9650 2048 px\uFF09",
-        exportFailed: "\u5BFC\u51FA\u5931\u8D25",
-        follow: "\u8DDF\u968F\u6700\u65B0",
-        emptyHint: "\u5148\u8BA9 agent \u5237\u65B0\u6216\u5BFC\u5165\u4E00\u6B21\u573A\u666F",
-        canvasHint: "\u62D6\u52A8\u5E73\u79FB \xB7 \u2318/Ctrl + \u6EDA\u8F6E\u6216\u53CC\u6307\u7F29\u653E \xB7 Shift + \u62D6\u52A8\u6846\u9009",
-        selected: "\u5DF2\u9009\u4E2D",
-        zoomIn: "\u653E\u5927",
-        zoomOut: "\u7F29\u5C0F",
-        resetZoom: "\u91CD\u7F6E\u4E3A 100%",
-        fitToScreen: "\u9002\u5E94\u7A97\u53E3"
-      }
-    };
-    const LITERAL_FALLBACK = DICT2.en;
-    const translateCache = /* @__PURE__ */ new WeakMap();
-    let pluginTranslate = null;
-    let hostPollMs = DEFAULT_POLL_MS;
-    function createTranslate(ctx) {
-      if (pluginTranslate !== null)
-        return pluginTranslate;
-      if (ctx !== null && typeof ctx === "object") {
-        const cached = translateCache.get(ctx);
-        if (cached !== void 0)
-          return cached;
-        const fresh = buildTranslate(ctx);
-        translateCache.set(ctx, fresh);
-        return fresh;
-      }
-      return buildTranslate(ctx);
+    return btoa(binary);
+  }
+  var fontBytes = /* @__PURE__ */ new Map();
+  var DEFAULT_FAMILY_KEY = 5;
+  function parseUnicodeRange(value) {
+    if (typeof value !== "string" || value === "")
+      return null;
+    const ranges = [];
+    for (const part of value.split(",")) {
+      const match = /^\s*U\+([0-9a-f]+)(?:-([0-9a-f]+))?\s*$/i.exec(part);
+      if (match === null)
+        continue;
+      const lo = Number.parseInt(match[1], 16);
+      const hi = match[2] === void 0 ? lo : Number.parseInt(match[2], 16);
+      if (Number.isFinite(lo) && Number.isFinite(hi))
+        ranges.push([lo, hi]);
     }
-    function buildTranslate(ctx) {
-      let bound = null;
-      let active = LITERAL_FALLBACK;
-      let unsubscribe = null;
-      try {
-        ctx.inject(["locale"], (lctx) => {
-          const service = lctx.locale;
-          if (service === void 0)
-            return;
-          try {
-            service.register(LOCALE_NS, DICT2);
-          } catch (error) {
-            if (ctx.logger !== void 0)
-              ctx.logger.warn?.(`dsh-excalidraw: locale register failed: ${String(error)}`);
-          }
-          const snapshot = service.getSnapshot?.();
-          if (snapshot?.language !== void 0)
-            active = DICT2[snapshot.language] ?? LITERAL_FALLBACK;
-          try {
-            const stop = service.subscribe?.((snap) => {
-              active = DICT2[snap?.language] ?? LITERAL_FALLBACK;
-            });
-            if (typeof stop === "function")
-              unsubscribe = stop;
-          } catch {
-          }
-          bound = service.bind?.(LOCALE_NS) ?? null;
-        });
-      } catch {
-      }
-      const translate = (key) => {
-        if (typeof bound === "function") {
-          try {
-            const text = bound(key);
-            if (typeof text === "string" && text !== key)
-              return text;
-          } catch {
-          }
-        }
-        return active[key] ?? LITERAL_FALLBACK[key] ?? key;
-      };
-      if (typeof unsubscribe === "function") {
-        const dispose = () => {
-          try {
-            unsubscribe();
-          } catch {
-          }
-          translateCache.delete(ctx);
-        };
-        if (ctx?.effect !== void 0)
-          ctx.effect(() => dispose, "dsh-excalidraw: locale subscription");
-      }
-      return translate;
-    }
-    function resolveHostUrl(ctx, path) {
-      const relative = String(path).replace(/^\/+/, "");
-      const service = typeof ctx?.get === "function" ? ctx.get("betterSidebar") : void 0;
-      if (service !== void 0 && typeof service.hostRouteUrl === "function") {
-        try {
-          const resolved = service.hostRouteUrl(relative);
-          if (resolved !== void 0 && resolved !== null) {
-            return resolved instanceof URL ? resolved : new URL(String(resolved), document.baseURI);
-          }
-        } catch {
-        }
-      }
-      const base = typeof document !== "undefined" && typeof document.baseURI === "string" && document.baseURI !== "" ? document.baseURI : `${window.location.origin}${window.location.pathname}`;
-      return new URL(relative, base);
-    }
-    function createApi(ctx) {
-      const request = async (method, path, { params, body, etag } = {}) => {
-        const url = resolveHostUrl(ctx, API_BASE + path);
-        for (const [key, value] of Object.entries(params ?? {})) {
-          if (value !== void 0 && value !== null && value !== "")
-            url.searchParams.set(key, String(value));
-        }
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
-        try {
-          const response = await fetch(url, {
-            method,
-            credentials: "same-origin",
-            headers: {
-              ...body === void 0 ? {} : { "content-type": "application/json" },
-              ...etag === void 0 ? {} : { "if-none-match": etag }
-            },
-            body: body === void 0 ? void 0 : JSON.stringify(body),
-            signal: controller.signal
-          });
-          if (response.status === 304)
-            return { notModified: true, etag: response.headers.get("etag") };
-          const text = await response.text();
-          let payload = null;
-          if (text !== "") {
-            try {
-              payload = JSON.parse(text);
-            } catch {
-              payload = null;
-            }
-          }
-          if (!response.ok) {
-            const code = typeof payload?.error === "string" && payload.error !== "" ? payload.error : `http-${response.status}`;
-            const message = typeof payload?.message === "string" && payload.message !== "" ? payload.message : response.statusText;
-            throw Object.assign(new Error(message), { code, status: response.status });
-          }
-          return { payload, etag: response.headers.get("etag") };
-        } catch (error) {
-          if (error?.name === "AbortError") {
-            throw Object.assign(new Error("request timed out"), { code: "timeout" });
-          }
-          throw error;
-        } finally {
-          clearTimeout(timer);
-        }
-      };
-      return {
-        rev: (params, etag) => request("GET", "/rev", { params, etag }),
-        focus: () => request("GET", "/focus"),
-        scenes: (params) => request("GET", "/scenes", { params }),
-        scene: (params, etag) => request("GET", "/scene", { params, etag }),
-        health: (params) => request("GET", "/health", { params }),
-        refresh: (body) => request("POST", "/refresh", { body })
-      };
-    }
-    function pickSceneSlug(items, explicit) {
-      if (typeof explicit === "string" && explicit !== "")
-        return explicit;
-      if (!Array.isArray(items) || items.length === 0)
-        return "architecture";
-      let newest = items[items.length - 1];
-      for (const entry of items) {
-        const a = Number(entry?.updatedAt ?? 0);
-        const b = Number(newest?.updatedAt ?? 0);
-        if (a > b)
-          newest = entry;
-      }
-      return typeof newest?.slug === "string" && newest.slug !== "" ? newest.slug : "architecture";
-    }
-    function followTarget(pinned, currentSlug) {
-      return pinned === true ? currentSlug : void 0;
-    }
-    function parseScene(input) {
-      if (input === null || input === void 0)
-        return null;
-      let doc;
-      if (typeof input === "string") {
-        if (input.trim() === "")
-          return null;
-        try {
-          doc = JSON.parse(input);
-        } catch {
-          return null;
-        }
-      } else if (typeof input === "object") {
-        doc = input;
-      } else {
-        return null;
-      }
-      const elements = Array.isArray(doc) ? doc : doc?.elements;
-      if (!Array.isArray(elements))
-        return null;
-      return { elements, appState: doc?.appState ?? null, files: doc?.files ?? null };
-    }
-    function formatClock(value) {
-      const at = typeof value === "number" ? value : Date.parse(value);
-      if (!Number.isFinite(at))
-        return "";
-      try {
-        return new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      } catch {
-        return new Date(at).toISOString().slice(11, 16);
-      }
-    }
-    const STYLE_ID = "dsh-excalidraw-styles";
-    const CSS = `
-.dsh-xcal { display:flex; flex-direction:column; height:100%; min-height:0; font-size:12px; color:currentColor; background:transparent; }
-/* The native conversation view fills the conversation pane, which may not be a
-   flex column with a definite height: give it the frame it expects. */
-.dsh-xcal-native { position:relative; min-height:320px; height:100%; }
-.dsh-xcal-head { display:flex; align-items:center; gap:8px; padding:8px 10px; border-bottom:1px solid rgba(128,128,128,.22); flex:0 0 auto; }
-.dsh-xcal-titles { display:flex; flex-direction:column; min-width:0; flex:1 1 auto; }
-.dsh-xcal-title { font-weight:600; font-size:13px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.dsh-xcal-sub { font-size:11px; opacity:.62; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.dsh-xcal-rev { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; opacity:.6; padding:2px 6px; border:1px solid rgba(128,128,128,.28); border-radius:999px; white-space:nowrap; }
-.dsh-xcal-btn { appearance:none; border:1px solid rgba(128,128,128,.32); background:transparent; color:inherit; border-radius:6px; font:inherit; font-size:11px; line-height:1; padding:6px 9px; cursor:pointer; white-space:nowrap; }
-.dsh-xcal-btn:hover:not(:disabled) { background:rgba(128,128,128,.14); }
-.dsh-xcal-btn:disabled { opacity:.45; cursor:default; }
-.dsh-xcal-btn-primary { border-color:#3b5bdb; color:#3b5bdb; }
-.dsh-xcal-tools { display:flex; align-items:center; gap:6px; padding:6px 10px; border-bottom:1px solid rgba(128,128,128,.14); flex:0 0 auto; }
-.dsh-xcal-select { appearance:none; border:1px solid rgba(128,128,128,.32); background:transparent; color:inherit; border-radius:6px; font:inherit; font-size:11px; padding:5px 6px; max-width:170px; }
-.dsh-xcal-canvas { position:relative; flex:1 1 auto; min-height:0; overflow:hidden; cursor:grab; touch-action:none; background:transparent; }
-.dsh-xcal-canvas.dragging { cursor:grabbing; }
-.dsh-xcal-canvas:focus-visible { outline:2px solid #6965db; outline-offset:-2px; }
-.dsh-xcal-sel { position:absolute; border:1.5px solid #6965db; border-radius:4px; pointer-events:none; }
-.dsh-xcal-marquee { position:absolute; border:1px solid #6965db; background:rgba(105,101,219,.10); border-radius:2px; pointer-events:none; }
-.dsh-xcal-hint { position:absolute; left:10px; bottom:10px; font-size:10px; opacity:.58; pointer-events:none; max-width:60%; }
-.dsh-xcal-zoom { position:absolute; right:10px; bottom:10px; display:flex; align-items:center; gap:2px; padding:2px; border:1px solid rgba(128,128,128,.28); border-radius:8px; background:rgba(127,127,127,.10); }
-.dsh-xcal-zbtn { appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-size:11px; line-height:1; min-width:24px; height:24px; padding:0 6px; border-radius:6px; cursor:pointer; }
-.dsh-xcal-zbtn:hover { background:rgba(128,128,128,.16); }
-.dsh-xcal-viewport { position:absolute; inset:0; pointer-events:none; }
-.dsh-xcal-viewport > div { position:absolute; left:50%; top:50%; transform-origin:center center; will-change:transform; }
-.dsh-xcal-viewport svg { display:block; max-width:none; }
-.dsh-xcal-note { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; opacity:.7; font-size:12px; line-height:1.6; pointer-events:none; }
-.dsh-xcal-note-error { color:#c92a2a; opacity:.95; }
-.dsh-xcal-foot { display:flex; align-items:center; gap:8px; padding:6px 10px; border-top:1px solid rgba(128,128,128,.14); font-size:10px; opacity:.72; flex:0 0 auto; }
-.dsh-xcal-dot { width:6px; height:6px; border-radius:50%; background:#40c057; flex:0 0 auto; }
-.dsh-xcal-dot.stale { background:#fab005; }
-.dsh-xcal-dot.error { background:#fa5252; }
-.dsh-xcal-grow { flex:1 1 auto; }
-`;
-    function fontUrl(ctx, font) {
-      const relative = `excalidraw/fonts/${encodeURIComponent(font.file)}${font.version ? `?v=${font.version}` : ""}`;
-      return String(resolveHostUrl(ctx, relative));
-    }
-    function fontFaceRule(ctx, font) {
-      const url = fontUrl(ctx, font);
-      if (url === "")
-        return "";
-      const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
-      return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"};font-display:swap${range}}`;
-    }
-    let nativeCtx = null;
-    function nativeViewRequestAction(viewRequest) {
-      if (viewRequest === null || typeof viewRequest !== "object")
-        return null;
-      if (viewRequest.view !== TAB_TYPE && viewRequest.view !== "excalidraw")
-        return null;
-      return { follow: true };
-    }
-    function settleViewRequest(viewRequest, actions) {
-      if (nativeViewRequestAction(viewRequest) === null)
-        return false;
-      if (typeof actions?.unpin === "function")
-        actions.unpin();
-      if (typeof actions?.completeViewRequest === "function")
-        actions.completeViewRequest();
+    return ranges.length === 0 ? null : ranges;
+  }
+  function matchesUnicodeRange(range, text) {
+    const ranges = parseUnicodeRange(range);
+    if (ranges === null)
       return true;
-    }
-    function NativeDesignView({ sessionId, viewRequest, completeViewRequest }) {
-      const lastViewRequestRef = useRef(null);
-      const ctx = nativeCtx;
-      const api = useMemo(() => createApi(ctx), [ctx]);
-      const t = useMemo(() => createTranslate(ctx), [ctx]);
-      const scope = useMemo(() => ({ sessionId }), [sessionId]);
-      const tab = useScene(api, scope, true, hostPollMs);
-      const rendered = useMemo(() => renderSafely(tab.scene), [tab.scene]);
-      const [exportError, setExportError] = useState(null);
-      useEffect(() => {
-        if (viewRequest === lastViewRequestRef.current)
-          return;
-        if (viewRequest === null || viewRequest === void 0)
-          return;
-        lastViewRequestRef.current = viewRequest;
-        settleViewRequest(viewRequest, { unpin: tab.unpin, completeViewRequest });
-      }, [viewRequest, tab, completeViewRequest]);
-      const failed = tab.error !== null && tab.error !== void 0;
-      const subtitle = tab.status === "ready" && tab.scene !== null ? `${tab.slug ?? "architecture"} \xB7 ${tab.scene.elements.length} ${t("elements")}` : tab.status === "empty" ? t("noScene") : tab.status === "error" ? t("error") : t("loading");
-      const doExport = async (kind) => {
-        if (rendered === null || rendered.svg === "")
-          return;
-        setExportError(null);
-        try {
-          const artifacts = await exportArtifacts(ctx, tab.scene, rendered);
-          if (kind === "svg")
-            await downloadSvg(tab.slug ?? "excalidraw-scene", artifacts.svg);
-          else
-            await downloadPng(tab.slug ?? "excalidraw-scene", artifacts.png);
-        } catch (error) {
-          setExportError(String(error?.message ?? error));
-        }
-      };
-      return h(
-        "div",
-        { className: "dsh-xcal dsh-xcal-native" },
-        h(
-          "div",
-          { className: "dsh-xcal-head" },
-          h(
-            "div",
-            { className: "dsh-xcal-titles" },
-            h("div", { className: "dsh-xcal-title" }, t("title")),
-            h("div", { className: "dsh-xcal-sub" }, subtitle)
-          ),
-          h(
-            "div",
-            { className: "dsh-xcal-tools" },
-            h("span", { className: "dsh-xcal-grow" }),
-            h("button", {
-              type: "button",
-              className: "dsh-xcal-btn",
-              title: t("exportSvgTitle"),
-              disabled: rendered === null || rendered.svg === "",
-              onClick: () => doExport("svg")
-            }, t("exportSvg")),
-            h("button", {
-              type: "button",
-              className: "dsh-xcal-btn",
-              disabled: rendered === null || rendered.svg === "",
-              onClick: () => doExport("png")
-            }, t("exportPng"))
-          )
-        ),
-        h(SceneCanvas, { rendered, scene: tab.scene, t, error: tab.error, status: tab.status }),
-        h(
-          "div",
-          { className: "dsh-xcal-foot" },
-          h("span", { className: `dsh-xcal-dot${failed || exportError !== null ? " error" : ""}` }),
-          h("span", { title: tab.error ?? exportError ?? "" }, failed ? `${tab.error !== null && tab.error !== void 0 ? t("error") : t("exportFailed")}: ${String(tab.error ?? exportError ?? "").slice(0, 80)}` : t("readonly"))
-        )
-      );
-    }
-    function injectFontFaces(ctx) {
-      if (typeof document === "undefined" || typeof document.head?.appendChild !== "function") {
-        return () => {
-        };
-      }
-      const existing = typeof document.head.querySelector === "function" ? document.head.querySelector('[data-dsh-excalidraw="fonts"]') : null;
-      if (existing !== null)
-        return () => {
-        };
-      const rules = FONTS.map((font) => fontFaceRule(ctx, font)).filter((rule) => rule !== "");
-      if (rules.length === 0)
-        return () => {
-        };
-      const element = document.createElement("style");
-      element.setAttribute("data-dsh-excalidraw", "fonts");
-      element.textContent = rules.join("\n");
-      document.head.appendChild(element);
-      fetchExtraFonts(ctx, element).catch(() => {
-      });
-      return () => {
-        element.remove?.();
-      };
-    }
-    async function fetchExtraFonts(ctx, element) {
-      if (typeof navigator === "undefined" || typeof navigator.userAgent !== "string")
-        return;
-      const controller = typeof AbortController === "function" ? new AbortController() : null;
-      const timer = controller === null ? null : setTimeout(() => controller.abort(), 4e3);
-      let listed;
-      try {
-        listed = await fetch(String(resolveHostUrl(ctx, "excalidraw/api/fonts")), {
-          credentials: "same-origin",
-          ...controller === null ? {} : { signal: controller.signal }
-        });
-      } finally {
-        if (timer !== null)
-          clearTimeout(timer);
-      }
-      if (!listed.ok)
-        return;
-      const body = await listed.json();
-      const extra = Array.isArray(body?.extra) ? body.extra : [];
-      const rules = extra.map((font) => {
-        if (typeof font?.family !== "string" || typeof font?.url !== "string")
-          return "";
-        const url = String(resolveHostUrl(ctx, font.url.replace(/^\/+/, "")));
-        const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
-        return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"};font-display:swap${range}}`;
-      }).filter((rule) => rule !== "");
-      if (rules.length === 0)
-        return;
-      element.textContent = `${element.textContent}
-${rules.join("\n")}`;
-    }
-    function ensureStyles() {
-      if (typeof document === "undefined")
-        return () => {
-        };
-      if (document.getElementById(STYLE_ID) !== null)
-        return () => {
-        };
-      const style = document.createElement("style");
-      style.id = STYLE_ID;
-      style.textContent = CSS;
-      document.head.appendChild(style);
-      return () => {
-        if (style.parentNode !== null)
-          style.parentNode.removeChild(style);
-      };
-    }
-    function downloadBlob(filename, blob) {
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      link.rel = "noopener";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4e3);
-    }
-    const SHIPPED_FAMILY = Object.freeze({
-      // Family 5 falls through to Virgil in the renderer stack (Excalifont is not
-      // redistributable), so its exports need Virgil embedded too.
-      1: "Virgil",
-      5: "Virgil",
-      7: "Lilita One",
-      8: "Comic Shanns"
-    });
-    const SYSTEM_FAMILY_KEYS = /* @__PURE__ */ new Set([2, 3, 4, 6]);
-    function base64Of(buffer) {
-      const bytes = new Uint8Array(buffer);
-      let binary = "";
-      for (let index = 0; index < bytes.length; index += 32768) {
-        binary += String.fromCharCode(...bytes.subarray(index, index + 32768));
-      }
-      return btoa(binary);
-    }
-    const fontBytes = /* @__PURE__ */ new Map();
-    const DEFAULT_FAMILY_KEY = 5;
-    function parseUnicodeRange(value) {
-      if (typeof value !== "string" || value === "")
-        return null;
-      const ranges = [];
-      for (const part of value.split(",")) {
-        const match = /^\s*U\+([0-9a-f]+)(?:-([0-9a-f]+))?\s*$/i.exec(part);
-        if (match === null)
-          continue;
-        const lo = Number.parseInt(match[1], 16);
-        const hi = match[2] === void 0 ? lo : Number.parseInt(match[2], 16);
-        if (Number.isFinite(lo) && Number.isFinite(hi))
-          ranges.push([lo, hi]);
-      }
-      return ranges.length === 0 ? null : ranges;
-    }
-    function matchesUnicodeRange(range, text) {
-      const ranges = parseUnicodeRange(range);
-      if (ranges === null)
+    for (const character of text) {
+      const code = character.codePointAt(0);
+      if (ranges.some(([lo, hi]) => code >= lo && code <= hi))
         return true;
-      for (const character of text) {
-        const code = character.codePointAt(0);
-        if (ranges.some(([lo, hi]) => code >= lo && code <= hi))
-          return true;
-      }
-      return false;
     }
-    function fontCharacters(scene) {
-      const families = /* @__PURE__ */ new Set();
-      let characters = "";
-      const add = (rawKey, text) => {
-        const key = Number(rawKey ?? DEFAULT_FAMILY_KEY);
-        if (SYSTEM_FAMILY_KEYS.has(key))
-          return;
-        const family = SHIPPED_FAMILY[key] ?? SHIPPED_FAMILY[DEFAULT_FAMILY_KEY];
-        if (family === void 0)
-          return;
-        families.add(family);
-        characters += String(text ?? "");
-      };
-      for (const element of scene?.elements ?? []) {
-        if (element === null || typeof element !== "object" || element.isDeleted === true)
-          continue;
-        if (element.type === "text")
-          add(element.fontFamily, element.text);
-        else if (element.type === "frame" && typeof element.name === "string" && element.name !== "") {
-          add(DEFAULT_FAMILY_KEY, element.name);
-        }
-      }
-      return { families, characters };
-    }
-    let extraFontList = null;
-    async function extraFontEntries(ctx) {
-      if (extraFontList !== null)
-        return extraFontList;
-      try {
-        const response = await fetch(String(resolveHostUrl(ctx, "excalidraw/api/fonts")), { credentials: "same-origin" });
-        if (!response.ok)
-          return [];
-        const body = await response.json();
-        extraFontList = Array.isArray(body?.extra) ? body.extra : [];
-      } catch {
-        return [];
-      }
-      return extraFontList;
-    }
-    function stackNamesOf(scene) {
-      const names = /* @__PURE__ */ new Set();
-      for (const element of scene?.elements ?? []) {
-        if (element === null || typeof element !== "object" || element.isDeleted === true)
-          continue;
-        let key;
-        if (element.type === "text")
-          key = element.fontFamily ?? DEFAULT_FAMILY_KEY;
-        else if (element.type === "frame" && typeof element.name === "string" && element.name !== "")
-          key = DEFAULT_FAMILY_KEY;
-        else
-          continue;
-        const stack = typeof fontStackOf === "function" ? fontStackOf(key) : "";
-        for (const name of String(stack).split(",")) {
-          const clean = name.trim().replace(/^['"]|['"]$/g, "");
-          if (clean !== "")
-            names.add(clean);
-        }
-      }
-      return names;
-    }
-    async function embedExtraFonts(ctx, scene, embedded, rules) {
-      const names = stackNamesOf(scene);
-      if (names.size === 0)
+    return false;
+  }
+  function fontCharacters(scene) {
+    const families = /* @__PURE__ */ new Set();
+    let characters = "";
+    const add = (rawKey, text) => {
+      const key = Number(rawKey ?? DEFAULT_FAMILY_KEY);
+      if (SYSTEM_FAMILY_KEYS.has(key))
         return;
-      const entries = await extraFontEntries(ctx);
-      for (const entry of entries) {
-        if (typeof entry?.family !== "string" || typeof entry?.url !== "string")
+      const family = SHIPPED_FAMILY[key] ?? SHIPPED_FAMILY[DEFAULT_FAMILY_KEY];
+      if (family === void 0)
+        return;
+      families.add(family);
+      characters += String(text ?? "");
+    };
+    for (const element of scene?.elements ?? []) {
+      if (element === null || typeof element !== "object" || element.isDeleted === true)
+        continue;
+      if (element.type === "text")
+        add(element.fontFamily, element.text);
+      else if (element.type === "frame" && typeof element.name === "string" && element.name !== "") {
+        add(DEFAULT_FAMILY_KEY, element.name);
+      }
+    }
+    return { families, characters };
+  }
+  var extraFontList = null;
+  async function extraFontEntries(ctx) {
+    if (extraFontList !== null)
+      return extraFontList;
+    try {
+      const response = await fetch(String(resolveHostUrl(ctx, "excalidraw/api/fonts")), { credentials: "same-origin" });
+      if (!response.ok)
+        return [];
+      const body = await response.json();
+      extraFontList = Array.isArray(body?.extra) ? body.extra : [];
+    } catch {
+      return [];
+    }
+    return extraFontList;
+  }
+  function stackNamesOf(scene) {
+    const names = /* @__PURE__ */ new Set();
+    for (const element of scene?.elements ?? []) {
+      if (element === null || typeof element !== "object" || element.isDeleted === true)
+        continue;
+      let key;
+      if (element.type === "text")
+        key = element.fontFamily ?? DEFAULT_FAMILY_KEY;
+      else if (element.type === "frame" && typeof element.name === "string" && element.name !== "")
+        key = DEFAULT_FAMILY_KEY;
+      else
+        continue;
+      const stack = typeof fontStackOf === "function" ? fontStackOf(key) : "";
+      for (const name of String(stack).split(",")) {
+        const clean = name.trim().replace(/^['"]|['"]$/g, "");
+        if (clean !== "")
+          names.add(clean);
+      }
+    }
+    return names;
+  }
+  async function embedExtraFonts(ctx, scene, embedded, rules) {
+    const names = stackNamesOf(scene);
+    if (names.size === 0)
+      return;
+    const entries = await extraFontEntries(ctx);
+    for (const entry of entries) {
+      if (typeof entry?.family !== "string" || typeof entry?.url !== "string")
+        continue;
+      if (!names.has(entry.family) || embedded.has(entry.family))
+        continue;
+      try {
+        const response = await fetch(String(resolveHostUrl(ctx, entry.url.replace(/^\/+/, ""))), { credentials: "same-origin" });
+        if (!response.ok)
           continue;
-        if (!names.has(entry.family) || embedded.has(entry.family))
-          continue;
-        try {
-          const response = await fetch(String(resolveHostUrl(ctx, entry.url.replace(/^\/+/, ""))), { credentials: "same-origin" });
+        const data = base64Of(await response.arrayBuffer());
+        const range = entry.unicodeRange ? `;unicode-range:${entry.unicodeRange}` : "";
+        rules.push(`@font-face{font-family:'${entry.family}';src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:${entry.weight ?? 400};font-style:${entry.style ?? "normal"}${range}}`);
+        embedded.add(entry.family);
+      } catch {
+      }
+    }
+  }
+  async function exportFonts(ctx, scene) {
+    const { families: used, characters } = fontCharacters(scene);
+    if (used.size === 0)
+      return { css: "", families: [] };
+    const embedded = /* @__PURE__ */ new Set();
+    const rules = [];
+    for (const font of FONTS) {
+      if (!used.has(font.family))
+        continue;
+      if (font.unicodeRange && !matchesUnicodeRange(font.unicodeRange, characters))
+        continue;
+      try {
+        let data = fontBytes.get(font.file);
+        if (data === void 0) {
+          const response = await fetch(fontUrl(ctx, font));
           if (!response.ok)
             continue;
-          const data = base64Of(await response.arrayBuffer());
-          const range = entry.unicodeRange ? `;unicode-range:${entry.unicodeRange}` : "";
-          rules.push(`@font-face{font-family:'${entry.family}';src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:${entry.weight ?? 400};font-style:${entry.style ?? "normal"}${range}}`);
-          embedded.add(entry.family);
-        } catch {
+          data = base64Of(await response.arrayBuffer());
+          fontBytes.set(font.file, data);
         }
+        const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
+        rules.push(`@font-face{font-family:'${font.family}';src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"}${range}}`);
+        embedded.add(font.family);
+      } catch {
       }
     }
-    async function exportFonts(ctx, scene) {
-      const { families: used, characters } = fontCharacters(scene);
-      if (used.size === 0)
-        return { css: "", families: [] };
-      const embedded = /* @__PURE__ */ new Set();
-      const rules = [];
-      for (const font of FONTS) {
-        if (!used.has(font.family))
-          continue;
-        if (font.unicodeRange && !matchesUnicodeRange(font.unicodeRange, characters))
-          continue;
-        try {
-          let data = fontBytes.get(font.file);
-          if (data === void 0) {
-            const response = await fetch(fontUrl(ctx, font));
-            if (!response.ok)
-              continue;
-            data = base64Of(await response.arrayBuffer());
-            fontBytes.set(font.file, data);
-          }
-          const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
-          rules.push(`@font-face{font-family:'${font.family}';src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"}${range}}`);
-          embedded.add(font.family);
-        } catch {
-        }
-      }
-      await embedExtraFonts(ctx, scene, embedded, rules);
-      return { css: rules.join("\n"), families: [...embedded] };
-    }
-    async function embeddedFontCss(ctx, scene) {
-      return (await exportFonts(ctx, scene)).css;
-    }
-    function fontNotice(families) {
-      const names = Array.isArray(families) ? families : [];
-      if (names.length === 0)
-        return "";
-      const licences = names.map((family) => {
-        if (family === "Comic Shanns")
-          return "Comic Shanns (MIT, Copyright (c) 2018 Shannon Miwa and contributors)";
-        if (family === "Virgil")
-          return "Virgil (SIL OFL 1.1)";
-        if (family === "Lilita One")
-          return "Lilita One (SIL OFL 1.1, Copyright (c) 2011 Juan Montoreano)";
-        return family;
-      });
-      return `Rendered by dsh-excalidraw. Embedded fonts: ${licences.join("; ")}. Licence texts ship with the plugin (fonts/ directory).`;
-    }
-    function rootTagEnd(svg) {
-      if (typeof svg !== "string")
-        return -1;
-      const start = svg.indexOf("<svg");
-      if (start < 0)
-        return -1;
-      let quote = null;
-      for (let index = start + 4; index < svg.length; index += 1) {
-        const character = svg[index];
-        if (quote !== null) {
-          if (character === quote)
-            quote = null;
-          continue;
-        }
-        if (character === '"' || character === "'") {
-          quote = character;
-          continue;
-        }
-        if (character === ">")
-          return index;
-      }
+    await embedExtraFonts(ctx, scene, embedded, rules);
+    return { css: rules.join("\n"), families: [...embedded] };
+  }
+  async function embeddedFontCss(ctx, scene) {
+    return (await exportFonts(ctx, scene)).css;
+  }
+  function fontNotice(families) {
+    const names = Array.isArray(families) ? families : [];
+    if (names.length === 0)
+      return "";
+    const licences = names.map((family) => {
+      if (family === "Comic Shanns")
+        return "Comic Shanns (MIT, Copyright (c) 2018 Shannon Miwa and contributors)";
+      if (family === "Virgil")
+        return "Virgil (SIL OFL 1.1)";
+      if (family === "Lilita One")
+        return "Lilita One (SIL OFL 1.1, Copyright (c) 2011 Juan Montoreano)";
+      return family;
+    });
+    return `Rendered by dsh-excalidraw. Embedded fonts: ${licences.join("; ")}. Licence texts ship with the plugin (fonts/ directory).`;
+  }
+  function rootTagEnd(svg) {
+    if (typeof svg !== "string")
       return -1;
+    const start = svg.indexOf("<svg");
+    if (start < 0)
+      return -1;
+    let quote = null;
+    for (let index = start + 4; index < svg.length; index += 1) {
+      const character = svg[index];
+      if (quote !== null) {
+        if (character === quote)
+          quote = null;
+        continue;
+      }
+      if (character === '"' || character === "'") {
+        quote = character;
+        continue;
+      }
+      if (character === ">")
+        return index;
     }
-    function injectIntoRoot(svg, inner) {
-      const end = rootTagEnd(svg);
-      if (end < 0 || svg[end - 1] === "/")
-        return svg;
-      return svg.slice(0, end + 1) + inner + svg.slice(end + 1);
+    return -1;
+  }
+  function injectIntoRoot(svg, inner) {
+    const end = rootTagEnd(svg);
+    if (end < 0 || svg[end - 1] === "/")
+      return svg;
+    return svg.slice(0, end + 1) + inner + svg.slice(end + 1);
+  }
+  function withMetadata(svg, notice) {
+    if (typeof notice !== "string" || notice === "")
+      return svg;
+    const escaped = notice.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return injectIntoRoot(svg, `<metadata>${escaped}</metadata>`);
+  }
+  function withStyle(svg, css) {
+    if (typeof css !== "string" || css === "")
+      return svg;
+    const safe = css.replace(/\]\]>/g, "]]]]><![CDATA[>");
+    return injectIntoRoot(svg, `<style type="text/css"><![CDATA[${safe}]]></style>`);
+  }
+  async function exportSvg(ctx, scene, svg) {
+    const { css, families } = await exportFonts(ctx, scene);
+    const styled = withStyle(svg, css);
+    return withMetadata(styled, fontNotice(families));
+  }
+  function pngInput(rendered, selfContained) {
+    return { ...rendered, svg: selfContained };
+  }
+  async function exportArtifacts(ctx, scene, rendered) {
+    const svg = await exportSvg(ctx, scene, rendered.svg);
+    return { svg, png: pngInput(rendered, svg) };
+  }
+  async function downloadSvg(filename, svg) {
+    downloadBlob(`${filename}.svg`, new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+  }
+  async function downloadPng(filename, rendered) {
+    const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rendered.svg)}`;
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error("the SVG could not be rasterised"));
+      image.src = svgUrl;
+    });
+    const longest = Math.max(rendered.width, 1, rendered.height);
+    const scale = Math.min(2, Math.max(MIN_PNG_SCALE, MAX_PNG_DIMENSION / longest));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(rendered.width * scale));
+    canvas.height = Math.max(1, Math.round(rendered.height * scale));
+    const context = canvas.getContext("2d");
+    if (context === null)
+      throw new Error("no 2d context");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve, reject) => {
+      canvas.toBlob((value) => value === null ? reject(new Error("the PNG could not be encoded")) : resolve(value), "image/png");
+    });
+    downloadBlob(`${filename}.png`, blob);
+  }
+  function renderSafely(scene) {
+    if (scene === null || scene === void 0)
+      return null;
+    try {
+      const stored = scene.appState !== null && typeof scene.appState === "object" ? scene.appState.viewBackgroundColor : void 0;
+      const background = typeof stored === "string" && stored.trim() !== "" ? stored : true;
+      return renderScene(scene.elements, { padding: 24, background, files: scene.files });
+    } catch (error) {
+      return { svg: "", width: 0, height: 0, error: String(error?.message ?? error) };
     }
-    function withMetadata(svg, notice) {
-      if (typeof notice !== "string" || notice === "")
-        return svg;
-      const escaped = notice.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      return injectIntoRoot(svg, `<metadata>${escaped}</metadata>`);
+  }
+
+  // src/viewer/scene.mjs
+  function pickSceneSlug(items, explicit) {
+    if (typeof explicit === "string" && explicit !== "")
+      return explicit;
+    if (!Array.isArray(items) || items.length === 0)
+      return "architecture";
+    let newest = items[items.length - 1];
+    for (const entry of items) {
+      const a = Number(entry?.updatedAt ?? 0);
+      const b = Number(newest?.updatedAt ?? 0);
+      if (a > b)
+        newest = entry;
     }
-    function withStyle(svg, css) {
-      if (typeof css !== "string" || css === "")
-        return svg;
-      const safe = css.replace(/\]\]>/g, "]]]]><![CDATA[>");
-      return injectIntoRoot(svg, `<style type="text/css"><![CDATA[${safe}]]></style>`);
-    }
-    const EXPORT_NOTICE = "Rendered by dsh-excalidraw. Embedded fonts: Comic Shanns (MIT), Virgil and Lilita One (SIL OFL 1.1); see the plugin's fonts/README.md.";
-    async function exportSvg(ctx, scene, svg) {
-      const { css, families } = await exportFonts(ctx, scene);
-      const styled = withStyle(svg, css);
-      return withMetadata(styled, fontNotice(families));
-    }
-    function pngInput(rendered, selfContained) {
-      return { ...rendered, svg: selfContained };
-    }
-    async function exportArtifacts(ctx, scene, rendered) {
-      const svg = await exportSvg(ctx, scene, rendered.svg);
-      return { svg, png: pngInput(rendered, svg) };
-    }
-    async function downloadSvg(filename, svg) {
-      downloadBlob(`${filename}.svg`, new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
-    }
-    async function downloadPng(filename, rendered) {
-      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rendered.svg)}`;
-      const image = new Image();
-      await new Promise((resolve, reject) => {
-        image.onload = () => resolve();
-        image.onerror = () => reject(new Error("the SVG could not be rasterised"));
-        image.src = svgUrl;
-      });
-      const longest = Math.max(rendered.width, 1, rendered.height);
-      const scale = Math.min(2, Math.max(MIN_PNG_SCALE, MAX_PNG_DIMENSION / longest));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(rendered.width * scale));
-      canvas.height = Math.max(1, Math.round(rendered.height * scale));
-      const context = canvas.getContext("2d");
-      if (context === null)
-        throw new Error("no 2d context");
-      context.fillStyle = "#ffffff";
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise((resolve, reject) => {
-        canvas.toBlob((value) => value === null ? reject(new Error("the PNG could not be encoded")) : resolve(value), "image/png");
-      });
-      downloadBlob(`${filename}.png`, blob);
-    }
-    function renderSafely(scene) {
-      if (scene === null || scene === void 0)
+    return typeof newest?.slug === "string" && newest.slug !== "" ? newest.slug : "architecture";
+  }
+  function followTarget(pinned, currentSlug) {
+    return pinned === true ? currentSlug : void 0;
+  }
+  function parseScene(input) {
+    if (input === null || input === void 0)
+      return null;
+    let doc;
+    if (typeof input === "string") {
+      if (input.trim() === "")
         return null;
       try {
-        const stored = scene.appState !== null && typeof scene.appState === "object" ? scene.appState.viewBackgroundColor : void 0;
-        const background = typeof stored === "string" && stored.trim() !== "" ? stored : true;
-        return renderScene(scene.elements, { padding: 24, background, files: scene.files });
-      } catch (error) {
-        return { svg: "", width: 0, height: 0, error: String(error?.message ?? error) };
-      }
-    }
-    const FIT_MARGIN = 0.94;
-    const USER_MIN_SCALE = 0.02;
-    const USER_MAX_SCALE = 16;
-    const ZOOM_STEP = 1.12;
-    const PAN_STEP = 40;
-    const DRAG_THRESHOLD = 3;
-    const HIT_SLOP = 6;
-    function wheelZoomFactor(deltaY, deltaMode = 0) {
-      const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? 400 : 1;
-      const amount = Math.max(-50, Math.min(50, (Number(deltaY) || 0) / unit));
-      return Math.pow(ZOOM_STEP, -amount / 50 * 2.5);
-    }
-    function wheelIntent(event) {
-      if (event?.ctrlKey === true || event?.metaKey === true)
-        return "zoom";
-      if (event?.shiftKey === true)
-        return "pan-x";
-      return "pan";
-    }
-    function zoomAt(view, point, factor, limits = {}) {
-      const min = limits.min ?? USER_MIN_SCALE;
-      const max = limits.max ?? USER_MAX_SCALE;
-      const scale = Math.min(max, Math.max(min, view.scale * factor));
-      const applied = scale / view.scale;
-      return {
-        scale,
-        x: point.x - (point.x - view.x) * applied,
-        y: point.y - (point.y - view.y) * applied
-      };
-    }
-    function panBy(view, dx, dy) {
-      return { scale: view.scale, x: view.x + dx, y: view.y + dy };
-    }
-    function screenToScene(view, rendered, point) {
-      return {
-        x: (point.x - view.x) / view.scale + rendered.width / 2,
-        y: (point.y - view.y) / view.scale + rendered.height / 2
-      };
-    }
-    function sceneToScreen(view, rendered, point) {
-      return {
-        x: (point.x - rendered.width / 2) * view.scale + view.x,
-        y: (point.y - rendered.height / 2) * view.scale + view.y
-      };
-    }
-    function selectionBounds(geometries, ids) {
-      if (!Array.isArray(geometries) || !Array.isArray(ids) || ids.length === 0)
+        doc = JSON.parse(input);
+      } catch {
         return null;
-      const wanted = new Set(ids);
-      let minX = Infinity;
-      let minY = Infinity;
-      let maxX = -Infinity;
-      let maxY = -Infinity;
-      let any = false;
-      for (const geometry of geometries) {
-        if (!wanted.has(geometry.id))
-          continue;
-        const box = geometry.box;
-        const angle = geometry.angle ?? 0;
-        const cos = Math.abs(Math.cos(angle));
-        const sin = Math.abs(Math.sin(angle));
-        const halfW = (box.width * cos + box.height * sin) / 2;
-        const halfH = (box.width * sin + box.height * cos) / 2;
-        const cx = box.x + box.width / 2;
-        const cy = box.y + box.height / 2;
-        any = true;
-        minX = Math.min(minX, cx - halfW);
-        minY = Math.min(minY, cy - halfH);
-        maxX = Math.max(maxX, cx + halfW);
-        maxY = Math.max(maxY, cy + halfH);
       }
-      return any ? { minX, minY, maxX, maxY } : null;
+    } else if (typeof input === "object") {
+      doc = input;
+    } else {
+      return null;
     }
-    function marqueeRect(sceneA, sceneB) {
-      return {
-        minX: Math.min(sceneA.x, sceneB.x),
-        minY: Math.min(sceneA.y, sceneB.y),
-        maxX: Math.max(sceneA.x, sceneB.x),
-        maxY: Math.max(sceneA.y, sceneB.y)
-      };
+    const elements = Array.isArray(doc) ? doc : doc?.elements;
+    if (!Array.isArray(elements))
+      return null;
+    return { elements, appState: doc?.appState ?? null, files: doc?.files ?? null };
+  }
+  function formatClock(value) {
+    const at = typeof value === "number" ? value : Date.parse(value);
+    if (!Number.isFinite(at))
+      return "";
+    try {
+      return new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    } catch {
+      return new Date(at).toISOString().slice(11, 16);
     }
-    function geometryScreenBox(view, rendered, geometry) {
+  }
+
+  // src/viewer/viewport.mjs
+  var MIN_SCALE = 1e-3;
+  var MAX_SCALE = 8;
+  var FIT_MARGIN = 0.94;
+  var USER_MIN_SCALE = 0.02;
+  var USER_MAX_SCALE = 16;
+  var ZOOM_STEP = 1.12;
+  var PAN_STEP = 40;
+  var DRAG_THRESHOLD = 3;
+  var HIT_SLOP = 6;
+  function wheelZoomFactor(deltaY, deltaMode = 0) {
+    const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? 400 : 1;
+    const amount = Math.max(-50, Math.min(50, (Number(deltaY) || 0) / unit));
+    return Math.pow(ZOOM_STEP, -amount / 50 * 2.5);
+  }
+  function wheelIntent(event) {
+    if (event?.ctrlKey === true || event?.metaKey === true)
+      return "zoom";
+    if (event?.shiftKey === true)
+      return "pan-x";
+    return "pan";
+  }
+  function zoomAt(view, point, factor, limits = {}) {
+    const min = limits.min ?? USER_MIN_SCALE;
+    const max = limits.max ?? USER_MAX_SCALE;
+    const scale = Math.min(max, Math.max(min, view.scale * factor));
+    const applied = scale / view.scale;
+    return {
+      scale,
+      x: point.x - (point.x - view.x) * applied,
+      y: point.y - (point.y - view.y) * applied
+    };
+  }
+  function panBy(view, dx, dy) {
+    return { scale: view.scale, x: view.x + dx, y: view.y + dy };
+  }
+  function screenToScene(view, rendered, point) {
+    return {
+      x: (point.x - view.x) / view.scale + rendered.width / 2,
+      y: (point.y - view.y) / view.scale + rendered.height / 2
+    };
+  }
+  function sceneToScreen(view, rendered, point) {
+    return {
+      x: (point.x - rendered.width / 2) * view.scale + view.x,
+      y: (point.y - rendered.height / 2) * view.scale + view.y
+    };
+  }
+  function selectionBounds(geometries, ids) {
+    if (!Array.isArray(geometries) || !Array.isArray(ids) || ids.length === 0)
+      return null;
+    const wanted = new Set(ids);
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    let any = false;
+    for (const geometry of geometries) {
+      if (!wanted.has(geometry.id))
+        continue;
       const box = geometry.box;
       const angle = geometry.angle ?? 0;
-      const width = Math.abs(box.width) * view.scale;
-      const height = Math.abs(box.height) * view.scale;
-      const centre = sceneToScreen(view, rendered, {
-        x: box.x + box.width / 2,
-        y: box.y + box.height / 2
-      });
-      return {
-        left: centre.x - width / 2,
-        top: centre.y - height / 2,
-        width,
-        height,
-        rotate: angle
-      };
+      const cos = Math.abs(Math.cos(angle));
+      const sin = Math.abs(Math.sin(angle));
+      const halfW = (box.width * cos + box.height * sin) / 2;
+      const halfH = (box.width * sin + box.height * cos) / 2;
+      const cx = box.x + box.width / 2;
+      const cy = box.y + box.height / 2;
+      any = true;
+      minX = Math.min(minX, cx - halfW);
+      minY = Math.min(minY, cy - halfH);
+      maxX = Math.max(maxX, cx + halfW);
+      maxY = Math.max(maxY, cy + halfH);
     }
-    function fitScaleFor(rendered, width, height) {
-      if (rendered === null || rendered.width <= 0 || rendered.height <= 0)
-        return 1;
-      if (width < 8 || height < 8)
-        return 1;
-      const raw = Math.min(width / rendered.width, height / rendered.height) * FIT_MARGIN;
-      return Math.min(MAX_SCALE, Math.max(MIN_SCALE, raw));
-    }
-    function SceneCanvas({ rendered, scene, t, error, status = "ready", onDoubleClick }) {
+    return any ? { minX, minY, maxX, maxY } : null;
+  }
+  function marqueeRect(sceneA, sceneB) {
+    return {
+      minX: Math.min(sceneA.x, sceneB.x),
+      minY: Math.min(sceneA.y, sceneB.y),
+      maxX: Math.max(sceneA.x, sceneB.x),
+      maxY: Math.max(sceneA.y, sceneB.y)
+    };
+  }
+  function geometryScreenBox(view, rendered, geometry) {
+    const box = geometry.box;
+    const angle = geometry.angle ?? 0;
+    const width = Math.abs(box.width) * view.scale;
+    const height = Math.abs(box.height) * view.scale;
+    const centre = sceneToScreen(view, rendered, {
+      x: box.x + box.width / 2,
+      y: box.y + box.height / 2
+    });
+    return {
+      left: centre.x - width / 2,
+      top: centre.y - height / 2,
+      width,
+      height,
+      rotate: angle
+    };
+  }
+  function fitScaleFor(rendered, width, height) {
+    if (rendered === null || rendered.width <= 0 || rendered.height <= 0)
+      return 1;
+    if (width < 8 || height < 8)
+      return 1;
+    const raw = Math.min(width / rendered.width, height / rendered.height) * FIT_MARGIN;
+    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, raw));
+  }
+
+  // src/viewer/canvas.mjs
+  function createSceneCanvas(React) {
+    const h = React.createElement;
+    const { useState, useEffect, useMemo, useRef, useCallback } = React;
+    return function SceneCanvas({ rendered, scene, t, error, status = "ready", onDoubleClick }) {
       const hostRef = useRef(null);
       const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
-      const [hostSize, setHostSize] = useState({ w: 0, h: 0 });
+      const [, setHostSize] = useState({ w: 0, h: 0 });
       const [dragging, setDragging] = useState(false);
       const [selection, setSelection] = useState([]);
       const [marquee, setMarquee] = useState(null);
@@ -2612,7 +2420,6 @@ ${rules.join("\n")}`;
         const host = hostRef.current;
         if (host === null)
           return;
-        const rect = host.getBoundingClientRect();
         const centre = { x: 0, y: 0 };
         if ((event.ctrlKey || event.metaKey) && (key === "a" || key === "A")) {
           event.preventDefault();
@@ -2751,8 +2558,141 @@ ${rules.join("\n")}`;
           h("button", { type: "button", className: "dsh-xcal-zbtn", title: t("fitToScreen"), "aria-label": t("fitToScreen"), "data-no-pan": "true", onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: fit }, "\u2922")
         )
       );
+    };
+  }
+
+  // src/viewer/locale.mjs
+  var LOCALE_NS = "excalidraw";
+  var DICT = {
+    en: {
+      title: "Excalidraw",
+      description: "Live Excalidraw scene of this workspace",
+      refresh: "Refresh",
+      refreshTitle: "Pull the newest scene from Excalidraw+",
+      empty: "No scene yet. Ask the agent to refresh from Excalidraw+ or import a local scene.",
+      loading: "Loading scene\u2026",
+      error: "Could not load the scene",
+      updated: "Updated",
+      elements: "elements",
+      noScene: "No scene yet",
+      readonly: "Read-only",
+      exportSvg: "SVG",
+      exportPng: "PNG",
+      exportSvgTitle: "Download the scene as SVG",
+      exportPngTitle: "Download the scene as PNG (up to 2x, capped at 2048 px)",
+      exportFailed: "Export failed",
+      follow: "Follow",
+      emptyHint: "Ask the agent to refresh or import a scene first",
+      canvasHint: "Drag to pan \xB7 \u2318/Ctrl + wheel or pinch to zoom \xB7 Shift-drag to select",
+      selected: "selected",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      resetZoom: "Reset zoom to 100%",
+      fitToScreen: "Fit to screen"
+    },
+    zh: {
+      title: "Excalidraw \u56FE",
+      description: "\u5F53\u524D\u5DE5\u4F5C\u533A\u7684\u5B9E\u65F6 Excalidraw \u573A\u666F",
+      refresh: "\u5237\u65B0",
+      refreshTitle: "\u4ECE Excalidraw+ \u62C9\u53D6\u6700\u65B0\u573A\u666F",
+      empty: "\u8FD8\u6CA1\u6709\u573A\u666F\u3002\u8BA9 agent \u4ECE Excalidraw+ \u5237\u65B0\uFF0C\u6216\u5BFC\u5165\u672C\u5730\u573A\u666F\u3002",
+      loading: "\u6B63\u5728\u52A0\u8F7D\u573A\u666F\u2026",
+      error: "\u573A\u666F\u52A0\u8F7D\u5931\u8D25",
+      updated: "\u66F4\u65B0\u4E8E",
+      elements: "\u4E2A\u5143\u7D20",
+      noScene: "\u6682\u65E0\u573A\u666F",
+      readonly: "\u53EA\u8BFB",
+      exportSvg: "SVG",
+      exportPng: "PNG",
+      exportSvgTitle: "\u628A\u5F53\u524D\u573A\u666F\u4E0B\u8F7D\u4E3A SVG",
+      exportPngTitle: "\u628A\u5F53\u524D\u573A\u666F\u4E0B\u8F7D\u4E3A PNG\uFF08\u6700\u591A 2 \u500D\uFF0C\u957F\u8FB9\u4E0A\u9650 2048 px\uFF09",
+      exportFailed: "\u5BFC\u51FA\u5931\u8D25",
+      follow: "\u8DDF\u968F\u6700\u65B0",
+      emptyHint: "\u5148\u8BA9 agent \u5237\u65B0\u6216\u5BFC\u5165\u4E00\u6B21\u573A\u666F",
+      canvasHint: "\u62D6\u52A8\u5E73\u79FB \xB7 \u2318/Ctrl + \u6EDA\u8F6E\u6216\u53CC\u6307\u7F29\u653E \xB7 Shift + \u62D6\u52A8\u6846\u9009",
+      selected: "\u5DF2\u9009\u4E2D",
+      zoomIn: "\u653E\u5927",
+      zoomOut: "\u7F29\u5C0F",
+      resetZoom: "\u91CD\u7F6E\u4E3A 100%",
+      fitToScreen: "\u9002\u5E94\u7A97\u53E3"
     }
-    function useScene(api, scope, visible, intervalMs) {
+  };
+  var LITERAL_FALLBACK = DICT.en;
+  var translateCache = /* @__PURE__ */ new WeakMap();
+  function createTranslate(ctx) {
+    if (ctx !== null && typeof ctx === "object") {
+      const cached = translateCache.get(ctx);
+      if (cached !== void 0)
+        return cached;
+      const fresh = buildTranslate(ctx);
+      translateCache.set(ctx, fresh);
+      return fresh;
+    }
+    return buildTranslate(ctx);
+  }
+  function buildTranslate(ctx) {
+    let bound = null;
+    let active = LITERAL_FALLBACK;
+    let unsubscribe = null;
+    try {
+      ctx.inject(["locale"], (lctx) => {
+        const service = lctx.locale;
+        if (service === void 0)
+          return;
+        try {
+          service.register(LOCALE_NS, DICT);
+        } catch (error) {
+          if (ctx.logger !== void 0)
+            ctx.logger.warn?.(`dsh-excalidraw: locale register failed: ${String(error)}`);
+        }
+        const snapshot = service.getSnapshot?.();
+        if (snapshot?.language !== void 0)
+          active = DICT[snapshot.language] ?? LITERAL_FALLBACK;
+        try {
+          const stop = service.subscribe?.((snap) => {
+            active = DICT[snap?.language] ?? LITERAL_FALLBACK;
+          });
+          if (typeof stop === "function")
+            unsubscribe = stop;
+        } catch {
+        }
+        bound = service.bind?.(LOCALE_NS) ?? null;
+      });
+    } catch {
+    }
+    const translate = (key) => {
+      if (typeof bound === "function") {
+        try {
+          const text = bound(key);
+          if (typeof text === "string" && text !== key)
+            return text;
+        } catch {
+        }
+      }
+      return active[key] ?? LITERAL_FALLBACK[key] ?? key;
+    };
+    if (typeof unsubscribe === "function") {
+      const dispose = () => {
+        try {
+          unsubscribe();
+        } catch {
+        }
+        translateCache.delete(ctx);
+      };
+      if (ctx?.effect !== void 0)
+        ctx.effect(() => dispose, "dsh-excalidraw: locale subscription");
+    }
+    return translate;
+  }
+
+  // src/viewer/use-scene.mjs
+  var POLL_FLOOR = 500;
+  var POLL_CEIL = 1e4;
+  var DEFAULT_POLL_MS = 1500;
+  function createUseScene(React) {
+    const { useState, useEffect, useRef, useCallback } = React;
+    return function useScene(api, scope, visible) {
+      const [intervalMs, setIntervalMs] = useState(DEFAULT_POLL_MS);
       const [state, setState] = useState({
         status: "idle",
         scene: null,
@@ -2865,12 +2805,15 @@ ${rules.join("\n")}`;
             if (cancelled)
               return;
             const asked = Number(rev.payload?.pollMs);
-            if (Number.isFinite(asked) && asked >= POLL_FLOOR && asked <= POLL_CEIL && asked !== hostPollMs) {
-              hostPollMs = asked;
-              setState((current2) => ({ ...current2 }));
+            if (Number.isFinite(asked) && asked >= POLL_FLOOR && asked <= POLL_CEIL && asked !== intervalMs) {
+              setIntervalMs(asked);
             }
-            if (rev.notModified === true)
+            if (rev.notModified === true) {
+              const current2 = stateRef.current;
+              if (current2.error)
+                await load(followTarget(pinnedRef.current, current2.slug), { silent: true });
               return;
+            }
             revEtagRef.current = rev.etag;
             const next = Number(rev.payload?.revision ?? 0);
             const current = stateRef.current;
@@ -2920,11 +2863,112 @@ ${rules.join("\n")}`;
         return load(void 0);
       }, [load]);
       return { ...state, refresh, load, pick, unpin };
+    };
+  }
+
+  // src/client.mjs
+  function createPlugin(React) {
+    const h = React.createElement;
+    const { useState, useEffect, useMemo, useRef, useCallback } = React;
+    const TAB_TYPE = "excalidraw";
+    const FOCUS_POLL = 6e3;
+    let pluginTranslate = null;
+    const SceneCanvas = createSceneCanvas(React);
+    const useScene = createUseScene(React);
+    let nativeCtx = null;
+    function nativeViewRequestAction(viewRequest) {
+      if (viewRequest === null || typeof viewRequest !== "object")
+        return null;
+      if (viewRequest.view !== TAB_TYPE && viewRequest.view !== "excalidraw")
+        return null;
+      return { follow: true };
+    }
+    function settleViewRequest(viewRequest, actions) {
+      if (nativeViewRequestAction(viewRequest) === null)
+        return false;
+      if (typeof actions?.unpin === "function")
+        actions.unpin();
+      if (typeof actions?.completeViewRequest === "function")
+        actions.completeViewRequest();
+      return true;
+    }
+    function NativeDesignView({ sessionId, viewRequest, completeViewRequest }) {
+      const lastViewRequestRef = useRef(null);
+      const ctx = nativeCtx;
+      const api = useMemo(() => createApi(ctx), [ctx]);
+      const t = useMemo(() => pluginTranslate ?? createTranslate(ctx), [ctx]);
+      const scope = useMemo(() => ({ sessionId }), [sessionId]);
+      const tab = useScene(api, scope, true);
+      const rendered = useMemo(() => renderSafely(tab.scene), [tab.scene]);
+      const [exportError, setExportError] = useState(null);
+      useEffect(() => {
+        if (viewRequest === lastViewRequestRef.current)
+          return;
+        if (viewRequest === null || viewRequest === void 0)
+          return;
+        lastViewRequestRef.current = viewRequest;
+        settleViewRequest(viewRequest, { unpin: tab.unpin, completeViewRequest });
+      }, [viewRequest, tab, completeViewRequest]);
+      const failed = tab.error !== null && tab.error !== void 0;
+      const subtitle = tab.status === "ready" && tab.scene !== null ? `${tab.slug ?? "architecture"} \xB7 ${tab.scene.elements.length} ${t("elements")}` : tab.status === "empty" ? t("noScene") : tab.status === "error" ? t("error") : t("loading");
+      const doExport = async (kind) => {
+        if (rendered === null || rendered.svg === "")
+          return;
+        setExportError(null);
+        try {
+          const artifacts = await exportArtifacts(ctx, tab.scene, rendered);
+          if (kind === "svg")
+            await downloadSvg(tab.slug ?? "excalidraw-scene", artifacts.svg);
+          else
+            await downloadPng(tab.slug ?? "excalidraw-scene", artifacts.png);
+        } catch (error) {
+          setExportError(String(error?.message ?? error));
+        }
+      };
+      return h(
+        "div",
+        { className: "dsh-xcal dsh-xcal-native" },
+        h(
+          "div",
+          { className: "dsh-xcal-head" },
+          h(
+            "div",
+            { className: "dsh-xcal-titles" },
+            h("div", { className: "dsh-xcal-title" }, t("title")),
+            h("div", { className: "dsh-xcal-sub" }, subtitle)
+          ),
+          h(
+            "div",
+            { className: "dsh-xcal-tools" },
+            h("span", { className: "dsh-xcal-grow" }),
+            h("button", {
+              type: "button",
+              className: "dsh-xcal-btn",
+              title: t("exportSvgTitle"),
+              disabled: rendered === null || rendered.svg === "",
+              onClick: () => doExport("svg")
+            }, t("exportSvg")),
+            h("button", {
+              type: "button",
+              className: "dsh-xcal-btn",
+              disabled: rendered === null || rendered.svg === "",
+              onClick: () => doExport("png")
+            }, t("exportPng"))
+          )
+        ),
+        h(SceneCanvas, { rendered, scene: tab.scene, t, error: tab.error, status: tab.status }),
+        h(
+          "div",
+          { className: "dsh-xcal-foot" },
+          h("span", { className: `dsh-xcal-dot${failed || exportError !== null ? " error" : ""}` }),
+          h("span", { title: tab.error ?? exportError ?? "" }, failed ? `${tab.error !== null && tab.error !== void 0 ? t("error") : t("exportFailed")}: ${String(tab.error ?? exportError ?? "").slice(0, 80)}` : t("readonly"))
+        )
+      );
     }
     function DesignTab({ ctx, store, scope, visible }) {
       const api = useMemo(() => createApi(ctx), [ctx]);
-      const t = useMemo(() => createTranslate(ctx), [ctx]);
-      const tab = useScene(api, scope, visible, hostPollMs);
+      const t = useMemo(() => pluginTranslate ?? createTranslate(ctx), [ctx]);
+      const tab = useScene(api, scope, visible);
       const rendered = useMemo(() => renderSafely(tab.scene), [tab.scene]);
       const [exportError, setExportError] = useState(null);
       const [exporting, setExporting] = useState(false);
@@ -3013,7 +3057,7 @@ ${rules.join("\n")}`;
       );
     }
     function FileScene({ ctx, content, path, title }) {
-      const t = useMemo(() => createTranslate(ctx), [ctx]);
+      const t = useMemo(() => pluginTranslate ?? createTranslate(ctx), [ctx]);
       const scene = useMemo(() => parseScene(content ?? ""), [content]);
       const rendered = useMemo(() => renderSafely(scene), [scene]);
       const label = title ?? path?.split("/").pop() ?? "scene";
@@ -3067,23 +3111,6 @@ ${rules.join("\n")}`;
         )
       );
     }
-    const ICON = h(
-      "svg",
-      {
-        viewBox: "0 0 24 24",
-        width: 16,
-        height: 16,
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: 1.6,
-        strokeLinecap: "round",
-        "aria-hidden": true
-      },
-      h("rect", { x: 2.5, y: 4.5, width: 7, height: 5, rx: 1.4 }),
-      h("rect", { x: 14.5, y: 14.5, width: 7, height: 5, rx: 1.4 }),
-      h("path", { d: "M9.5 7h2.8a2 2 0 0 1 2 2v5.6" }),
-      h("path", { d: "M13.4 12.9l1 1.6 1.6-1" })
-    );
     function iconOf(size) {
       return h(
         "svg",
@@ -3223,7 +3250,7 @@ ${rules.join("\n")}`;
         pngInput,
         matchesUnicodeRange,
         parseUnicodeRange,
-        DICT: DICT2,
+        DICT,
         LITERAL_FALLBACK,
         TAB_TYPE,
         LOCALE_NS
@@ -3330,65 +3357,387 @@ ${rules.join("\n")}`;
     };
   }
 
-  // src/editor/api.mjs
-  function createEditorApi(baseUrl) {
-    const base = typeof baseUrl === "string" && baseUrl.trim() || "/excalidraw/api";
-    const reporting = typeof window !== "undefined" && typeof window.document === "object";
-    const apiUrl = (path, params) => {
-      const search = new URLSearchParams();
-      for (const [key, value] of Object.entries(params ?? {})) {
-        if (value === void 0 || value === null || value === "")
-          continue;
-        search.set(key, String(value));
+  // src/editor/preferences.mjs
+  var EDITOR_LANGUAGES = Object.freeze([
+    { id: "auto", key: "lang.auto", shortKey: "lang.auto.short" },
+    { id: "zh-CN", label: "\u7B80\u4F53\u4E2D\u6587", short: "\u4E2D\u6587" },
+    { id: "en", label: "English", short: "EN" }
+  ]);
+  var LANGUAGE_STORAGE_KEY = "dsh.excalidraw.editor-language";
+  var LOCALE_FAMILIES = Object.freeze([
+    ["zh-TW", ["zh-tw", "zh-hk", "zh-hant"]],
+    ["zh-CN", ["zh"]],
+    ["ja-JP", ["ja"]],
+    ["ko-KR", ["ko"]],
+    ["de-DE", ["de"]],
+    ["fr-FR", ["fr"]],
+    ["es-ES", ["es"]],
+    ["ru-RU", ["ru"]],
+    ["pt-BR", ["pt"]],
+    ["it-IT", ["it"]],
+    ["nl-NL", ["nl"]],
+    ["pl-PL", ["pl"]],
+    ["tr-TR", ["tr"]],
+    ["vi-VN", ["vi"]],
+    ["th-TH", ["th"]]
+  ]);
+  function resolveLanguage(choice, dshLocale) {
+    const picked = typeof choice === "string" ? choice.trim() : "";
+    if (picked !== "" && picked !== "auto")
+      return picked;
+    const id = String(dshLocale ?? "").toLowerCase();
+    for (const [code, prefixes] of LOCALE_FAMILIES) {
+      if (prefixes.some((prefix) => id.startsWith(prefix)))
+        return code;
+    }
+    return "en";
+  }
+  function dictFor(language) {
+    const id = String(language ?? "").toLowerCase();
+    if (id.startsWith("zh"))
+      return DICT2.zh;
+    return DICT2.en;
+  }
+  function pickLocaleId(snapshot) {
+    if (snapshot === null || typeof snapshot !== "object")
+      return void 0;
+    for (const key of ["id", "locale", "language", "code"]) {
+      const value = snapshot[key];
+      if (typeof value === "string" && value !== "")
+        return value;
+    }
+    return void 0;
+  }
+  function readLanguageChoice() {
+    try {
+      const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      if (typeof stored === "string" && stored !== "")
+        return stored;
+    } catch {
+    }
+    return "auto";
+  }
+  function writeLanguageChoice(id) {
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, id);
+    } catch {
+    }
+  }
+  var BACKGROUND_STORAGE_KEY = "dsh.excalidraw.editor-background";
+  var BACKGROUND_PRESETS = Object.freeze([
+    { id: "auto", key: "bg.auto" },
+    { id: "white", key: "bg.white", color: "#ffffff" },
+    { id: "paper", key: "bg.paper", color: "#f7f4ed" },
+    { id: "mist", key: "bg.mist", color: "#eef2f7" },
+    { id: "sage", key: "bg.sage", color: "#eef4ec" },
+    { id: "black", key: "bg.black", color: "#000000" },
+    { id: "ink", key: "bg.ink", color: "#111417" },
+    { id: "slate", key: "bg.slate", color: "#1e2430" },
+    { id: "navy", key: "bg.navy", color: "#0d1a2b" }
+  ]);
+  function presetById(id) {
+    const wanted = typeof id === "string" ? id : "";
+    return BACKGROUND_PRESETS.find((preset) => preset.id === wanted) ?? BACKGROUND_PRESETS[0];
+  }
+  function backgroundFor(choice, dark, storedColor) {
+    const preset = presetById(choice);
+    if (preset.color !== void 0)
+      return preset.color;
+    if (typeof storedColor === "string" && storedColor.trim() !== "")
+      return storedColor;
+    return dark === true ? "#121212" : "#ffffff";
+  }
+  function readBackgroundChoice() {
+    try {
+      const stored = localStorage.getItem(BACKGROUND_STORAGE_KEY);
+      if (typeof stored === "string" && presetById(stored).id === stored)
+        return stored;
+    } catch {
+    }
+    return "auto";
+  }
+  function writeBackgroundChoice(id) {
+    try {
+      localStorage.setItem(BACKGROUND_STORAGE_KEY, id);
+    } catch {
+    }
+  }
+  var DICT2 = {
+    en: {
+      "tab.title": "Excalidraw",
+      "tab.guide": "Draw or edit the diagram here",
+      loading: "Loading scene\u2026",
+      retry: "Retry",
+      empty: "No scene yet.",
+      "new": "New",
+      "new.name": "Scene name",
+      create: "Create",
+      cancel: "Cancel",
+      delete: "Delete",
+      "delete.ask": "Delete this scene?",
+      "delete.failed": "Could not delete the scene",
+      saving: "Saving\u2026",
+      saved: "Saved",
+      dirty: "Unsaved changes",
+      failed: "Save failed",
+      "reload.banner": "This scene changed on disk. Reloading discards unsaved changes.",
+      "reload.action": "Load the new version",
+      "load.failed": "Could not load the scene",
+      "save.failed": "Could not save the scene",
+      "scene.label": "Scene",
+      "editor.unavailable": "The Excalidraw editor could not be loaded.",
+      "lang.label": "Editor language",
+      "lang.auto": "Automatic",
+      "lang.auto.short": "Auto",
+      "bg.label": "Canvas background",
+      "bg.auto": "Follow theme",
+      "bg.white": "White",
+      "bg.paper": "Paper",
+      "bg.mist": "Mist",
+      "bg.sage": "Sage",
+      "bg.black": "Black",
+      "bg.ink": "Ink",
+      "bg.slate": "Slate",
+      "bg.navy": "Navy",
+      "readable.label": "DSH readable",
+      "readable.hint": "Tell the agent about this canvas in its system prompt. Off: the plugin injects no prompt section at all."
+    },
+    zh: {
+      "tab.title": "Excalidraw",
+      "tab.guide": "\u5728\u8FD9\u91CC\u76F4\u63A5\u753B\u56FE\u6216\u4FEE\u6539\u56FE",
+      loading: "\u6B63\u5728\u8F7D\u5165\u573A\u666F\u2026",
+      retry: "\u91CD\u8BD5",
+      empty: "\u8FD8\u6CA1\u6709\u573A\u666F\u3002",
+      "new": "\u65B0\u5EFA",
+      "new.name": "\u573A\u666F\u540D\u79F0",
+      create: "\u521B\u5EFA",
+      cancel: "\u53D6\u6D88",
+      delete: "\u5220\u9664",
+      "delete.ask": "\u5220\u9664\u8FD9\u4E2A\u573A\u666F\uFF1F",
+      "delete.failed": "\u65E0\u6CD5\u5220\u9664\u573A\u666F",
+      saving: "\u4FDD\u5B58\u4E2D\u2026",
+      saved: "\u5DF2\u4FDD\u5B58",
+      dirty: "\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539",
+      failed: "\u4FDD\u5B58\u5931\u8D25",
+      "reload.banner": "\u78C1\u76D8\u4E0A\u7684\u573A\u666F\u5DF2\u66F4\u6539\u3002\u91CD\u65B0\u8F7D\u5165\u4F1A\u4E22\u5F03\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\u3002",
+      "reload.action": "\u8F7D\u5165\u65B0\u7248\u672C",
+      "load.failed": "\u65E0\u6CD5\u8F7D\u5165\u573A\u666F",
+      "save.failed": "\u65E0\u6CD5\u4FDD\u5B58\u573A\u666F",
+      "scene.label": "\u573A\u666F",
+      "editor.unavailable": "Excalidraw \u7F16\u8F91\u5668\u52A0\u8F7D\u5931\u8D25\u3002",
+      "lang.label": "\u7F16\u8F91\u5668\u8BED\u8A00",
+      "lang.auto": "\u8DDF\u968F DSH",
+      "lang.auto.short": "\u81EA\u52A8",
+      "bg.label": "\u753B\u5E03\u80CC\u666F",
+      "bg.auto": "\u8DDF\u968F\u4E3B\u9898",
+      "bg.white": "\u767D\u8272",
+      "bg.paper": "\u7EB8\u5F20",
+      "bg.mist": "\u96FE\u84DD",
+      "bg.sage": "\u6D45\u7EFF",
+      "bg.black": "\u7EAF\u9ED1",
+      "bg.ink": "\u58A8\u9ED1",
+      "bg.slate": "\u77F3\u677F",
+      "bg.navy": "\u6DF1\u6D77",
+      "readable.label": "DSH\u53EF\u8BFB",
+      "readable.hint": "\u8BA9\u667A\u80FD\u4F53\u7684\u7CFB\u7EDF\u63D0\u793A\u8BCD\u77E5\u9053\u8FD9\u5757\u753B\u5E03\u7684\u5B58\u5728\u3002\u5173\u95ED\u540E\u63D2\u4EF6\u4E0D\u518D\u6CE8\u5165\u4EFB\u4F55\u63D0\u793A\u8BCD\u6BB5\u843D\u3002"
+    }
+  };
+  function isDarkTheme(snapshot) {
+    const named = String(snapshot?.theme ?? snapshot?.id ?? snapshot?.mode ?? snapshot?.resolved ?? "").toLowerCase();
+    if (named.includes("dark"))
+      return true;
+    if (named.includes("light"))
+      return false;
+    if (typeof document === "undefined")
+      return false;
+    try {
+      const scheme = String(globalThis.getComputedStyle?.(document.documentElement)?.colorScheme ?? "").toLowerCase();
+      if (scheme.includes("dark"))
+        return true;
+      if (scheme.includes("light"))
+        return false;
+    } catch {
+    }
+    return false;
+  }
+
+  // src/editor/toolbar.mjs
+  function createToolbar(React, postJson) {
+    const h = React.createElement;
+    const { useState } = React;
+    function trashIcon() {
+      return h(
+        "svg",
+        {
+          viewBox: "0 0 16 16",
+          width: 14,
+          height: 14,
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.4,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          "aria-hidden": "true",
+          focusable: "false"
+        },
+        h("path", { d: "M2.5 4.5h11" }),
+        h("path", { d: "M6 4.5V3.2h4v1.3" }),
+        h("path", { d: "M3.8 4.5l.7 8.1h7l.7-8.1" }),
+        h("path", { d: "M6.5 7v3.6M9.5 7v3.6" })
+      );
+    }
+    function chevronIcon() {
+      return h("svg", {
+        viewBox: "0 0 10 10",
+        width: 10,
+        height: 10,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.3,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        focusable: "false"
+      }, h("path", { d: "M2.2 3.8 5 6.6l2.8-2.8" }));
+    }
+    function plusIcon() {
+      return h("svg", {
+        viewBox: "0 0 16 16",
+        width: 14,
+        height: 14,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.5,
+        strokeLinecap: "round",
+        "aria-hidden": "true",
+        focusable: "false"
+      }, h("path", { d: "M8 3v10M3 8h10" }));
+    }
+    return function useToolbar(scene, { t, language, setLanguage, readable, setReadable }) {
+      const { body, slug, scenes, status, busy, switchTo, createScene: create, removeScene: remove } = scene;
+      const [creating, setCreating] = useState(false);
+      const [confirmingDelete, setConfirmingDelete] = useState(false);
+      const [draft, setDraft] = useState("");
+      async function createScene() {
+        if (await create(draft)) {
+          setCreating(false);
+          setDraft("");
+        }
       }
-      const query = search.toString();
-      return `${base}${path}${query === "" ? "" : `?${query}`}`;
+      function removeScene() {
+        setConfirmingDelete(false);
+        return remove();
+      }
+      const options = scenes.map((entry) => h("option", { key: entry.slug, value: entry.slug }, entry.name ?? entry.slug));
+      if (!scenes.some((entry) => entry.slug === slug))
+        options.push(h("option", { key: slug, value: slug }, slug));
+      const statusText = status === "saving" ? t("saving") : status === "dirty" ? t("dirty") : status === "failed" ? t("failed") : "";
+      const languageOptions = EDITOR_LANGUAGES.map((entry) => h("option", {
+        key: entry.id,
+        value: entry.id,
+        title: typeof entry.label === "string" ? entry.label : t(entry.key)
+      }, typeof entry.short === "string" ? entry.short : t(entry.shortKey)));
+      const field = (className, title, value, onChange, options2) => h(
+        "span",
+        { className: `dsh-exc-field ${className}`, title },
+        h("select", {
+          className: "dsh-exc-select",
+          disabled: className === "dsh-exc-scene" && (busy || !body),
+          value,
+          "aria-label": title,
+          onChange
+        }, options2),
+        h("span", { className: "dsh-exc-chevron", "aria-hidden": "true" }, chevronIcon())
+      );
+      const toggleReadable = () => {
+        const next = readable !== true;
+        setReadable(next);
+        postJson("/prompt", { enabled: next }).catch(() => setReadable(!next));
+      };
+      return confirmingDelete ? h(
+        "div",
+        { className: "dsh-exc-bar dsh-exc-confirm", role: "alertdialog", "aria-label": t("delete.ask") },
+        h("span", { className: "dsh-exc-confirm-text" }, `${t("delete.ask")} \u201C${slug}\u201D`),
+        h("button", { type: "button", className: "dsh-exc-text dsh-exc-danger", onClick: removeScene }, t("delete")),
+        h("button", { type: "button", className: "dsh-exc-text dsh-exc-quiet", onClick: () => setConfirmingDelete(false) }, t("cancel"))
+      ) : h(
+        "div",
+        { className: "dsh-exc-bar" },
+        // New scene first: it is the most reached-for action in the tab.
+        creating ? null : h("button", {
+          type: "button",
+          className: "dsh-exc-icon",
+          disabled: busy || !body,
+          onClick: () => setCreating(true),
+          title: t("new"),
+          "aria-label": t("new")
+        }, plusIcon()),
+        creating ? h(
+          "span",
+          { className: "dsh-exc-create" },
+          h("input", {
+            className: "dsh-exc-input",
+            value: draft,
+            placeholder: t("new.name"),
+            "aria-label": t("new.name"),
+            autoFocus: true,
+            onChange: (event) => setDraft(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key === "Enter")
+                createScene();
+              if (event.key === "Escape") {
+                setCreating(false);
+                setDraft("");
+              }
+            }
+          }),
+          h("button", { type: "button", className: "dsh-exc-text", disabled: busy, onClick: createScene }, t("create")),
+          h("button", { type: "button", className: "dsh-exc-text dsh-exc-quiet", onClick: () => {
+            setCreating(false);
+            setDraft("");
+          } }, t("cancel"))
+        ) : field("dsh-exc-scene", t("scene.label"), slug, (event) => {
+          switchTo(event.target.value);
+        }, options),
+        h("span", { className: "dsh-exc-spacer" }),
+        statusText === "" ? null : h("span", {
+          className: `dsh-exc-status dsh-exc-status-${status}`,
+          role: "status",
+          "aria-live": "polite"
+        }, statusText),
+        // "DSH readable": whether the agent's system prompt is told about this
+        // canvas. Sits in the top-right cluster, next to the language chooser.
+        h(
+          "label",
+          { className: "dsh-exc-switch", title: t("readable.hint") },
+          h("input", {
+            type: "checkbox",
+            className: "dsh-exc-switch-input",
+            checked: readable,
+            onChange: toggleReadable,
+            role: "switch",
+            "aria-label": t("readable.label"),
+            "aria-checked": readable === true ? "true" : "false",
+            "data-testid": "dsh-exc-readable"
+          }),
+          h("span", { className: "dsh-exc-switch-track", "aria-hidden": "true" }),
+          h("span", { className: "dsh-exc-switch-text" }, t("readable.label"))
+        ),
+        field("dsh-exc-lang", t("lang.label"), language, (event) => {
+          const next = event.target.value;
+          setLanguage(next);
+          writeLanguageChoice(next);
+        }, languageOptions),
+        h("button", {
+          type: "button",
+          className: "dsh-exc-icon dsh-exc-icon-danger",
+          disabled: busy || !body,
+          onClick: () => setConfirmingDelete(true),
+          title: t("delete"),
+          "aria-label": t("delete")
+        }, trashIcon())
+      );
     };
-    async function requestJson(url, init, onResponse) {
-      const response = await fetch(url, { ...init, signal: AbortSignal.timeout(1e4) });
-      if (response.ok === true) {
-        onResponse?.(response);
-        return response.json();
-      }
-      let message, code;
-      try {
-        const body = await response.json();
-        code = body?.error;
-        if (typeof body?.message === "string")
-          message = body.message.trim();
-      } catch {
-      }
-      throw Object.assign(new Error(message || `HTTP ${response.status}`), { code, status: response.status });
-    }
-    function getJson(path, params, onResponse) {
-      return requestJson(apiUrl(path, params), { headers: { accept: "application/json" } }, onResponse);
-    }
-    async function postJson(path, payload) {
-      return requestJson(apiUrl(path), {
-        method: "POST",
-        headers: { "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify(payload)
-      });
-    }
-    function sendReport(stage, detail, sessionId) {
-      if (reporting !== true)
-        return;
-      try {
-        const body = JSON.stringify({
-          sessionId,
-          stage,
-          detail: typeof detail === "string" ? detail : JSON.stringify(detail ?? null)
-        });
-        fetch(`${base}/diagnostic`, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body
-        }).catch(() => {
-        });
-      } catch {
-      }
-    }
-    return { getJson, postJson, sendReport };
   }
 
   // src/editor/use-editor-scene.mjs
@@ -3782,195 +4131,7 @@ ${rules.join("\n")}`;
     };
   }
 
-  // src/editor/plugin.mjs
-  var EDITOR_TAB_ID = "dsh-excalidraw/editor";
-  var EDITOR_KIND = "excalidraw";
-  var EDITOR_NS = "dshExcalidrawEditor";
-  var EDITOR_ASSET_BASE = "/excalidraw/editor-assets/";
-  var EDITOR_LANGUAGES = Object.freeze([
-    { id: "auto", key: "lang.auto", shortKey: "lang.auto.short" },
-    { id: "zh-CN", label: "\u7B80\u4F53\u4E2D\u6587", short: "\u4E2D\u6587" },
-    { id: "en", label: "English", short: "EN" }
-  ]);
-  var LANGUAGE_STORAGE_KEY = "dsh.excalidraw.editor-language";
-  var LOCALE_FAMILIES = Object.freeze([
-    ["zh-TW", ["zh-tw", "zh-hk", "zh-hant"]],
-    ["zh-CN", ["zh"]],
-    ["ja-JP", ["ja"]],
-    ["ko-KR", ["ko"]],
-    ["de-DE", ["de"]],
-    ["fr-FR", ["fr"]],
-    ["es-ES", ["es"]],
-    ["ru-RU", ["ru"]],
-    ["pt-BR", ["pt"]],
-    ["it-IT", ["it"]],
-    ["nl-NL", ["nl"]],
-    ["pl-PL", ["pl"]],
-    ["tr-TR", ["tr"]],
-    ["vi-VN", ["vi"]],
-    ["th-TH", ["th"]]
-  ]);
-  function resolveLanguage(choice, dshLocale) {
-    const picked = typeof choice === "string" ? choice.trim() : "";
-    if (picked !== "" && picked !== "auto")
-      return picked;
-    const id = String(dshLocale ?? "").toLowerCase();
-    for (const [code, prefixes] of LOCALE_FAMILIES) {
-      if (prefixes.some((prefix) => id.startsWith(prefix)))
-        return code;
-    }
-    return "en";
-  }
-  function dictFor(language) {
-    const id = String(language ?? "").toLowerCase();
-    if (id.startsWith("zh"))
-      return DICT.zh;
-    return DICT.en;
-  }
-  function pickLocaleId(snapshot) {
-    if (snapshot === null || typeof snapshot !== "object")
-      return void 0;
-    for (const key of ["id", "locale", "language", "code"]) {
-      const value = snapshot[key];
-      if (typeof value === "string" && value !== "")
-        return value;
-    }
-    return void 0;
-  }
-  function readLanguageChoice() {
-    try {
-      const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      if (typeof stored === "string" && stored !== "")
-        return stored;
-    } catch {
-    }
-    return "auto";
-  }
-  function writeLanguageChoice(id) {
-    try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, id);
-    } catch {
-    }
-  }
-  var BACKGROUND_STORAGE_KEY = "dsh.excalidraw.editor-background";
-  var BACKGROUND_PRESETS = Object.freeze([
-    { id: "auto", key: "bg.auto" },
-    { id: "white", key: "bg.white", color: "#ffffff" },
-    { id: "paper", key: "bg.paper", color: "#f7f4ed" },
-    { id: "mist", key: "bg.mist", color: "#eef2f7" },
-    { id: "sage", key: "bg.sage", color: "#eef4ec" },
-    { id: "black", key: "bg.black", color: "#000000" },
-    { id: "ink", key: "bg.ink", color: "#111417" },
-    { id: "slate", key: "bg.slate", color: "#1e2430" },
-    { id: "navy", key: "bg.navy", color: "#0d1a2b" }
-  ]);
-  function presetById(id) {
-    const wanted = typeof id === "string" ? id : "";
-    return BACKGROUND_PRESETS.find((preset) => preset.id === wanted) ?? BACKGROUND_PRESETS[0];
-  }
-  function backgroundFor(choice, dark, storedColor) {
-    const preset = presetById(choice);
-    if (preset.color !== void 0)
-      return preset.color;
-    if (typeof storedColor === "string" && storedColor.trim() !== "")
-      return storedColor;
-    return dark === true ? "#121212" : "#ffffff";
-  }
-  function readBackgroundChoice() {
-    try {
-      const stored = localStorage.getItem(BACKGROUND_STORAGE_KEY);
-      if (typeof stored === "string" && presetById(stored).id === stored)
-        return stored;
-    } catch {
-    }
-    return "auto";
-  }
-  function writeBackgroundChoice(id) {
-    try {
-      localStorage.setItem(BACKGROUND_STORAGE_KEY, id);
-    } catch {
-    }
-  }
-  var DICT = {
-    en: {
-      "tab.title": "Excalidraw",
-      "tab.guide": "Draw or edit the diagram here",
-      loading: "Loading scene\u2026",
-      retry: "Retry",
-      empty: "No scene yet.",
-      "new": "New",
-      "new.name": "Scene name",
-      create: "Create",
-      cancel: "Cancel",
-      delete: "Delete",
-      "delete.ask": "Delete this scene?",
-      "delete.failed": "Could not delete the scene",
-      saving: "Saving\u2026",
-      saved: "Saved",
-      dirty: "Unsaved changes",
-      failed: "Save failed",
-      "reload.banner": "This scene changed on disk. Reloading discards unsaved changes.",
-      "reload.action": "Load the new version",
-      "load.failed": "Could not load the scene",
-      "save.failed": "Could not save the scene",
-      "scene.label": "Scene",
-      "editor.unavailable": "The Excalidraw editor could not be loaded.",
-      "lang.label": "Editor language",
-      "lang.auto": "Automatic",
-      "lang.auto.short": "Auto",
-      "bg.label": "Canvas background",
-      "bg.auto": "Follow theme",
-      "bg.white": "White",
-      "bg.paper": "Paper",
-      "bg.mist": "Mist",
-      "bg.sage": "Sage",
-      "bg.black": "Black",
-      "bg.ink": "Ink",
-      "bg.slate": "Slate",
-      "bg.navy": "Navy",
-      "readable.label": "DSH readable",
-      "readable.hint": "Tell the agent about this canvas in its system prompt. Off: the plugin injects no prompt section at all."
-    },
-    zh: {
-      "tab.title": "Excalidraw",
-      "tab.guide": "\u5728\u8FD9\u91CC\u76F4\u63A5\u753B\u56FE\u6216\u4FEE\u6539\u56FE",
-      loading: "\u6B63\u5728\u8F7D\u5165\u573A\u666F\u2026",
-      retry: "\u91CD\u8BD5",
-      empty: "\u8FD8\u6CA1\u6709\u573A\u666F\u3002",
-      "new": "\u65B0\u5EFA",
-      "new.name": "\u573A\u666F\u540D\u79F0",
-      create: "\u521B\u5EFA",
-      cancel: "\u53D6\u6D88",
-      delete: "\u5220\u9664",
-      "delete.ask": "\u5220\u9664\u8FD9\u4E2A\u573A\u666F\uFF1F",
-      "delete.failed": "\u65E0\u6CD5\u5220\u9664\u573A\u666F",
-      saving: "\u4FDD\u5B58\u4E2D\u2026",
-      saved: "\u5DF2\u4FDD\u5B58",
-      dirty: "\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539",
-      failed: "\u4FDD\u5B58\u5931\u8D25",
-      "reload.banner": "\u78C1\u76D8\u4E0A\u7684\u573A\u666F\u5DF2\u66F4\u6539\u3002\u91CD\u65B0\u8F7D\u5165\u4F1A\u4E22\u5F03\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\u3002",
-      "reload.action": "\u8F7D\u5165\u65B0\u7248\u672C",
-      "load.failed": "\u65E0\u6CD5\u8F7D\u5165\u573A\u666F",
-      "save.failed": "\u65E0\u6CD5\u4FDD\u5B58\u573A\u666F",
-      "scene.label": "\u573A\u666F",
-      "editor.unavailable": "Excalidraw \u7F16\u8F91\u5668\u52A0\u8F7D\u5931\u8D25\u3002",
-      "lang.label": "\u7F16\u8F91\u5668\u8BED\u8A00",
-      "lang.auto": "\u8DDF\u968F DSH",
-      "lang.auto.short": "\u81EA\u52A8",
-      "bg.label": "\u753B\u5E03\u80CC\u666F",
-      "bg.auto": "\u8DDF\u968F\u4E3B\u9898",
-      "bg.white": "\u767D\u8272",
-      "bg.paper": "\u7EB8\u5F20",
-      "bg.mist": "\u96FE\u84DD",
-      "bg.sage": "\u6D45\u7EFF",
-      "bg.black": "\u7EAF\u9ED1",
-      "bg.ink": "\u58A8\u9ED1",
-      "bg.slate": "\u77F3\u677F",
-      "bg.navy": "\u6DF1\u6D77",
-      "readable.label": "DSH\u53EF\u8BFB",
-      "readable.hint": "\u8BA9\u667A\u80FD\u4F53\u7684\u7CFB\u7EDF\u63D0\u793A\u8BCD\u77E5\u9053\u8FD9\u5757\u753B\u5E03\u7684\u5B58\u5728\u3002\u5173\u95ED\u540E\u63D2\u4EF6\u4E0D\u518D\u6CE8\u5165\u4EFB\u4F55\u63D0\u793A\u8BCD\u6BB5\u843D\u3002"
-    }
-  };
+  // src/editor/surface.mjs
   var APP_STATE_KEYS = [
     "viewBackgroundColor",
     "gridSize",
@@ -4011,24 +4172,6 @@ ${rules.join("\n")}`;
       return void 0;
     }
   }
-  function isDarkTheme(snapshot) {
-    const named = String(snapshot?.theme ?? snapshot?.id ?? snapshot?.mode ?? snapshot?.resolved ?? "").toLowerCase();
-    if (named.includes("dark"))
-      return true;
-    if (named.includes("light"))
-      return false;
-    if (typeof document === "undefined")
-      return false;
-    try {
-      const scheme = String(globalThis.getComputedStyle?.(document.documentElement)?.colorScheme ?? "").toLowerCase();
-      if (scheme.includes("dark"))
-        return true;
-      if (scheme.includes("light"))
-        return false;
-    } catch {
-    }
-    return false;
-  }
   function styleElement(css) {
     if (typeof document === "undefined" || typeof css !== "string" || css === "")
       return () => {
@@ -4046,9 +4189,9 @@ ${rules.join("\n")}`;
       element.remove();
     };
   }
-  function createEditorPlugin(React, options = {}) {
-    const transport = createEditorApi(options.base);
+  function createSessionEditor(React, options, transport) {
     const { getJson, postJson, sendReport } = transport;
+    const useToolbar = createToolbar(React, postJson);
     const useEditorScene = createUseEditorScene(React, transport);
     const css = typeof options.css === "string" ? options.css : "";
     const load = typeof options.load === "function" ? options.load : () => {
@@ -4081,54 +4224,6 @@ ${rules.join("\n")}`;
         }
         return this.props.children;
       }
-    }
-    function trashIcon() {
-      return h(
-        "svg",
-        {
-          viewBox: "0 0 16 16",
-          width: 14,
-          height: 14,
-          fill: "none",
-          stroke: "currentColor",
-          strokeWidth: 1.4,
-          strokeLinecap: "round",
-          strokeLinejoin: "round",
-          "aria-hidden": "true",
-          focusable: "false"
-        },
-        h("path", { d: "M2.5 4.5h11" }),
-        h("path", { d: "M6 4.5V3.2h4v1.3" }),
-        h("path", { d: "M3.8 4.5l.7 8.1h7l.7-8.1" }),
-        h("path", { d: "M6.5 7v3.6M9.5 7v3.6" })
-      );
-    }
-    function chevronIcon() {
-      return h("svg", {
-        viewBox: "0 0 10 10",
-        width: 10,
-        height: 10,
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: 1.3,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        "aria-hidden": "true",
-        focusable: "false"
-      }, h("path", { d: "M2.2 3.8 5 6.6l2.8-2.8" }));
-    }
-    function plusIcon() {
-      return h("svg", {
-        viewBox: "0 0 16 16",
-        width: 14,
-        height: 14,
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: 1.5,
-        strokeLinecap: "round",
-        "aria-hidden": "true",
-        focusable: "false"
-      }, h("path", { d: "M8 3v10M3 8h10" }));
     }
     function SessionEditor(props) {
       return h(EditorBody, { ...props, key: props.sessionId });
@@ -4182,55 +4277,9 @@ ${rules.join("\n")}`;
         }
       }, []);
       const library = loaded.api;
-      const [creating, setCreating] = useState(false);
-      const [confirmingDelete, setConfirmingDelete] = useState(false);
-      const [draft, setDraft] = useState("");
-      const {
-        apiRef,
-        body,
-        slug,
-        scenes,
-        status,
-        problem,
-        conflict,
-        busy,
-        onChange,
-        switchTo,
-        createScene: create,
-        removeScene: remove,
-        onReload
-      } = useEditorScene({ initialSlug, sessionId, library, t });
-      async function createScene() {
-        if (await create(draft)) {
-          setCreating(false);
-          setDraft("");
-        }
-      }
-      function removeScene() {
-        setConfirmingDelete(false);
-        return remove();
-      }
-      const options2 = scenes.map((entry) => h("option", { key: entry.slug, value: entry.slug }, entry.name ?? entry.slug));
-      if (!scenes.some((entry) => entry.slug === slug))
-        options2.push(h("option", { key: slug, value: slug }, slug));
-      const statusText = status === "saving" ? t("saving") : status === "dirty" ? t("dirty") : status === "failed" ? t("failed") : "";
-      const languageOptions = EDITOR_LANGUAGES.map((entry) => h("option", {
-        key: entry.id,
-        value: entry.id,
-        title: typeof entry.label === "string" ? entry.label : t(entry.key)
-      }, typeof entry.short === "string" ? entry.short : t(entry.shortKey)));
-      const field = (className, title, value, onChange2, options3) => h(
-        "span",
-        { className: `dsh-exc-field ${className}`, title },
-        h("select", {
-          className: "dsh-exc-select",
-          disabled: className === "dsh-exc-scene" && (busy || !body),
-          value,
-          "aria-label": title,
-          onChange: onChange2
-        }, options3),
-        h("span", { className: "dsh-exc-chevron", "aria-hidden": "true" }, chevronIcon())
-      );
+      const scene = useEditorScene({ initialSlug, sessionId, library, t });
+      const { apiRef, body, problem, conflict, busy, onChange, onReload } = scene;
+      const bar = useToolbar(scene, { t, language, setLanguage, readable, setReadable });
       const backgroundOptions = BACKGROUND_PRESETS.filter((preset) => typeof preset.color === "string");
       const chooseBackground = (next) => {
         const choice = presetById(next).id;
@@ -4245,94 +4294,6 @@ ${rules.join("\n")}`;
           }
         }
       };
-      const toggleReadable = () => {
-        const next = readable !== true;
-        setReadable(next);
-        postJson("/prompt", { enabled: next }).catch(() => setReadable(!next));
-      };
-      const bar = confirmingDelete ? h(
-        "div",
-        { className: "dsh-exc-bar dsh-exc-confirm", role: "alertdialog", "aria-label": t("delete.ask") },
-        h("span", { className: "dsh-exc-confirm-text" }, `${t("delete.ask")} \u201C${slug}\u201D`),
-        h("button", { type: "button", className: "dsh-exc-text dsh-exc-danger", onClick: removeScene }, t("delete")),
-        h("button", { type: "button", className: "dsh-exc-text dsh-exc-quiet", onClick: () => setConfirmingDelete(false) }, t("cancel"))
-      ) : h(
-        "div",
-        { className: "dsh-exc-bar" },
-        // New scene first: it is the most reached-for action in the tab.
-        creating ? null : h("button", {
-          type: "button",
-          className: "dsh-exc-icon",
-          disabled: busy || !body,
-          onClick: () => setCreating(true),
-          title: t("new"),
-          "aria-label": t("new")
-        }, plusIcon()),
-        creating ? h(
-          "span",
-          { className: "dsh-exc-create" },
-          h("input", {
-            className: "dsh-exc-input",
-            value: draft,
-            placeholder: t("new.name"),
-            "aria-label": t("new.name"),
-            autoFocus: true,
-            onChange: (event) => setDraft(event.target.value),
-            onKeyDown: (event) => {
-              if (event.key === "Enter")
-                createScene();
-              if (event.key === "Escape") {
-                setCreating(false);
-                setDraft("");
-              }
-            }
-          }),
-          h("button", { type: "button", className: "dsh-exc-text", disabled: busy, onClick: createScene }, t("create")),
-          h("button", { type: "button", className: "dsh-exc-text dsh-exc-quiet", onClick: () => {
-            setCreating(false);
-            setDraft("");
-          } }, t("cancel"))
-        ) : field("dsh-exc-scene", t("scene.label"), slug, (event) => {
-          switchTo(event.target.value);
-        }, options2),
-        h("span", { className: "dsh-exc-spacer" }),
-        statusText === "" ? null : h("span", {
-          className: `dsh-exc-status dsh-exc-status-${status}`,
-          role: "status",
-          "aria-live": "polite"
-        }, statusText),
-        // "DSH readable": whether the agent's system prompt is told about this
-        // canvas. Sits in the top-right cluster, next to the language chooser.
-        h(
-          "label",
-          { className: "dsh-exc-switch", title: t("readable.hint") },
-          h("input", {
-            type: "checkbox",
-            className: "dsh-exc-switch-input",
-            checked: readable,
-            onChange: toggleReadable,
-            role: "switch",
-            "aria-label": t("readable.label"),
-            "aria-checked": readable === true ? "true" : "false",
-            "data-testid": "dsh-exc-readable"
-          }),
-          h("span", { className: "dsh-exc-switch-track", "aria-hidden": "true" }),
-          h("span", { className: "dsh-exc-switch-text" }, t("readable.label"))
-        ),
-        field("dsh-exc-lang", t("lang.label"), language, (event) => {
-          const next = event.target.value;
-          setLanguage(next);
-          writeLanguageChoice(next);
-        }, languageOptions),
-        h("button", {
-          type: "button",
-          className: "dsh-exc-icon dsh-exc-icon-danger",
-          disabled: busy || !body,
-          onClick: () => setConfirmingDelete(true),
-          title: t("delete"),
-          "aria-label": t("delete")
-        }, trashIcon())
-      );
       const banner = conflict ? h(
         "div",
         { className: "dsh-exc-banner" },
@@ -4443,6 +4404,35 @@ ${rules.join("\n")}`;
         canvas
       );
     }
+    return SessionEditor;
+  }
+
+  // src/editor/api.mjs
+  function createEditorApi(baseUrl, ctx) {
+    const request = createRequest(ctx, baseUrl?.trim());
+    const reporting = typeof window !== "undefined" && typeof window.document === "object";
+    async function getJson(path, params, onResponse) {
+      return (await request("GET", path, { params, onResponse })).payload;
+    }
+    async function postJson(path, body) {
+      return (await request("POST", path, { body })).payload;
+    }
+    function sendReport(stage, detail, sessionId) {
+      if (!reporting)
+        return;
+      postJson("/diagnostic", { sessionId, stage, detail: typeof detail === "string" ? detail : JSON.stringify(detail ?? null) }).catch(() => {
+      });
+    }
+    return { getJson, postJson, sendReport };
+  }
+
+  // src/editor/plugin.mjs
+  var EDITOR_TAB_ID = "dsh-excalidraw/editor";
+  var EDITOR_KIND = "excalidraw";
+  var EDITOR_NS = "dshExcalidrawEditor";
+  var EDITOR_ASSET_BASE = "/excalidraw/editor-assets/";
+  function createEditorPlugin(React, options = {}) {
+    const h = React.createElement;
     return {
       /** Test seam: pure language and background helpers, exercised from Node. */
       __test: {
@@ -4456,11 +4446,14 @@ ${rules.join("\n")}`;
         dictFor
       },
       apply(ctx) {
+        const transport = createEditorApi(options.base, ctx);
+        const { sendReport } = transport;
+        const SessionEditor = createSessionEditor(React, options, transport);
         try {
           window.EXCALIDRAW_ASSET_PATH = EDITOR_ASSET_BASE;
         } catch {
         }
-        const read = (name) => typeof ctx.get === "function" ? ctx.get(name) : ctx[name];
+        const read = (name) => ctx.get(name);
         const slots = read("slots");
         const locale = read("locale");
         const tabTypes = read("sidebarRightTabs");
@@ -4482,7 +4475,7 @@ ${rules.join("\n")}`;
           }
         };
         const dicts = {};
-        for (const [code, entries] of Object.entries(DICT))
+        for (const [code, entries] of Object.entries(DICT2))
           dicts[code] = entries;
         try {
           ctx.effect(() => locale.register(EDITOR_NS, dicts), "dsh-excalidraw: editor dictionaries");

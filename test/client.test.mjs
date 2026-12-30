@@ -1177,3 +1177,15 @@ test('selection bounds drive zoom-to-selection (round 20)', () => {
   assert.equal(Math.round(rotated.maxY - rotated.minY), 100);
 })
 
+
+test('editor requests use DSH host routes under a proxy and share viewer credentials', async (t) => {
+  const ctx = { get(name) {
+    assert.equal(name, 'betterSidebar')
+    return { hostRouteUrl: (path) => new URL(path, 'https://host.invalid/base/') }
+  } }
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ ok: true }))
+  await createEditorApi(undefined, ctx).postJson('/save', { session: 's1' })
+  const [url, init] = fetch.mock.calls[0].arguments
+  assert.equal(String(url), 'https://host.invalid/base/excalidraw/api/save')
+  assert.equal(init.credentials, 'same-origin')
+})
