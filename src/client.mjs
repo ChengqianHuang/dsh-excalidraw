@@ -1,18 +1,5 @@
-/**
- * dsh-excalidraw — client half.
- *
- * A lazy client module for DSH's module loader: `scripts/build-client.mjs`
- * inlines `src/renderer.mjs` and wraps this factory into `client.js`, which
- * registers the "Excalidraw" sidebar tab and a `.excalidraw` file viewer through
- * `ctx.betterSidebar`.
- *
- * This file is authored as an ESM factory with no imports: the build strips the
- * `export` keyword and calls `createPlugin(React)` inside the loader factory, so
- * the renderer functions (`renderScene`, `sceneBounds`) and the shipped font list
- * (`FONTS`) are free variables supplied by the inlined modules.
- *
- * See docs/CONTRACT.md §5 for the normative behaviour.
- */
+import { elementGeometries, elementsInRect, hitTestGeometry, fontStackOf, renderScene } from './renderer.mjs';
+import { FONTS } from './fonts-data.mjs';
 
 export function createPlugin(React) {
   const h = React.createElement;

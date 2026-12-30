@@ -1,22 +1,6 @@
 #!/usr/bin/env node
-/**
- * Bundle the client half.
- *
- * Two sources feed one `client.js`:
- *
- *  1. `src/renderer.mjs` + `src/fonts-data.mjs` + `src/client.mjs` — our own
- *     read-only view, inlined alongside the editor host modules;
- *  2. `src/editor/entry.mjs` — the right-sidebar Excalidraw editor, bundled by
- *     esbuild with React left external so it shares DSH's module table.
- *
- * Excalidraw's stylesheet travels as a string (its font URLs rewritten to the
- * plugin's own asset route) and is injected by the editor tab on mount.
- *
- * Deliberately not a general bundler for our own files: the wrapper has to be
- * exactly the host's format, so a surviving module import fails the build
- * loudly instead of emitting a broken bundle.
- */
-import { createHash } from 'node:crypto'
+// DSH supplies React and invokes the factory. Keep the browser-only SDK lazy.
+import { sourceSignature } from './source-signature.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
@@ -57,20 +41,6 @@ const ASSET_BASE = '/excalidraw/editor-assets'
 
 function read(rel) {
   return fs.readFileSync(path.join(ROOT, rel), 'utf8')
-}
-
-/** Drop ESM syntax so the body can live inside the loader factory closure. */
-function stripModuleSyntax(source, rel) {
-  const out = source
-    .replace(/^[ \t]*import\s+[^;\n]*;?[ \t]*$/gm, '')
-    .replace(/\bexport\s+default\s+(function|class)\b/g, '$1')
-    .replace(/\bexport\s+(function|class|const|let|var)\b/g, '$1')
-    .replace(/^[ \t]*export\s*\{[^}]*\};?[ \t]*$/gm, '')
-  const leftover = out.split('\n').find((line) => /^\s*(import|export)\s/.test(line))
-  if (leftover !== undefined) {
-    throw new Error(`${rel}: module syntax survived the strip: ${leftover.trim()}`)
-  }
-  return out.trimEnd()
 }
 
 /** Excalidraw's stylesheet, with its relative font URLs made absolute. */
@@ -117,47 +87,25 @@ async function editorBundle() {
   return result.outputFiles[0].text
 }
 
-// The signature covers every input the bundle depends on, with length prefixes
-// so bytes cannot slide across a part boundary.
-function signatureOf(parts) {
-  const hash = createHash('sha256')
-  for (const [name, text] of parts) {
-    const bytes = Buffer.from(text, 'utf8')
-    hash.update(`${name}:${bytes.length}\n`)
-    hash.update(bytes)
-  }
-  return hash.digest('hex').slice(0, 16)
-}
-
 const editor = await editorBundle()
 const css = editorCss()
-const sources = {
-  renderer: read('src/renderer.mjs'),
-  fonts: read('src/fonts-data.mjs'),
-  client: read('src/client.mjs'),
-  // Inline dependencies before their callers and sign the same list.
-  editorModules: [
-    'src/editor/api.mjs',
-    'src/editor/use-editor-scene.mjs',
-    'src/editor/plugin.mjs',
-  ].map((file) => [file, read(file)]),
-  build: read('scripts/build-client.mjs'),
-}
-const sourceSignature = signatureOf([
-  ['src/renderer.mjs', sources.renderer],
-  ['src/fonts-data.mjs', sources.fonts],
-  ['src/client.mjs', sources.client],
-  ...sources.editorModules,
-  ['src/editor/entry.mjs', read('src/editor/entry.mjs')],
-  ['src/editor/editor.css', read('src/editor/editor.css')],
-  ['scripts/build-client.mjs', sources.build],
-  ['excalidraw', manifest.devDependencies?.['@excalidraw/excalidraw'] ?? ''],
-])
+const client = await build({
+  absWorkingDir: ROOT,
+  entryPoints: ['src/bundle.mjs'],
+  platform: 'browser',
+  target: ['chrome110', 'safari16', 'firefox115'],
+  format: 'iife',
+  globalName: 'dshClient',
+  bundle: true,
+  write: false,
+  legalComments: 'none',
+})
+const source = client.outputFiles[0].text
 
 const banner = [
   '/**',
   ' * GENERATED FILE — edit the sources under src/ and run `npm run build`.',
-  ` * sources-signature: ${sourceSignature}`,
+  ` * sources-signature: ${sourceSignature(ROOT, manifest)}`,
   " * Registers the dsh-excalidraw client half into DSH's browser module table.",
   ' */',
 ].join('\n')
@@ -182,27 +130,8 @@ const body = [
   '    }',
   `    const __editorCss = ${JSON.stringify(css)};`,
   '',
-  '    // ── inlined src/renderer.mjs ───────────────────────────────────────',
-  stripModuleSyntax(sources.renderer, 'src/renderer.mjs'),
-  '',
-  '    // ── inlined src/fonts-data.mjs ─────────────────────────────────────',
-  stripModuleSyntax(sources.fonts, 'src/fonts-data.mjs'),
-  '',
-  ...sources.editorModules.map(([file, source]) => `    // Inlined ${file}\n${stripModuleSyntax(source, file)}`),
-  '',
-  '    // ── inlined src/client.mjs ────────────────────────────────────────',
-  stripModuleSyntax(sources.client, 'src/client.mjs'),
-  '',
-  '    const base = createPlugin(React);',
-  '    const editor = createEditorPlugin(React, { css: __editorCss, load: __loadEditorModule });',
-  '    instance = {',
-  "      inject: ['slots', 'locale', 'sidebarRightTabs'],",
-  '      __test: Object.assign({}, base.__test, { editor: editor.__test }),',
-  '      apply(ctx) {',
-  '        base.apply(ctx);',
-  '        editor.apply(ctx);',
-  '      },',
-  '    };',
+  source,
+  '    instance = dshClient.createClient(React, { css: __editorCss, load: __loadEditorModule });',
   '    return instance;',
   '  }',
   '  // One factory, one instance, both generations of module id (see MODULE_IDS).',
@@ -212,6 +141,7 @@ const body = [
 ].join('\n')
 
 const target = path.join(ROOT, 'client.js')
+if (/^\s*(import|export)\s/m.test(body)) throw new Error('Unexpected module syntax in client.js')
 fs.writeFileSync(target, body)
 const size = fs.statSync(target).size
 console.log(`client.js: ${(size / 1024 / 1024).toFixed(2)} MiB (id=${MODULE_ID})`)

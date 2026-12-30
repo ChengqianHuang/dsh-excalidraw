@@ -753,30 +753,8 @@ test('an export embeds the fonts it needs, and only those (round 9 P1)', async (
 });
 
 test('the committed client.js is built from the committed sources (round 14)', async () => {
-  const { createHash } = await import('node:crypto');
-  // Every source the bundle inlines participates in the signature, so a stale
-  // renderer/client/font table is caught by the same check. The editor bundle
-  // itself is derived from the sources below plus the pinned Excalidraw range.
-  const hash = createHash('sha256');
-  for (const [name, file] of [
-    ['src/renderer.mjs', 'src/renderer.mjs'],
-    ['src/fonts-data.mjs', 'src/fonts-data.mjs'],
-    ['src/client.mjs', 'src/client.mjs'],
-    ['src/editor/api.mjs', 'src/editor/api.mjs'],
-    ['src/editor/use-editor-scene.mjs', 'src/editor/use-editor-scene.mjs'],
-    ['src/editor/plugin.mjs', 'src/editor/plugin.mjs'],
-    ['src/editor/entry.mjs', 'src/editor/entry.mjs'],
-    ['src/editor/editor.css', 'src/editor/editor.css'],
-    ['scripts/build-client.mjs', 'scripts/build-client.mjs'],
-  ]) {
-    const bytes = fs.readFileSync(path.join(ROOT, file));
-    hash.update(`${name}:${bytes.length}\n`);
-    hash.update(bytes);
-  }
-  const excalidraw = MANIFEST.devDependencies?.['@excalidraw/excalidraw'] ?? '';
-  hash.update(`excalidraw:${Buffer.byteLength(excalidraw)}\n`);
-  hash.update(excalidraw);
-  const signature = hash.digest('hex').slice(0, 16);
+  const { sourceSignature } = await import('../scripts/source-signature.mjs');
+  const signature = sourceSignature(ROOT, MANIFEST);
   const bundle = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8');
   assert.match(bundle, new RegExp(`sources-signature: ${signature}`),
     'client.js was built from different sources: run node scripts/gen-fonts-data.mjs && node scripts/build-client.mjs');

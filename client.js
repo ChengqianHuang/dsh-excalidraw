@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE — edit the sources under src/ and run `npm run build`.
- * sources-signature: d58878f32398ab3d
+ * sources-signature: 1de8cc4835322c72
  * Registers the dsh-excalidraw client half into DSH's browser module table.
  */
 (function () {
@@ -593,2720 +593,1162 @@ TTD mermaid definition render errror: ${f.message}`,"color: yellow"),Uu("ai","me
     }
     const __editorCss = "@charset \"UTF-8\";.excalidraw .Spinner{display:flex;align-items:center;justify-content:center;height:100%;margin-left:auto;margin-right:auto;--spinner-color: var(--icon-fill-color)}.excalidraw .Spinner svg{animation:rotate 1.6s linear infinite;animation-delay:var(--spinner-delay);transform-origin:center center}.excalidraw .Spinner circle{stroke:var(--spinner-color);animation:dash 1.6s linear 0s infinite;stroke-linecap:round}@keyframes rotate{to{transform:rotate(360deg)}}@keyframes dash{0%{stroke-dasharray:1,300;stroke-dashoffset:0}50%{stroke-dasharray:150,300;stroke-dashoffset:-200}to{stroke-dasharray:1,300;stroke-dashoffset:-280}}.excalidraw .ToolIcon{border-radius:var(--border-radius-lg);display:inline-flex;align-items:center;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}.excalidraw .ToolIcon__hidden{display:none!important}.excalidraw .ToolIcon.fillable .ToolIcon_type_radio:checked+.ToolIcon__icon,.excalidraw .ToolIcon.fillable .ToolIcon_type_checkbox:checked+.ToolIcon__icon{--icon-fill-color: var(--color-on-primary-container)}.excalidraw .ToolIcon.fillable .ToolIcon_type_radio:checked+.ToolIcon__icon svg,.excalidraw .ToolIcon.fillable .ToolIcon_type_checkbox:checked+.ToolIcon__icon svg{fill:var(--icon-fill-color)}.excalidraw .ToolIcon .ToolIcon_type_radio:checked+.ToolIcon__icon,.excalidraw .ToolIcon .ToolIcon_type_checkbox:checked+.ToolIcon__icon{background:var(--color-surface-primary-container);--keybinding-color: var(--color-on-primary-container)}.excalidraw .ToolIcon .ToolIcon_type_radio:checked+.ToolIcon__icon svg,.excalidraw .ToolIcon .ToolIcon_type_checkbox:checked+.ToolIcon__icon svg{color:var(--color-on-primary-container)}.excalidraw .ToolIcon .ToolIcon__keybinding{bottom:4px;right:4px}.excalidraw .ToolIcon .ToolIcon__icon:hover{background:var(--button-hover-bg)}.excalidraw .ToolIcon .ToolIcon__icon:active{background:var(--button-hover-bg);border:1px solid var(--button-active-border)}.excalidraw .ToolIcon .ToolIcon__icon:active svg{color:var(--color-on-primary-container)}.excalidraw .ToolIcon .ToolIcon__icon[aria-disabled=true]{background:initial;border:none}.excalidraw .ToolIcon .ToolIcon__icon[aria-disabled=true] svg{color:var(--color-disabled)}.excalidraw .ToolIcon--plain{background-color:transparent}.excalidraw .ToolIcon--plain .ToolIcon__icon{width:2rem;height:2rem}.excalidraw .ToolIcon_type_radio,.excalidraw .ToolIcon_type_checkbox{position:absolute;opacity:0;pointer-events:none}.excalidraw .ToolIcon__icon{box-sizing:border-box;width:var(--default-button-size);height:var(--default-button-size);color:var(--icon-fill-color);display:flex;justify-content:center;align-items:center;border-radius:var(--border-radius-lg)}.excalidraw .ToolIcon__icon+.ToolIcon__label{margin-inline-start:0}.excalidraw .ToolIcon__icon svg{position:relative;width:var(--default-icon-size);height:var(--default-icon-size);color:var(--icon-fill-color)}.excalidraw .ToolIcon__label{display:flex;align-items:center;color:var(--icon-fill-color);font-family:var(--ui-font);margin:0 .8em;text-overflow:ellipsis}.excalidraw .ToolIcon__label .Spinner{margin-left:.6em}.excalidraw .ToolIcon_size_small .ToolIcon__icon{width:2rem;height:2rem;font-size:.8em}.excalidraw .ToolIcon_type_button,.excalidraw .Modal .ToolIcon_type_button{padding:0;border:none;margin:0;font-size:inherit;background-color:initial}.excalidraw .ToolIcon_type_button:focus-visible,.excalidraw .Modal .ToolIcon_type_button:focus-visible{box-shadow:0 0 0 2px var(--focus-highlight-color)}.excalidraw .ToolIcon_type_button.ToolIcon--selected,.excalidraw .Modal .ToolIcon_type_button.ToolIcon--selected{background-color:var(--button-gray-2)}.excalidraw .ToolIcon_type_button.ToolIcon--selected:active,.excalidraw .Modal .ToolIcon_type_button.ToolIcon--selected:active,.excalidraw .ToolIcon_type_button:active,.excalidraw .Modal .ToolIcon_type_button:active{background-color:var(--button-gray-3)}.excalidraw .ToolIcon_type_button:disabled,.excalidraw .Modal .ToolIcon_type_button:disabled{cursor:default}.excalidraw .ToolIcon_type_button:disabled:active,.excalidraw .ToolIcon_type_button:disabled:focus-visible,.excalidraw .ToolIcon_type_button:disabled:hover,.excalidraw .Modal .ToolIcon_type_button:disabled:active,.excalidraw .Modal .ToolIcon_type_button:disabled:focus-visible,.excalidraw .Modal .ToolIcon_type_button:disabled:hover{background-color:initial;border:none;box-shadow:none}.excalidraw .ToolIcon_type_button:disabled svg,.excalidraw .Modal .ToolIcon_type_button:disabled svg{color:var(--color-disabled)}.excalidraw .ToolIcon_type_button--show,.excalidraw .Modal .ToolIcon_type_button--show{visibility:visible}.excalidraw .ToolIcon_type_button--hide,.excalidraw .Modal .ToolIcon_type_button--hide{display:none!important}.excalidraw .ToolIcon_type_floating,.excalidraw .ToolIcon_type_floating:hover,.excalidraw .ToolIcon_type_floating:active{background-color:transparent}.excalidraw .ToolIcon_type_floating .ToolIcon__icon{background-color:var(--button-gray-1);width:2rem;height:2rem}.excalidraw .ToolIcon_type_floating .ToolIcon__icon:hover{background-color:var(--button-gray-2)}.excalidraw .ToolIcon_type_floating .ToolIcon__icon:active{background-color:var(--button-gray-3)}.excalidraw .ToolIcon__keybinding{position:absolute;bottom:2px;right:3px;font-size:.625rem;color:var(--keybinding-color);font-family:var(--ui-font);user-select:none}:root[dir=ltr] .excalidraw .unlocked-icon{left:2px}:root[dir=rtl] .excalidraw .unlocked-icon{right:2px}.excalidraw .App-toolbar-container .ToolIcon__icon{width:var(--lg-button-size);height:var(--lg-button-size)}@media screen and (max-width: 450px){.excalidraw .App-toolbar-container .ToolIcon__icon{width:1.8rem;height:1.8rem}}@media screen and (max-width: 379px){.excalidraw .App-toolbar-container .ToolIcon__icon{width:1.5rem;height:1.5rem}}.excalidraw .App-toolbar-container .ToolIcon__icon svg{width:var(--lg-icon-size);height:var(--lg-icon-size)}.excalidraw .App-toolbar-container .ToolIcon__LaserPointer .ToolIcon__icon,.excalidraw .App-toolbar-container .ToolIcon__MagicButton .ToolIcon__icon{width:var(--default-button-size);height:var(--default-button-size)}.excalidraw button.standalone{display:flex;justify-content:center;align-items:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font);padding:0}.excalidraw button.standalone svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw button.standalone:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw button.standalone:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw button.standalone.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw button.standalone.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw button.standalone.active svg{color:var(--button-color, var(--color-on-primary-container))}.excalidraw button.standalone svg{width:var(--default-icon-size);height:var(--default-icon-size)}.excalidraw button.standalone>*{pointer-events:none}.excalidraw .excalidraw-eye-dropper-container,.excalidraw .excalidraw-eye-dropper-backdrop{position:absolute;width:100%;height:100%;z-index:var(--zIndex-eyeDropperBackdrop);touch-action:none}.excalidraw .excalidraw-eye-dropper-container{pointer-events:none}.excalidraw .excalidraw-eye-dropper-backdrop{pointer-events:all}.excalidraw .excalidraw-eye-dropper-preview{pointer-events:none;width:3rem;height:3rem;position:fixed;z-index:var(--zIndex-eyeDropperPreview);border-radius:1rem;border:1px solid var(--default-border-color);filter:var(--theme-filter)}.excalidraw .excalidraw-eye-dropper-trigger{width:1.25rem;height:1.25rem;cursor:pointer;padding:4px;margin-right:-4px;margin-left:-2px;border-radius:.5rem;color:var(--icon-fill-color)}.excalidraw .excalidraw-eye-dropper-trigger:hover{background:var(--button-hover-bg)}.excalidraw .excalidraw-eye-dropper-trigger.selected{color:var(--color-primary);background:var(--color-primary-light)}.excalidraw .Island{--padding: 0;box-sizing:border-box;background-color:var(--island-bg-color);box-shadow:var(--shadow-island);border-radius:var(--border-radius-lg);padding:calc(var(--padding) * var(--space-factor));position:relative;transition:box-shadow .5s ease-in-out}.excalidraw .Island.zen-mode{box-shadow:none}.excalidraw .focus-visible-none:focus-visible{outline:none!important}.excalidraw .color-picker__heading{padding:0 .5rem;font-size:.75rem;text-align:left}.excalidraw .color-picker-container{display:grid;grid-template-columns:1fr 20px 1.625rem;padding:.25rem 0px;align-items:center}.excalidraw--mobile.excalidraw .color-picker-container{max-width:11rem}.excalidraw .color-picker__top-picks{display:flex;justify-content:space-between}.excalidraw .color-picker__button{--radius: .25rem;padding:0;margin:0;width:1.35rem;height:1.35rem;border:1px solid var(--color-gray-30);border-radius:var(--radius);filter:var(--theme-filter);background-color:var(--swatch-color);background-position:left center;position:relative;font-family:inherit;box-sizing:border-box}.excalidraw .color-picker__button:hover:after{content:\"\";position:absolute;inset:-2px;box-shadow:0 0 0 1px var(--color-gray-30);border-radius:calc(var(--radius) + 1px);filter:var(--theme-filter)}.excalidraw .color-picker__button.active .color-picker__button-outline{position:absolute;inset:-2px;box-shadow:0 0 0 1px var(--color-primary-darkest);z-index:1;border-radius:calc(var(--radius) + 1px);filter:var(--theme-filter)}.excalidraw .color-picker__button:focus-visible{outline:none}.excalidraw .color-picker__button:focus-visible:after{content:\"\";position:absolute;inset:-4px;border:3px solid var(--focus-highlight-color);border-radius:calc(var(--radius) + 1px)}.excalidraw .color-picker__button:focus-visible.active .color-picker__button-outline{display:none}.excalidraw .color-picker__button--large{--radius: .5rem;width:1.875rem;height:1.875rem}.excalidraw .color-picker__button.is-transparent{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==)}.excalidraw .color-picker__button--no-focus-visible{border:0}.excalidraw .color-picker__button--no-focus-visible:after{display:none}.excalidraw .color-picker__button--no-focus-visible:focus-visible{outline:none!important}.excalidraw .color-picker__button.active-color{border-radius:calc(var(--radius) + 1px);width:1.625rem;height:1.625rem}.excalidraw .color-picker__button__hotkey-label{position:absolute;right:4px;bottom:4px;filter:none;font-size:11px}.excalidraw .color-picker{background:var(--popup-bg-color);border:0 solid rgba(255,255,255,.25);box-shadow:#00000040 0 1px 4px;border-radius:4px;position:absolute}:root[dir=ltr] .excalidraw .color-picker{left:-5.5px}:root[dir=rtl] .excalidraw .color-picker{right:-5.5px}.excalidraw .color-picker-control-container{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.5rem}.excalidraw .color-picker-control-container+.popover{position:static}.excalidraw .color-picker-popover-container{margin-top:-.25rem}:root[dir=ltr] .excalidraw .color-picker-popover-container{margin-left:.5rem}:root[dir=rtl] .excalidraw .color-picker-popover-container{margin-left:-3rem}.excalidraw .color-picker-triangle{width:0;height:0;border-style:solid;border-width:0 9px 10px;border-color:transparent transparent var(--popup-bg-color);position:absolute;top:10px}:root[dir=ltr] .excalidraw .color-picker-triangle{transform:rotate(270deg);left:-14px}:root[dir=rtl] .excalidraw .color-picker-triangle{transform:rotate(90deg);right:-14px}.excalidraw .color-picker-triangle-shadow{border-color:transparent transparent rgba(0,0,0,.1)}:root[dir=ltr] .excalidraw .color-picker-triangle-shadow{left:-14px}:root[dir=rtl] .excalidraw .color-picker-triangle-shadow{right:-16px}.excalidraw .color-picker-content{display:flex;flex-direction:column;gap:.75rem;outline:none}.excalidraw .color-picker-content--default{padding:.5rem;display:grid;grid-template-columns:repeat(5,1.875rem);grid-gap:.25rem;border-radius:4px}.excalidraw .color-picker-content--default:focus{outline:none;box-shadow:0 0 0 2px var(--focus-highlight-color)}.excalidraw .color-picker-content--canvas{display:flex;flex-direction:column;padding:.25rem}.excalidraw .color-picker-content--canvas-title{color:#868e96;font-size:12px;padding:0 .25rem}.excalidraw .color-picker-content--canvas-colors{padding:.5rem 0}.excalidraw .color-picker-content--canvas-colors .color-picker-swatch{margin:0 .25rem}.excalidraw .color-picker-content .color-input-container{grid-column:1/span 5}.excalidraw .color-picker-swatch{position:relative;height:1.875rem;width:1.875rem;cursor:pointer;border-radius:4px;margin:0;box-sizing:border-box;border:1px solid #ddd;background-color:currentColor!important;filter:var(--theme-filter)}.excalidraw .color-picker-swatch:focus{box-shadow:0 0 4px 1px currentColor;border-color:var(--select-highlight-color)}.excalidraw .color-picker-transparent{border-radius:4px;box-shadow:#0000001a 0 0 0 1px inset;position:absolute;inset:0}.excalidraw .color-picker-transparent,.excalidraw .color-picker-label-swatch{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==) left center}.excalidraw .color-picker-hash{height:var(--default-button-size);flex-shrink:0;padding:.5rem .5rem .5rem .75rem;border:1px solid var(--default-border-color);border-right:0;box-sizing:border-box;color:var(--input-label-color);display:flex;align-items:center;justify-content:center;position:relative}:root[dir=ltr] .excalidraw .color-picker-hash{border-radius:var(--border-radius-lg) 0 0 var(--border-radius-lg)}:root[dir=rtl] .excalidraw .color-picker-hash{border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0;border-right:1px solid var(--default-border-color);border-left:0}.excalidraw .color-input-container{display:flex}.excalidraw .color-input-container:focus-within{box-shadow:0 0 0 1px var(--color-primary-darkest);border-radius:var(--border-radius-lg)}.excalidraw .color-picker__input-label{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;border:1px solid var(--default-border-color);border-radius:8px;padding:0 12px;margin:8px;box-sizing:border-box}.excalidraw .color-picker__input-label:focus-within{box-shadow:0 0 0 1px var(--color-primary-darkest);border-radius:var(--border-radius-lg)}.excalidraw .color-picker__input-hash{padding:0 .25rem}.excalidraw .color-picker-input{box-sizing:border-box;width:100%;margin:0;font-size:.875rem;font-family:inherit;background-color:transparent;color:var(--text-primary-color);border:0;outline:none;height:var(--default-button-size);border:1px solid var(--default-border-color);border-left:0;letter-spacing:.4px;padding:.5rem .5rem .5rem .25rem;appearance:none}:root[dir=ltr] .excalidraw .color-picker-input{border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}:root[dir=rtl] .excalidraw .color-picker-input{border-radius:var(--border-radius-lg) 0 0 var(--border-radius-lg);border-left:1px solid var(--default-border-color);border-right:0}.excalidraw .color-picker-input:focus-visible{box-shadow:none}.excalidraw .color-picker-label-swatch-container{border:1px solid var(--default-border-color);border-radius:var(--border-radius-lg);width:var(--default-button-size);height:var(--default-button-size);box-sizing:border-box;overflow:hidden}.excalidraw .color-picker-label-swatch{display:flex;justify-content:center;align-items:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font);background-color:var(--swatch-color)!important;overflow:hidden;position:relative;filter:var(--theme-filter);border:0!important}.excalidraw .color-picker-label-swatch svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw .color-picker-label-swatch:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw .color-picker-label-swatch:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw .color-picker-label-swatch.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw .color-picker-label-swatch.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw .color-picker-label-swatch.active svg{color:var(--button-color, var(--color-on-primary-container))}.excalidraw .color-picker-label-swatch:after{content:\"\";position:absolute;top:0;left:0;width:100%;height:100%;background:var(--swatch-color)}.excalidraw .color-picker-keybinding{position:absolute;bottom:2px;font-size:.7em}:root[dir=ltr] .excalidraw .color-picker-keybinding{right:2px}:root[dir=rtl] .excalidraw .color-picker-keybinding{left:2px}.excalidraw--mobile.excalidraw .color-picker-keybinding{display:none}.excalidraw .color-picker-type-canvasBackground .color-picker-keybinding{color:#aaa}.excalidraw .color-picker-type-elementBackground .color-picker-keybinding{color:#fff}.excalidraw .color-picker-swatch[aria-label=transparent] .color-picker-keybinding{color:#aaa}.excalidraw .color-picker-type-elementStroke .color-picker-keybinding{color:#d4d4d4}.excalidraw.theme--dark .color-picker-type-elementBackground .color-picker-keybinding,.excalidraw.theme--dark .color-picker-swatch[aria-label=transparent] .color-picker-keybinding{color:#000}.excalidraw .picker{padding:.5rem;background:var(--popup-bg-color);border:0 solid rgba(255,255,255,.25);box-shadow:var(--shadow-island);border-radius:4px;position:absolute}:root[dir=rtl] .excalidraw .picker{padding:.4rem}.excalidraw .picker-container button,.excalidraw .picker button{position:relative;display:flex;align-items:center;justify-content:center}.excalidraw .picker-container button:focus-visible,.excalidraw .picker button:focus-visible{outline:transparent;background-color:var(--button-gray-2)}.excalidraw .picker-container button:focus-visible svg,.excalidraw .picker button:focus-visible svg{opacity:1}.excalidraw .picker-container button:hover,.excalidraw .picker button:hover{background-color:var(--button-gray-2)}.excalidraw .picker-container button:active,.excalidraw .picker button:active{background-color:var(--button-gray-3)}.excalidraw .picker-container button:disabled,.excalidraw .picker button:disabled{cursor:not-allowed}.excalidraw .picker-container button svg,.excalidraw .picker button svg{margin:0;width:36px;height:18px;pointer-events:none}.excalidraw .picker button{padding:.25rem .28rem .35rem .25rem}.excalidraw .picker-content{display:grid;grid-template-columns:repeat(4,auto);grid-gap:.5rem;border-radius:4px}.excalidraw .picker-collapsible{font-size:.75rem;padding:.5rem 0}.excalidraw .picker-keybinding{position:absolute;bottom:2px;font-size:.7em;color:var(--keybinding-color)}:root[dir=ltr] .excalidraw .picker-keybinding{right:2px}:root[dir=rtl] .excalidraw .picker-keybinding{left:2px}.excalidraw--mobile.excalidraw .picker-keybinding{display:none}.excalidraw .picker-type-canvasBackground .picker-keybinding{color:#aaa}.excalidraw .picker-type-elementBackground .picker-keybinding{color:#fff}.excalidraw .picker-swatch[aria-label=transparent] .picker-keybinding{color:#aaa}.excalidraw .picker-type-elementStroke .picker-keybinding{color:#d4d4d4}.excalidraw.theme--dark .picker-type-elementBackground .picker-keybinding,.excalidraw.theme--dark .picker-swatch[aria-label=transparent] .picker-keybinding{color:#000}.excalidraw{--list-border-color: var(--color-gray-20)}.excalidraw .QuickSearch__wrapper{position:relative;height:2.6rem;border-bottom:1px solid var(--list-border-color)}.excalidraw .QuickSearch__wrapper svg{position:absolute;top:47.5%;transform:translateY(-50%);left:.75rem;width:1.25rem;height:1.25rem;color:var(--color-gray-40);z-index:1}.excalidraw.theme--dark{--list-border-color: var(--color-gray-80)}.excalidraw.theme--dark .QuickSearch__wrapper{border-bottom:none}.excalidraw .QuickSearch__input{position:absolute;top:0;left:0;width:100%;box-sizing:border-box;border:0!important;font-size:.875rem;padding-left:2.5rem!important;padding-right:.75rem!important}.excalidraw .QuickSearch__input::placeholder{color:var(--color-gray-40)}.excalidraw .QuickSearch__input:focus{box-shadow:none!important}.excalidraw .ScrollableList__wrapper{position:static!important;border:none;font-size:.875rem;overflow-y:auto}.excalidraw .ScrollableList__wrapper>.empty,.excalidraw .ScrollableList__wrapper>.hint{display:flex;justify-content:center;align-items:center;padding:.5rem;font-size:.75rem;color:var(--color-gray-60);overflow:hidden;text-align:center;line-height:150%}.excalidraw .FontPicker__container{display:grid;grid-template-columns:calc(1rem + 3 * var(--default-button-size)) 1rem 1fr;align-items:center}.excalidraw--mobile.excalidraw .FontPicker__container{max-width:calc(2rem + 4 * var(--default-button-size))}.excalidraw{--slider-thumb-size: 16px}.excalidraw .range-wrapper{position:relative;padding-top:10px;padding-bottom:30px}.excalidraw .range-input{width:100%;height:4px;-webkit-appearance:none;background:var(--color-slider-track);border-radius:2px;outline:none}.excalidraw .range-input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:var(--slider-thumb-size);height:var(--slider-thumb-size);background:var(--color-slider-thumb);border-radius:50%;cursor:pointer;border:none}.excalidraw .range-input::-moz-range-thumb{width:var(--slider-thumb-size);height:var(--slider-thumb-size);background:var(--color-slider-thumb);border-radius:50%;cursor:pointer;border:none}.excalidraw .value-bubble{position:absolute;bottom:0;transform:translate(-50%);font-size:12px;color:var(--text-primary-color)}.excalidraw .zero-label{position:absolute;bottom:0;left:4px;font-size:12px;color:var(--text-primary-color)}.excalidraw-tooltip{--ui-font: Assistant, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-family:var(--ui-font);position:fixed;z-index:var(--zIndex-popup);padding:8px;border-radius:6px;box-sizing:border-box;pointer-events:none;word-wrap:break-word;background:#000;line-height:1.5;text-align:center;font-size:13px;font-weight:500;color:#fff;display:none}.excalidraw-tooltip.excalidraw-tooltip--visible{display:block}.excalidraw-tooltip-wrapper{display:flex}.excalidraw-tooltip-icon{width:.9em;height:.9em;margin-left:5px;margin-top:1px;display:flex}.excalidraw--mobile.excalidraw-tooltip-icon{display:none}.excalidraw .TextInput{display:inline-block}.ProjectName{margin:auto;display:flex;align-items:center}.ProjectName .TextInput{height:calc(1rem - 3px);width:200px;overflow:hidden;text-align:center;margin-left:8px;text-overflow:ellipsis}.ProjectName .TextInput--readonly{background:none;border:none;width:auto;max-width:200px;padding-left:2px}.ProjectName .TextInput--readonly:hover{background:none}.excalidraw .Checkbox{margin:4px .3em;display:flex;align-items:center;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}.excalidraw .Checkbox:hover:not(.is-checked) .Checkbox-box:not(:focus){box-shadow:0 0 0 2px #4dabf7}.excalidraw .Checkbox:hover:not(.is-checked) .Checkbox-box:not(:focus) svg{display:block;opacity:.3}.excalidraw .Checkbox:active .Checkbox-box{box-shadow:0 0 2px 1px inset #1c7ed6!important}.excalidraw .Checkbox:hover .Checkbox-box{background-color:#d0ebff33}.excalidraw .Checkbox.is-checked .Checkbox-box{background-color:#d0ebff}.excalidraw .Checkbox.is-checked .Checkbox-box svg{display:block}.excalidraw .Checkbox.is-checked:hover .Checkbox-box{background-color:#a5d8ff}.excalidraw .Checkbox .Checkbox-box{width:22px;height:22px;padding:0;flex:0 0 auto;margin:0 1em;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #1c7ed6;background-color:transparent;border-radius:4px;color:#1c7ed6;border:0}.excalidraw .Checkbox .Checkbox-box:focus{box-shadow:0 0 0 3px #1c7ed6}.excalidraw .Checkbox .Checkbox-box svg{display:none;width:16px;height:16px;stroke-width:3px}.excalidraw .Checkbox .Checkbox-label{display:flex;align-items:center}.excalidraw .Checkbox .excalidraw-tooltip-icon{width:1em;height:1em}.excalidraw .Avatar{width:var(--avatar-size, 1.5rem);height:var(--avatar-size, 1.5rem);position:relative;border-radius:100%;outline-offset:2px;display:flex;justify-content:center;align-items:center;cursor:pointer;font-size:.75rem;font-weight:700;line-height:1;color:var(--color-gray-90);flex:0 0 auto}.excalidraw .Avatar:active{transform:scale(.94)}.excalidraw .Avatar-img{width:100%;height:100%;border-radius:100%}.excalidraw .Avatar:before{content:\"\";position:absolute;inset:-3px;border-radius:100%}.excalidraw .Avatar.is-followed:before{border-color:var(--color-primary-hover);box-shadow:0 0 0 1px var(--color-primary-hover)}.excalidraw .Avatar.is-current-user{cursor:auto}.excalidraw-hyperlinkContainer{display:flex;align-items:center;justify-content:space-between;position:absolute;box-shadow:0 2px 4px #0000004d;z-index:var(--zIndex-hyperlinkContainer);background:var(--island-bg-color);border-radius:var(--border-radius-md);box-sizing:border-box;min-height:42px}.excalidraw-hyperlinkContainer-input,.excalidraw-hyperlinkContainer button{z-index:100}.excalidraw-hyperlinkContainer-input,.excalidraw-hyperlinkContainer-link{height:24px;padding:0 8px;line-height:24px;font-size:.9rem;font-weight:500;font-family:var(--ui-font)}.excalidraw-hyperlinkContainer-input{width:18rem;background-color:transparent;color:var(--text-primary-color);outline:none;border:none;box-shadow:none!important}.excalidraw-hyperlinkContainer-link{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:15rem}.excalidraw-hyperlinkContainer button{color:#228be6;background-color:transparent!important;font-weight:500}.excalidraw-hyperlinkContainer button.excalidraw-hyperlinkContainer--remove{color:#c92a2a}.excalidraw-hyperlinkContainer--remove .ToolIcon__icon svg{color:#fa5252}.excalidraw-hyperlinkContainer .ToolIcon__icon{width:2rem;height:2rem}.excalidraw-hyperlinkContainer__buttons{flex:0 0 auto}.excalidraw .Dialog{user-select:text;cursor:auto}.excalidraw .Dialog__title{margin:0;text-align:left;font-size:1.25rem;border-bottom:1px solid var(--dialog-border-color);padding:0 0 .75rem;margin-bottom:1.5rem}.excalidraw .Dialog__close{color:var(--color-gray-40);margin:0;position:absolute;top:.75rem;right:.5rem;border:0;background-color:transparent;line-height:0;cursor:pointer}.excalidraw .Dialog__close:hover{color:var(--color-gray-60)}.excalidraw .Dialog__close:active{color:var(--color-gray-40)}.excalidraw .Dialog__close svg{width:1.5rem;height:1.5rem}.excalidraw .Dialog__close+.Dialog__content{--offset: 28px;height:calc(100% - var(--offset))!important;margin-top:var(--offset)!important}.excalidraw .Dialog--fullscreen .Dialog__close{top:1.25rem;right:1.25rem}.excalidraw.excalidraw-modal-container{position:absolute;z-index:var(--zIndex-modal)}.excalidraw .Modal{position:absolute;inset:0;align-items:center;justify-content:center;overflow:auto;padding:calc(var(--space-factor) * 10);display:flex;flex-direction:column}.excalidraw .Modal .Island{padding:2.5rem;border:0;box-shadow:none;border-radius:0}.excalidraw .Modal.animations-disabled .Modal__background{animation:none}.excalidraw .Modal.animations-disabled .Modal__content{animation:none;opacity:1}.excalidraw .Modal__background{position:fixed;inset:0;z-index:1;background-color:#12121233;animation:Modal__background__fade-in .1s linear forwards}.excalidraw .Modal__content{z-index:2;width:100%;max-width:var(--max-width);max-height:100%;opacity:0;transform:translateY(10px);animation:Modal__content_fade-in 25ms ease-out 0s forwards;position:relative;overflow-y:auto;background:var(--island-bg-color);border:1px solid var(--dialog-border-color);box-shadow:var(--modal-shadow);border-radius:.75rem;box-sizing:border-box}.excalidraw .Modal__content:focus{outline:none}@keyframes Modal__background__fade-in{0%{opacity:0}to{opacity:1}}@keyframes Modal__content_fade-in{0%{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}.excalidraw .Modal__close{color:var(--icon-fill-color);margin:0;padding:.375rem;position:absolute;top:1rem;right:1rem;border:0;background-color:transparent;line-height:0;cursor:pointer}.excalidraw .Modal__close svg{width:1.5rem;height:1.5rem}.excalidraw .Dialog--fullscreen .Modal{padding:0}.excalidraw .Dialog--fullscreen .Modal__content{position:absolute;inset:0;max-width:100%;border:0;border-radius:0}.excalidraw .Stack{--gap: 0;display:grid;gap:calc(var(--space-factor) * var(--gap))}.excalidraw .Stack_vertical{grid-template-columns:auto;grid-auto-flow:row;grid-auto-rows:min-content}.excalidraw .Stack_horizontal{grid-template-rows:auto;grid-auto-flow:column;grid-auto-columns:min-content}.excalidraw .confirm-dialog-buttons{display:flex;column-gap:.5rem;justify-content:flex-end}.excalidraw .Dialog__action-button{position:relative;display:flex;column-gap:.5rem;align-items:center;padding:.5rem 1.5rem;border:1px solid var(--default-border-color);background-color:transparent;height:3rem;border-radius:var(--border-radius-lg);letter-spacing:.4px;color:inherit;font-family:inherit;font-size:.875rem;font-weight:600;user-select:none}.excalidraw .Dialog__action-button svg{display:block;width:1rem;height:1rem}.excalidraw .Dialog__action-button--danger{background-color:var(--color-danger);border-color:var(--color-danger);color:#fff}.excalidraw .Dialog__action-button--primary{background-color:var(--color-primary);border-color:var(--color-primary);color:#fff}.excalidraw.theme--dark .Dialog__action-button--danger,.excalidraw.theme--dark .Dialog__action-button--primary{color:var(--color-gray-100)}.excalidraw .publish-library__fields{display:flex;flex-direction:column}.excalidraw .publish-library__fields label{padding:1em 0;display:flex;justify-content:space-between;align-items:center}.excalidraw .publish-library__fields label span{font-weight:500;font-size:1rem;color:#868e96}.excalidraw .publish-library__fields label input,.excalidraw .publish-library__fields label textarea{width:70%;padding:.6em;font-family:var(--ui-font)}.excalidraw .publish-library__fields label .required{color:#e03131;margin:.2rem}.excalidraw .publish-library__buttons{display:flex;padding:.2rem 0;justify-content:flex-end;gap:.5rem}.excalidraw .publish-library__buttons .ToolIcon__icon{min-width:2.5rem;width:auto;font-size:1rem}.excalidraw .publish-library__buttons .ToolIcon_type_button{margin-left:1rem;padding:0 .5rem}.excalidraw .publish-library__buttons--confirm.ToolIcon_type_button{background-color:#228be6}.excalidraw .publish-library__buttons--confirm.ToolIcon_type_button:hover{background-color:#1971c2}.excalidraw .publish-library__buttons--cancel.ToolIcon_type_button{background-color:#adb5bd}.excalidraw .publish-library__buttons--cancel.ToolIcon_type_button:hover{background-color:#868e96}.excalidraw .publish-library__buttons .ToolIcon__icon{color:#fff}.excalidraw .publish-library__buttons .ToolIcon__icon .Spinner{--spinner-color: #fff}.excalidraw .publish-library__buttons .ToolIcon__icon .Spinner svg{padding:.5rem}.excalidraw .publish-library .selected-library-items{display:flex;flex-wrap:wrap}.excalidraw .publish-library .selected-library-items .single-library-item-wrapper{width:9rem}.excalidraw .publish-library-warning{color:#fa5252}.excalidraw .publish-library-note{padding:1em 0;font-style:italic;font-size:14px;display:block}.excalidraw .single-library-item{position:relative}.excalidraw .single-library-item-status{position:absolute;top:.3rem;left:.3rem;font-size:.7rem;color:#f03e3e;background:#ffffffe6;padding:.1rem .2rem;border-radius:.2rem}.excalidraw .single-library-item__svg{background-color:#fff;padding:.3rem;width:7.5rem;height:7.5rem;border:1px solid var(--button-gray-2)}.excalidraw .single-library-item__svg svg{width:100%;height:100%}.excalidraw .single-library-item .ToolIcon__icon{background-color:#fff;width:auto;height:auto;margin:0 .5rem}.excalidraw .single-library-item .ToolIcon,.excalidraw .single-library-item .ToolIcon_type_button:hover{background-color:#fff}.excalidraw .single-library-item .required,.excalidraw .single-library-item .error{color:#e03131;font-weight:700;font-size:1rem;margin:.2rem}.excalidraw .single-library-item .error{font-weight:500;margin:0;padding:.3em 0}.excalidraw .single-library-item--remove{position:absolute;top:.2rem;right:1rem}.excalidraw .single-library-item--remove .ToolIcon__icon{margin:0}.excalidraw .single-library-item--remove .ToolIcon__icon{background-color:#fa5252}.excalidraw .single-library-item--remove .ToolIcon__icon:hover{background-color:#f03e3e}.excalidraw .single-library-item--remove .ToolIcon__icon:active{background-color:#e03131}.excalidraw .single-library-item--remove svg{color:#fff;padding:.26rem;border-radius:.3em;width:1rem;height:1rem}.excalidraw .dropdown-menu{position:absolute;top:100%;margin-top:.5rem}.excalidraw .dropdown-menu--mobile{left:0;width:100%;row-gap:.75rem}.excalidraw .dropdown-menu--mobile .dropdown-menu-container{padding:8px;box-sizing:border-box;box-shadow:var(--shadow-island);border-radius:var(--border-radius-lg);position:relative;transition:box-shadow .5s ease-in-out}.excalidraw .dropdown-menu--mobile .dropdown-menu-container.zen-mode{box-shadow:none}.excalidraw .dropdown-menu .dropdown-menu-container{background-color:var(--island-bg-color);max-height:calc(100vh - 150px);overflow-y:auto;--gap: 2}.excalidraw .dropdown-menu .dropdown-menu-item-base{display:flex;column-gap:.625rem;font-size:.875rem;color:var(--color-on-surface);width:100%;box-sizing:border-box;font-weight:400;font-family:inherit}.excalidraw .dropdown-menu.manual-hover .dropdown-menu-item:hover{background-color:transparent}.excalidraw .dropdown-menu.manual-hover .dropdown-menu-item--hovered{background-color:var(--button-hover-bg)!important}.excalidraw .dropdown-menu.manual-hover .dropdown-menu-item--selected{background-color:var(--color-primary-light)!important}.excalidraw .dropdown-menu.fonts{margin-top:1rem;max-height:calc(7*(2rem + 2px) + 3.95rem)}@media screen and (min-width: 1921px){.excalidraw .dropdown-menu.fonts{max-height:calc(7*(2.25rem + 2px) + 3.95rem)}}.excalidraw .dropdown-menu.fonts .dropdown-menu-item-base{display:inline-flex}.excalidraw .dropdown-menu.fonts .dropdown-menu-group:not(:first-child){margin-top:1rem}.excalidraw .dropdown-menu.fonts .dropdown-menu-group-title{font-size:.75rem;text-align:left;font-weight:400;margin:0 0 .5rem;line-height:1.3}.excalidraw .dropdown-menu .dropdown-menu-item{height:2rem;margin:1px;padding:0 .5rem;width:calc(100% - 2px);background-color:transparent;border:1px solid transparent;align-items:center;cursor:pointer;border-radius:var(--border-radius-md)}@media screen and (min-width: 1921px){.excalidraw .dropdown-menu .dropdown-menu-item{height:2.25rem}}.excalidraw .dropdown-menu .dropdown-menu-item__text{display:flex;align-items:center;width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;gap:.75rem}.excalidraw .dropdown-menu .dropdown-menu-item__shortcut{margin-inline-start:auto;opacity:.5}.excalidraw .dropdown-menu .dropdown-menu-item__shortcut--orphaned{text-align:right;font-size:.875rem;padding:0 .625rem}.excalidraw .dropdown-menu .dropdown-menu-item--selected{background:var(--color-primary-light);--icon-fill-color: var(--color-primary-darker)}.excalidraw .dropdown-menu .dropdown-menu-item:hover{background-color:var(--button-hover-bg);text-decoration:none}.excalidraw .dropdown-menu .dropdown-menu-item:active{background-color:var(--button-hover-bg);border-color:var(--color-brand-active)}.excalidraw .dropdown-menu .dropdown-menu-item svg{width:1rem;height:1rem;display:block}.excalidraw .dropdown-menu .dropdown-menu-item-bare{align-items:center;height:2rem;justify-content:space-between}@media screen and (min-width: 1921px){.excalidraw .dropdown-menu .dropdown-menu-item-bare{height:2.25rem}}.excalidraw .dropdown-menu .dropdown-menu-item-bare svg{width:1rem;height:1rem;display:block}.excalidraw .dropdown-menu .dropdown-menu-item-custom{margin-top:.5rem}.excalidraw .dropdown-menu .dropdown-menu-group-title{font-size:14px;text-align:left;margin:10px 0;font-weight:500}.excalidraw .dropdown-menu-button{display:flex;justify-content:center;align-items:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font);width:var(--lg-button-size);height:var(--lg-button-size);--background: var(--color-surface-mid);background-color:var(--background)}.excalidraw .dropdown-menu-button svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw .dropdown-menu-button:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw .dropdown-menu-button:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw .dropdown-menu-button.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw .dropdown-menu-button.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw .dropdown-menu-button.active svg{color:var(--button-color, var(--color-on-primary-container))}.excalidraw.theme--dark.excalidraw .dropdown-menu-button{--background: var(--color-surface-high)}.excalidraw.theme--dark.excalidraw .dropdown-menu-button:hover{--background: #363541}.excalidraw .dropdown-menu-button:hover{--background: var(--color-surface-high);background-color:var(--background);text-decoration:none}.excalidraw .dropdown-menu-button:active{border-color:var(--color-primary)}.excalidraw .dropdown-menu-button svg{width:var(--lg-icon-size);height:var(--lg-icon-size)}.excalidraw .dropdown-menu-button--mobile{border:none;margin:0;padding:0;width:var(--default-button-size);height:var(--default-button-size)}.excalidraw .library-unit{align-items:center;border:1px solid transparent;display:flex;justify-content:center;position:relative;width:55px;height:55px;box-sizing:border-box;border-radius:var(--border-radius-lg)}.excalidraw .library-unit svg{pointer-events:none}.excalidraw .library-unit--hover{border-color:var(--color-primary)}.excalidraw .library-unit--selected{border-color:var(--color-primary);border-width:1px}.excalidraw .library-unit--skeleton{opacity:.5;background:linear-gradient(-45deg,var(--color-gray-10),var(--color-gray-20),var(--color-gray-10));background-size:200% 200%;animation:library-unit__skeleton-opacity-animation .2s linear}.excalidraw.theme--dark .library-unit--skeleton{background-image:linear-gradient(-45deg,var(--color-gray-100),var(--color-gray-80),var(--color-gray-100))}.excalidraw .library-unit__dragger{display:flex;align-items:center;justify-content:center;height:100%;width:100%}.excalidraw .library-unit__dragger>svg{filter:var(--theme-filter);flex-grow:1;max-height:100%;max-width:100%}.excalidraw .library-unit__checkbox-container,.excalidraw .library-unit__checkbox-container:hover,.excalidraw .library-unit__checkbox-container:active{align-items:center;background:none;border:none;color:var(--icon-fill-color);display:flex;justify-content:center;margin:0;padding:.5rem;position:absolute;left:2rem;bottom:2rem;cursor:pointer}.excalidraw .library-unit__checkbox-container input,.excalidraw .library-unit__checkbox-container:hover input,.excalidraw .library-unit__checkbox-container:active input{cursor:pointer}.excalidraw .library-unit__checkbox{position:absolute;top:.125rem;right:.125rem;margin:0}.excalidraw .library-unit__checkbox .Checkbox-box{margin:0;width:1rem;height:1rem;border-radius:4px;background-color:var(--color-primary-light);border:1px solid var(--color-primary);box-shadow:none!important;padding:2px}.excalidraw .library-unit__checkbox.Checkbox:hover .Checkbox-box{background-color:var(--color-primary-light)}.excalidraw .library-unit__checkbox.is-checked .Checkbox-box{background-color:var(--color-primary)!important}.excalidraw .library-unit__checkbox.is-checked .Checkbox-box svg{color:var(--color-primary-light)}.excalidraw .library-unit__removeFromLibrary>svg{height:16px;width:16px}.excalidraw .library-unit__adder{transform:scale(1);animation:library-unit__adder-animation 1s ease-in infinite;position:absolute;width:1.5rem;height:1.5rem;background-color:var(--color-primary);border-radius:var(--border-radius-md);display:flex;justify-content:center;align-items:center;pointer-events:none}.excalidraw .library-unit__adder svg{color:var(--color-primary-light);width:1rem;height:1rem}.excalidraw .library-unit:active .library-unit__adder{animation:none;transform:scale(.8)}.excalidraw .library-unit__active{cursor:pointer}@keyframes library-unit__adder-animation{0%{transform:scale(.85)}50%{transform:scale(1)}to{transform:scale(.85)}}@keyframes library-unit__skeleton-opacity-animation{0%{opacity:0}75%{opacity:0}to{opacity:.5}}.excalidraw{--container-padding-y: 1.5rem;--container-padding-x: .75rem}.excalidraw .library-menu-items__no-items{text-align:center;color:var(--color-gray-70);line-height:1.5;font-size:.875rem;width:100%}.excalidraw .library-menu-items__no-items__label{color:var(--color-primary);font-weight:700;font-size:1.125rem;margin-bottom:.75rem}.excalidraw.theme--dark .library-menu-items__no-items{color:var(--color-gray-40)}.excalidraw .library-menu-items-container{width:100%;display:flex;flex-grow:1;flex-shrink:1;flex-basis:0;overflow-y:auto;flex-direction:column;height:100%;justify-content:center;margin:0;position:relative}.excalidraw .library-menu-items-container>div{padding-left:.75rem;padding-right:.75rem}.excalidraw .library-menu-items-container__row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}.excalidraw .library-menu-items-container__items{row-gap:.5rem;padding:var(--container-padding-y) 0;flex:1;overflow-y:auto;overflow-x:hidden;margin-bottom:1rem}.excalidraw .library-menu-items-container__header{color:var(--color-primary);font-size:1.125rem;font-weight:700;margin-bottom:.75rem;width:100%;padding-right:4rem;box-sizing:border-box}.excalidraw .library-menu-items-container__header--excal{margin-top:2rem}.excalidraw .library-menu-items-container__grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-gap:1rem}.excalidraw .library-menu-items-container .separator{width:100%;display:flex;align-items:center;font-weight:500;font-size:.9rem;margin:.6em .2em;color:var(--text-primary-color)}.excalidraw .library-menu-items-private-library-container{min-height:3.75rem;width:100%}.excalidraw .layer-ui__library{display:flex;flex-direction:column;flex:1 1 auto}.excalidraw .library-actions-counter{background-color:var(--color-primary);color:var(--color-primary-light);font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:50%;width:1rem;height:1rem;position:absolute;bottom:-.25rem;right:-.25rem;font-size:.625rem;pointer-events:none}.excalidraw .layer-ui__library-message{padding:2rem;min-width:200px;display:flex;flex-direction:column;align-items:center;flex-grow:1;justify-content:center}.excalidraw .layer-ui__library-message span{font-size:.8em}.excalidraw .publish-library-success .Dialog__content{display:flex;flex-direction:column}.excalidraw .publish-library-success-close.ToolIcon_type_button{background-color:#228be6;align-self:flex-end}.excalidraw .publish-library-success-close.ToolIcon_type_button:hover{background-color:#1971c2}.excalidraw .publish-library-success-close.ToolIcon_type_button .ToolIcon__icon{width:auto;font-size:1rem;color:#fff;padding:0 .5rem}.excalidraw .library-menu-control-buttons{display:flex;align-items:center;justify-content:center;gap:.625rem;position:relative}.excalidraw .library-menu-control-buttons--at-bottom:before{content:\"\";width:calc(100% - 1.5rem);height:1px;position:absolute;top:-1px;background:var(--sidebar-border-color)}.excalidraw .library-menu-browse-button{flex:1;height:var(--lg-button-size);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;border-radius:var(--border-radius-lg);background-color:var(--color-primary);color:#fff;text-align:center;white-space:nowrap;text-decoration:none!important;font-weight:600;font-size:.75rem}.excalidraw .library-menu-browse-button:hover{background-color:var(--color-brand-hover)}.excalidraw .library-menu-browse-button:active{background-color:var(--color-brand-active)}.excalidraw.theme--dark .library-menu-browse-button{color:var(--color-gray-100)}.excalidraw.excalidraw--mobile .library-menu-browse-button{height:var(--default-button-size)}.excalidraw .layer-ui__library .dropdown-menu{width:auto;top:initial;right:0;left:initial;bottom:100%;margin-bottom:.625rem}.excalidraw .layer-ui__library .dropdown-menu .dropdown-menu-container{width:196px;box-shadow:var(--library-dropdown-shadow);border-radius:var(--border-radius-lg);padding:.25rem .5rem}.excalidraw .layer-ui__library .library-menu-dropdown-container{position:relative}.excalidraw .layer-ui__library .library-menu-dropdown-container--in-heading{padding:0;position:absolute;top:1rem;right:.75rem;z-index:1}.excalidraw .layer-ui__library .library-menu-dropdown-container--in-heading .dropdown-menu{top:100%}.excalidraw{--ExcTextField--color: var(--color-on-surface);--ExcTextField--label-color: var(--color-on-surface);--ExcTextField--background: var(--color-surface-low);--ExcTextField--readonly--background: var(--color-surface-high);--ExcTextField--readonly--color: var(--color-on-surface);--ExcTextField--border: var(--color-gray-20);--ExcTextField--readonly--border: var(--color-border-outline-variant);--ExcTextField--border-hover: var(--color-brand-hover);--ExcTextField--border-active: var(--color-brand-active);--ExcTextField--placeholder: var(--color-border-outline-variant)}.excalidraw .ExcTextField{position:relative}.excalidraw .ExcTextField svg{position:absolute;top:50%;transform:translateY(-50%);left:.75rem;width:1.25rem;height:1.25rem;color:var(--color-gray-40);z-index:1}.excalidraw .ExcTextField--fullWidth{width:100%;flex-grow:1}.excalidraw .ExcTextField__label{font-family:Assistant;font-style:normal;font-weight:600;font-size:.875rem;line-height:150%;color:var(--ExcTextField--label-color);margin-bottom:.25rem;user-select:none}.excalidraw .ExcTextField__input{box-sizing:border-box;display:flex;flex-direction:row;align-items:center;height:3rem;background:var(--ExcTextField--background);border:1px solid var(--ExcTextField--border);border-radius:.5rem;padding:0 .75rem}.excalidraw .ExcTextField__input:not(.excalidraw .ExcTextField__input--readonly):hover{border-color:var(--ExcTextField--border-hover)}.excalidraw .ExcTextField__input:not(.excalidraw .ExcTextField__input--readonly):active,.excalidraw .ExcTextField__input:not(.excalidraw .ExcTextField__input--readonly):focus-within{border-color:var(--ExcTextField--border-active)}.excalidraw .ExcTextField__input input{display:flex;align-items:center;border:none;outline:none;padding:0;margin:0;height:1.5rem;color:var(--ExcTextField--color);font-family:Assistant;font-style:normal;font-weight:400;font-size:1rem;line-height:150%;text-overflow:ellipsis;background:transparent;width:100%}.excalidraw .ExcTextField__input input:not(:focus):hover{background-color:initial}.excalidraw .ExcTextField__input input:focus{outline:initial;box-shadow:initial}.excalidraw .ExcTextField__input--readonly{background:var(--ExcTextField--readonly--background);border-color:var(--ExcTextField--readonly--border)}.excalidraw .ExcTextField__input--readonly input{color:var(--ExcTextField--readonly--color)}.excalidraw .ExcTextField--hasIcon .ExcTextField__input{padding-left:2.5rem}.excalidraw .excalidraw-button{display:flex;justify-content:center;align-items:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font)}.excalidraw .excalidraw-button svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw .excalidraw-button:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw .excalidraw-button:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw .excalidraw-button.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw .excalidraw-button.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw .excalidraw-button.active svg{color:var(--button-color, var(--color-on-primary-container))}.zoom-actions,.undo-redo-buttons{background-color:var(--island-bg-color);border-radius:var(--border-radius-lg);box-shadow:0 0 0 1px var(--color-surface-lowest)}.zoom-button,.undo-redo-buttons button{border-radius:0!important;background-color:var(--color-surface-low)!important;font-size:.875rem!important;width:var(--lg-button-size);height:var(--lg-button-size)}.zoom-button svg,.undo-redo-buttons button svg{width:var(--lg-icon-size)!important;height:var(--lg-icon-size)!important}.zoom-button .ToolIcon__icon,.undo-redo-buttons button .ToolIcon__icon{width:100%;height:100%}.reset-zoom-button{border-left:0!important;border-right:0!important;padding:0 .625rem!important;width:3.75rem!important;justify-content:center;color:var(--text-primary-color)}.zoom-out-button{border-top-left-radius:var(--border-radius-lg)!important;border-bottom-left-radius:var(--border-radius-lg)!important}:root[dir=rtl] .zoom-out-button{transform:scaleX(-1)}.zoom-out-button .ToolIcon__icon{border-top-right-radius:0!important;border-bottom-right-radius:0!important}.zoom-in-button{border-top-right-radius:var(--border-radius-lg)!important;border-bottom-right-radius:var(--border-radius-lg)!important}:root[dir=rtl] .zoom-in-button{transform:scaleX(-1)}.zoom-in-button .ToolIcon__icon{border-top-left-radius:0!important;border-bottom-left-radius:0!important}.undo-redo-buttons .undo-button-container button{border-top-left-radius:var(--border-radius-lg)!important;border-bottom-left-radius:var(--border-radius-lg)!important;border-right:0!important}:root[dir=rtl] .undo-redo-buttons .undo-button-container button{transform:scaleX(-1)}.undo-redo-buttons .undo-button-container button .ToolIcon__icon{border-top-right-radius:0!important;border-bottom-right-radius:0!important}.undo-redo-buttons .redo-button-container button{border-top-right-radius:var(--border-radius-lg)!important;border-bottom-right-radius:var(--border-radius-lg)!important}:root[dir=rtl] .undo-redo-buttons .redo-button-container button{transform:scaleX(-1)}.undo-redo-buttons .redo-button-container button .ToolIcon__icon{border-top-left-radius:0!important;border-bottom-left-radius:0!important}.excalidraw .command-palette-dialog{user-select:none}.excalidraw .command-palette-dialog .Modal__content{height:auto;max-height:100%}@media screen and (min-width: 861px){.excalidraw .command-palette-dialog .Modal__content{max-height:750px;height:100%}}.excalidraw .command-palette-dialog .Modal__content .Island{height:100%;padding:1.5rem}.excalidraw .command-palette-dialog .Modal__content .Dialog__content{height:100%;display:flex;flex-direction:column}.excalidraw .command-palette-dialog .shortcuts-wrapper{display:flex;justify-content:center;align-items:center;margin-top:12px;gap:1.5rem}.excalidraw .command-palette-dialog .shortcut{display:flex;justify-content:center;align-items:center;height:16px;font-size:10px;gap:.25rem}.excalidraw .command-palette-dialog .shortcut .shortcut-wrapper{display:flex}.excalidraw .command-palette-dialog .shortcut .shortcut-plus{margin:0 4px}.excalidraw .command-palette-dialog .shortcut .shortcut-key{padding:0 4px;height:16px;border-radius:4px;display:flex;justify-content:center;align-items:center;background-color:var(--color-primary-light)}.excalidraw .command-palette-dialog .shortcut .shortcut-desc{margin-left:4px;color:var(--color-gray-50)}.excalidraw .command-palette-dialog .commands{overflow-y:auto;box-sizing:border-box;margin-top:12px;color:var(--popup-text-color);user-select:none}.excalidraw .command-palette-dialog .commands .command-category{display:flex;flex-direction:column;padding:12px 0;margin-right:.25rem}.excalidraw .command-palette-dialog .commands .command-category-title{font-size:1rem;font-weight:600;margin-bottom:6px;display:flex;align-items:center}.excalidraw .command-palette-dialog .commands .command-item{color:var(--popup-text-color);height:2.5rem;display:flex;justify-content:space-between;align-items:center;box-sizing:border-box;padding:0 .5rem;border-radius:var(--border-radius-lg);cursor:pointer}.excalidraw .command-palette-dialog .commands .command-item:active{background-color:var(--color-surface-low)}.excalidraw .command-palette-dialog .commands .command-item .name{display:flex;align-items:center;gap:.25rem}.excalidraw .command-palette-dialog .commands .item-selected{background-color:var(--color-surface-mid)}.excalidraw .command-palette-dialog .commands .item-disabled{opacity:.3;cursor:not-allowed}.excalidraw .command-palette-dialog .commands .no-match{display:flex;justify-content:center;align-items:center;margin-top:36px}.excalidraw .command-palette-dialog .icon{width:16px;height:16px;margin-right:6px}.excalidraw .popover{position:absolute;z-index:10;padding:5px 0;outline:none}.excalidraw .context-menu{position:relative;border-radius:4px;box-shadow:0 3px 10px #0003;padding:0;list-style:none;user-select:none;margin:-.25rem 0 0 .125rem;padding:.5rem 0;background-color:var(--popup-secondary-bg-color);border:1px solid var(--button-gray-3);cursor:default}.excalidraw .context-menu button{color:var(--popup-text-color)}.excalidraw .context-menu-item{position:relative;width:100%;min-width:9.5rem;margin:0;padding:.25rem 1rem .25rem 1.25rem;text-align:start;border-radius:0;background-color:transparent;border:none;white-space:nowrap;font-family:inherit;display:grid;grid-template-columns:1fr .2fr;align-items:center}.excalidraw .context-menu-item.checkmark:before{position:absolute;left:6px;margin-bottom:1px;content:\"\\2713\"}.excalidraw .context-menu-item.dangerous .context-menu-item__label{color:#f03e3e}.excalidraw .context-menu-item .context-menu-item__label{justify-self:start;margin-inline-end:20px}.excalidraw .context-menu-item .context-menu-item__shortcut{justify-self:end;opacity:.6;font-family:inherit;font-size:.7rem}.excalidraw .context-menu-item:hover{color:var(--popup-bg-color);background-color:var(--select-highlight-color)}.excalidraw .context-menu-item:hover.dangerous{background-color:#fa5252}.excalidraw .context-menu-item:hover.dangerous .context-menu-item__label{color:var(--popup-bg-color)}.excalidraw .context-menu-item:focus{z-index:1}.excalidraw--mobile.excalidraw .context-menu-item{display:block}.excalidraw--mobile.excalidraw .context-menu-item .context-menu-item__label{margin-inline-end:0}.excalidraw--mobile.excalidraw .context-menu-item .context-menu-item__shortcut{display:none}.excalidraw .context-menu-item-separator{border:none;border-top:1px solid #adb5bd}.excalidraw{--RadioGroup-background: var(--island-bg-color);--RadioGroup-border: var(--color-surface-high);--RadioGroup-choice-color-off: var(--color-primary);--RadioGroup-choice-color-off-hover: var(--color-brand-hover);--RadioGroup-choice-background-off: var(--island-bg-color);--RadioGroup-choice-background-off-active: var(--color-surface-high);--RadioGroup-choice-color-on: var(--color-surface-lowest);--RadioGroup-choice-background-on: var(--color-primary);--RadioGroup-choice-background-on-hover: var(--color-brand-hover);--RadioGroup-choice-background-on-active: var(--color-brand-active)}.excalidraw .RadioGroup{box-sizing:border-box;display:flex;flex-direction:row;align-items:flex-start;padding:3px;border-radius:10px;background:var(--RadioGroup-background);border:1px solid var(--RadioGroup-border)}.excalidraw .RadioGroup__choice{position:relative;display:flex;align-items:center;justify-content:center;width:32px;height:24px;color:var(--RadioGroup-choice-color-off);background:var(--RadioGroup-choice-background-off);border-radius:8px;font-family:Assistant;font-style:normal;font-weight:600;font-size:.75rem;line-height:100%;user-select:none;letter-spacing:.4px;transition:all 75ms ease-out}.excalidraw .RadioGroup__choice:hover{color:var(--RadioGroup-choice-color-off-hover)}.excalidraw .RadioGroup__choice:active{background:var(--RadioGroup-choice-background-off-active)}.excalidraw .RadioGroup__choice.active{color:var(--RadioGroup-choice-color-on);background:var(--RadioGroup-choice-background-on)}.excalidraw .RadioGroup__choice.active:hover{background:var(--RadioGroup-choice-background-on-hover)}.excalidraw .RadioGroup__choice.active:active{background:var(--RadioGroup-choice-background-on-active)}.excalidraw .RadioGroup__choice input{z-index:1;position:absolute;width:100%;height:100%;margin:0;padding:0;border-radius:8px;-webkit-appearance:none;-moz-appearance:none;appearance:none;cursor:pointer}.excalidraw{--Switch-disabled-color: var(--color-border-outline);--Switch-disabled-toggled-background: var(--color-border-outline-variant);--Switch-disabled-border: var(--color-border-outline-variant);--Switch-track-background: var(--island-bg-color);--Switch-thumb-background: var(--color-on-surface);--Switch-hover-background: var(--color-brand-hover);--Switch-active-background: var(--color-brand-active)}.excalidraw .Switch{position:relative;box-sizing:border-box;width:40px;height:20px;border-radius:12px;transition-property:background,border;transition-duration:.15s;transition-timing-function:ease-out;background:var(--Switch-track-background);border:1px solid var(--Switch-disabled-color)}.excalidraw .Switch:hover{background:var(--Switch-track-background);border:1px solid var(--Switch-hover-background)}.excalidraw .Switch:active{border:1px solid var(--Switch-active-background)}.excalidraw .Switch.toggled{background:var(--color-primary);border:1px solid var(--color-primary)}.excalidraw .Switch.toggled:hover{background:var(--color-primary-darker);border:1px solid var(--color-primary-darker)}.excalidraw .Switch.disabled{background:var(--Switch-track-background);border:1px solid var(--Switch-disabled-border)}.excalidraw .Switch.disabled.toggled{background:var(--Switch-disabled-toggled-background);border:1px solid var(--Switch-disabled-toggled-background)}.excalidraw .Switch:before{content:\"\";box-sizing:border-box;display:block;pointer-events:none;position:absolute;border-radius:100%;transition:all .15s ease-out;width:10px;height:10px;top:4px;left:4px;background:var(--Switch-thumb-background)}.excalidraw .Switch:active:before{width:12px}.excalidraw .Switch.toggled:before{width:14px;height:14px;left:22px;top:2px;background:var(--Switch-track-background)}.excalidraw .Switch.toggled:active:before{width:16px;left:20px}.excalidraw .Switch.disabled:before{background:var(--Switch-disabled-color)}.excalidraw .Switch.disabled.toggled:before{background:var(--Switch-disabled-color)}.excalidraw .Switch input{width:100%;height:100%;margin:0;border-radius:12px;-webkit-appearance:none;-moz-appearance:none;appearance:none;cursor:pointer}.excalidraw .Switch input:disabled{cursor:unset}.excalidraw{--ImageExportModal-preview-border: #d6d6d6}.excalidraw.theme--dark{--ImageExportModal-preview-border: #5c5c5c}.excalidraw .ImageExportModal{display:flex;flex-direction:row;justify-content:space-between;user-select:none}.excalidraw .ImageExportModal h3{font-family:Assistant;font-style:normal;font-weight:700;font-size:1.313rem;line-height:130%;padding:0;margin:0}.excalidraw--mobile.excalidraw .ImageExportModal h3{display:none}.excalidraw .ImageExportModal>h3{display:none}.excalidraw--mobile.excalidraw .ImageExportModal>h3{display:block}.excalidraw--mobile.excalidraw .ImageExportModal{flex-direction:column;height:calc(100vh - 5rem)}.excalidraw .ImageExportModal__preview{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;height:360px;width:55%;margin-right:1.5rem}.excalidraw--mobile.excalidraw .ImageExportModal__preview{max-width:unset;margin-right:unset;width:100%;height:unset;flex-grow:1}.excalidraw .ImageExportModal__preview__filename>input{margin-top:1rem}.excalidraw .ImageExportModal__preview__canvas{box-sizing:border-box;width:100%;height:100%;display:flex;flex-grow:1;justify-content:center;align-items:center;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==) left center;border:1px solid var(--ImageExportModal-preview-border);border-radius:12px;overflow:hidden;padding:1rem}.excalidraw .ImageExportModal__preview__canvas>canvas{max-width:calc(100% - 2rem);max-height:calc(100% - 2rem);filter:none!important}.excalidraw--mobile.excalidraw .ImageExportModal__preview__canvas>canvas{max-height:100%}.excalidraw--mobile.excalidraw .ImageExportModal__preview__canvas{margin-top:24px;max-width:unset}.excalidraw .ImageExportModal__settings{display:flex;flex-direction:column;flex-wrap:wrap;gap:18px}.excalidraw--mobile.excalidraw .ImageExportModal__settings{margin-left:unset;margin-top:1rem;flex-direction:row;gap:6px 34px;align-content:flex-start}.excalidraw .ImageExportModal__settings__setting{display:flex;flex-direction:row;justify-content:space-between;align-items:center}.excalidraw--mobile.excalidraw .ImageExportModal__settings__setting{flex-direction:column;align-items:start;justify-content:unset;height:52px}.excalidraw .ImageExportModal__settings__setting__label{display:flex;flex-direction:row;align-items:center;font-family:Assistant;font-weight:600;font-size:1rem;line-height:150%}.excalidraw .ImageExportModal__settings__setting__label svg{width:20px;height:20px;margin-left:10px}.excalidraw .ImageExportModal__settings__setting__content{display:flex;height:100%;align-items:center}.excalidraw .ImageExportModal__settings__buttons{flex-grow:1;flex-wrap:wrap;display:flex;flex-direction:row;gap:11px;align-items:flex-end;align-content:flex-end}.excalidraw--mobile.excalidraw .ImageExportModal__settings__buttons{padding-top:32px;flex-basis:100%;justify-content:center}@keyframes successStatusAnimation{0%{transform:scale(.35)}50%{transform:scale(1.25)}to{transform:scale(1)}}.excalidraw .ExcButton{--text-color: transparent;--border-color: transparent;--back-color: transparent;color:var(--text-color);background-color:var(--back-color);border-color:var(--border-color);border-radius:.5rem;border-width:1px;border-style:solid;font-family:var(--font-family);user-select:none}.excalidraw .ExcButton:hover{transition:all .15s ease-out}.excalidraw .ExcButton .Spinner{--spinner-color: var(--color-surface-lowest)}.excalidraw .ExcButton .ExcButton__statusIcon{visibility:visible;position:absolute;width:1.2rem;height:1.2rem;animation:successStatusAnimation .5s cubic-bezier(.3,1,.6,1)}.excalidraw .ExcButton.ExcButton--status-loading,.excalidraw .ExcButton.ExcButton--status-success{pointer-events:none}.excalidraw .ExcButton.ExcButton--status-loading .ExcButton__contents,.excalidraw .ExcButton.ExcButton--status-success .ExcButton__contents{visibility:hidden}.excalidraw .ExcButton[disabled]{pointer-events:none}.excalidraw .ExcButton,.excalidraw .ExcButton__contents{display:flex;justify-content:center;align-items:center;flex-shrink:0;flex-wrap:nowrap;position:relative}.excalidraw .ExcButton--color-primary.ExcButton--variant-filled{--text-color: var(--color-surface-lowest);--back-color: var(--color-primary)}.excalidraw .ExcButton--color-primary.ExcButton--variant-filled .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-primary.ExcButton--variant-filled:hover{--back-color: var(--color-brand-hover)}.excalidraw .ExcButton--color-primary.ExcButton--variant-filled:active{--back-color: var(--color-brand-active)}.excalidraw .ExcButton--color-primary.ExcButton--variant-outlined,.excalidraw .ExcButton--color-primary.ExcButton--variant-icon{--text-color: var(--color-primary);--border-color: var(--color-primary);--back-color: transparent}.excalidraw .ExcButton--color-primary.ExcButton--variant-outlined .Spinner,.excalidraw .ExcButton--color-primary.ExcButton--variant-icon .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-primary.ExcButton--variant-outlined:hover,.excalidraw .ExcButton--color-primary.ExcButton--variant-icon:hover{--text-color: var(--color-brand-hover);--border-color: var(--color-brand-hover)}.excalidraw .ExcButton--color-primary.ExcButton--variant-outlined:active,.excalidraw .ExcButton--color-primary.ExcButton--variant-icon:active{--text-color: var(--color-brand-active);--border-color: var(--color-brand-active)}.excalidraw .ExcButton--color-danger.ExcButton--variant-filled{--text-color: var(--color-danger-text);--back-color: var(--color-danger-dark)}.excalidraw .ExcButton--color-danger.ExcButton--variant-filled .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-danger.ExcButton--variant-filled:hover{--back-color: var(--color-danger-darker)}.excalidraw .ExcButton--color-danger.ExcButton--variant-filled:active{--back-color: var(--color-danger-darkest)}.excalidraw .ExcButton--color-danger.ExcButton--variant-outlined,.excalidraw .ExcButton--color-danger.ExcButton--variant-icon{--text-color: var(--color-danger);--border-color: var(--color-danger);--back-color: transparent}.excalidraw .ExcButton--color-danger.ExcButton--variant-outlined .Spinner,.excalidraw .ExcButton--color-danger.ExcButton--variant-icon .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-danger.ExcButton--variant-outlined:hover,.excalidraw .ExcButton--color-danger.ExcButton--variant-icon:hover{--text-color: var(--color-danger-darkest);--border-color: var(--color-danger-darkest)}.excalidraw .ExcButton--color-danger.ExcButton--variant-outlined:active,.excalidraw .ExcButton--color-danger.ExcButton--variant-icon:active{--text-color: var(--color-danger-darker);--border-color: var(--color-danger-darker)}.excalidraw .ExcButton--color-success.ExcButton--variant-filled{--text-color: var(--color-success-text);--back-color: var(--color-success)}.excalidraw .ExcButton--color-success.ExcButton--variant-filled .Spinner{--spinner-color: var(--color-success)}.excalidraw .ExcButton--color-success.ExcButton--variant-filled:hover{--back-color: var(--color-success-darker)}.excalidraw .ExcButton--color-success.ExcButton--variant-filled:active{--back-color: var(--color-success-darkest)}.excalidraw .ExcButton--color-success.ExcButton--variant-outlined,.excalidraw .ExcButton--color-success.ExcButton--variant-icon{--text-color: var(--color-success-contrast);--border-color: var(--color-success-contrast);--back-color: transparent}.excalidraw .ExcButton--color-success.ExcButton--variant-outlined .Spinner,.excalidraw .ExcButton--color-success.ExcButton--variant-icon .Spinner{--spinner-color: var(--color-success-contrast)}.excalidraw .ExcButton--color-success.ExcButton--variant-outlined:hover,.excalidraw .ExcButton--color-success.ExcButton--variant-icon:hover{--text-color: var(--color-success-contrast-hover);--border-color: var(--color-success-contrast-hover)}.excalidraw .ExcButton--color-success.ExcButton--variant-outlined:active,.excalidraw .ExcButton--color-success.ExcButton--variant-icon:active{--text-color: var(--color-success-contrast-active);--border-color: var(--color-success-contrast-active)}.excalidraw .ExcButton--color-muted.ExcButton--variant-filled{--text-color: var(--island-bg-color);--back-color: var(--color-gray-50)}.excalidraw .ExcButton--color-muted.ExcButton--variant-filled .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-muted.ExcButton--variant-filled:hover{--back-color: var(--color-gray-60)}.excalidraw .ExcButton--color-muted.ExcButton--variant-filled:active{--back-color: var(--color-gray-80)}.excalidraw .ExcButton--color-muted.ExcButton--variant-outlined,.excalidraw .ExcButton--color-muted.ExcButton--variant-icon{--text-color: var(--color-muted-background);--border-color: var(--color-muted);--back-color: var(--island-bg-color)}.excalidraw .ExcButton--color-muted.ExcButton--variant-outlined .Spinner,.excalidraw .ExcButton--color-muted.ExcButton--variant-icon .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-muted.ExcButton--variant-outlined:hover,.excalidraw .ExcButton--color-muted.ExcButton--variant-icon:hover{--text-color: var(--color-muted-background-darker);--border-color: var(--color-muted-darker)}.excalidraw .ExcButton--color-muted.ExcButton--variant-outlined:active,.excalidraw .ExcButton--color-muted.ExcButton--variant-icon:active{--text-color: var(--color-muted-background-darker);--border-color: var(--color-muted-darkest)}.excalidraw .ExcButton--color-warning.ExcButton--variant-filled{--text-color: black;--back-color: var(--color-warning-dark)}.excalidraw .ExcButton--color-warning.ExcButton--variant-filled .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-warning.ExcButton--variant-filled:hover{--back-color: var(--color-warning-darker)}.excalidraw .ExcButton--color-warning.ExcButton--variant-filled:active{--back-color: var(--color-warning-darkest)}.excalidraw .ExcButton--color-warning.ExcButton--variant-outlined,.excalidraw .ExcButton--color-warning.ExcButton--variant-icon{--text-color: var(--color-warning-dark);--border-color: var(--color-warning-dark);--back-color: var(--input-bg-color)}.excalidraw .ExcButton--color-warning.ExcButton--variant-outlined .Spinner,.excalidraw .ExcButton--color-warning.ExcButton--variant-icon .Spinner{--spinner-color: var(--text-color)}.excalidraw .ExcButton--color-warning.ExcButton--variant-outlined:hover,.excalidraw .ExcButton--color-warning.ExcButton--variant-icon:hover{--text-color: var(--color-warning-darker);--border-color: var(--color-warning-darker)}.excalidraw .ExcButton--color-warning.ExcButton--variant-outlined:active,.excalidraw .ExcButton--color-warning.ExcButton--variant-icon:active{--text-color: var(--color-warning-darkest);--border-color: var(--color-warning-darkest)}.excalidraw .ExcButton--size-large{font-weight:600;font-size:.875rem;min-height:3rem;padding:.5rem 1.5rem;letter-spacing:.4px}.excalidraw .ExcButton--size-large .ExcButton__contents{gap:.75rem}.excalidraw .ExcButton--size-medium{font-weight:600;font-size:.75rem;min-height:2.5rem;padding:.5rem 1rem;letter-spacing:normal}.excalidraw .ExcButton--size-medium .ExcButton__contents{gap:.5rem}.excalidraw .ExcButton--variant-icon{padding:.5rem .75rem;width:3rem}.excalidraw .ExcButton--fullWidth{width:100%}.excalidraw .ExcButton__icon{width:1.25rem;height:1.25rem}.excalidraw .FixedSideContainer{position:absolute;pointer-events:none}.excalidraw .FixedSideContainer>*{pointer-events:var(--ui-pointerEvents)}.excalidraw .FixedSideContainer_side_top{left:var(--editor-container-padding);top:var(--editor-container-padding);right:var(--editor-container-padding);bottom:var(--editor-container-padding)}.excalidraw .FixedSideContainer_side_top.zen-mode{right:42px}.excalidraw .HintViewer{pointer-events:none;box-sizing:border-box;position:absolute;display:flex;flex-direction:column;justify-content:center;left:0;top:100%;max-width:100%;width:100%;margin-top:.5rem;text-align:center;color:var(--color-gray-40);font-size:.75rem}.excalidraw--mobile.excalidraw .HintViewer{position:static;padding-right:2rem}.excalidraw .HintViewer>span{padding:.25rem}.excalidraw.theme--dark .HintViewer{color:var(--color-gray-60)}.excalidraw--mobile.excalidraw .PasteChartDialog .Island{display:flex;flex-direction:column}.excalidraw .PasteChartDialog .container{display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap}.excalidraw--mobile.excalidraw .PasteChartDialog .container{flex-direction:column;justify-content:center}.excalidraw .PasteChartDialog .ChartPreview{margin:8px;text-align:center;width:192px;height:128px;border-radius:2px;padding:1px;border:1px solid #ced4da;display:flex;align-items:center;justify-content:center;background:transparent}.excalidraw .PasteChartDialog .ChartPreview div{display:inline-block}.excalidraw .PasteChartDialog .ChartPreview svg{max-height:120px;max-width:186px}.excalidraw .PasteChartDialog .ChartPreview:hover{padding:0;border:2px solid #339af0}.excalidraw .HelpDialog .Modal__content{max-width:960px}.excalidraw .HelpDialog h3{margin:1.5rem 0;font-weight:700;font-size:1.125rem}.excalidraw .HelpDialog__header{display:flex;flex-wrap:wrap;gap:.75rem}.excalidraw .HelpDialog__btn{--background: var(--color-surface-mid);display:flex;column-gap:.5rem;align-items:center;background-color:var(--background);padding:.625rem 1rem;border:1px solid var(--background);border-radius:var(--border-radius-lg);color:var(--text-primary-color);font-weight:600;font-size:.75rem;letter-spacing:.4px}.excalidraw.theme--dark.excalidraw .HelpDialog__btn{--background: var(--color-surface-high)}.excalidraw.theme--dark.excalidraw .HelpDialog__btn:hover{--background: #363541}.excalidraw .HelpDialog__btn:hover{--background: var(--color-surface-high);text-decoration:none}.excalidraw .HelpDialog__btn:active{border-color:var(--color-primary)}.excalidraw .HelpDialog__link-icon{line-height:0}.excalidraw .HelpDialog__link-icon svg{width:1rem;height:1rem}.excalidraw .HelpDialog__islands-container{display:grid;grid-column-gap:1.5rem;grid-row-gap:2rem}@media screen and (min-width: 1024px){.excalidraw .HelpDialog__islands-container{grid-template-columns:1fr 1fr}}@media screen and (min-width: 1024px){.excalidraw .HelpDialog__island--tools{grid-area:1/1/2/2}.excalidraw .HelpDialog__island--view{grid-area:2/1/3/2}.excalidraw .HelpDialog__island--editor{grid-area:1/2/3/3}}.excalidraw .HelpDialog__island h4{font-size:1rem;font-weight:700;margin:0;margin-bottom:.625rem}.excalidraw .HelpDialog__island-content{border:1px solid var(--dialog-border-color);border-radius:var(--border-radius-lg)}.excalidraw .HelpDialog__shortcut{border-bottom:1px solid var(--dialog-border-color);padding:.375rem .75rem;display:flex;justify-content:space-between;align-items:center;font-size:.875rem;column-gap:.5rem}.excalidraw .HelpDialog__shortcut:last-child{border-bottom:none}.excalidraw .HelpDialog__key-container{display:flex;align-items:center;column-gap:.25rem;flex-shrink:0}.excalidraw .HelpDialog__key{display:flex;box-sizing:border-box;font-size:.625rem;background-color:var(--color-primary-light);border-radius:var(--border-radius-md);padding:.5rem;word-break:keep-all;align-items:center;font-family:inherit;line-height:1}.excalidraw{--avatar-size: 1.75rem;--avatarList-gap: .625rem;--userList-padding: var(--space-factor);--userlist-hint-bg-color: var(--color-gray-10);--userlist-hint-heading-color: var(--color-gray-80);--userlist-hint-text-color: var(--color-gray-60);--userlist-collaborators-border-color: var(--color-gray-20)}.excalidraw .UserList__wrapper{display:flex;width:100%;justify-content:flex-end;align-items:center;pointer-events:none!important}.excalidraw .UserList{pointer-events:none;padding:var(--userList-padding);display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:var(--avatarList-gap);box-sizing:border-box;--max-size: calc( var(--avatar-size) * var(--max-avatars, 2) + var(--avatarList-gap) * (var(--max-avatars, 2) - 1) + var(--userList-padding) * 2 );max-height:var(--max-size);max-width:var(--max-size)}.excalidraw .UserList>*{pointer-events:var(--ui-pointerEvents)}.excalidraw .UserList_mobile{padding:0;justify-content:normal;margin:.5rem 0;max-width:none;max-height:none}.excalidraw .UserList__more{width:var(--avatar-size, 1.5rem);height:var(--avatar-size, 1.5rem);position:relative;border-radius:100%;outline-offset:2px;display:flex;justify-content:center;align-items:center;cursor:pointer;font-size:.75rem;line-height:1;color:var(--color-gray-90);flex:0 0 auto;background-color:var(--color-gray-20);border:0!important;font-size:.625rem;font-weight:400;flex-shrink:0;color:var(--color-gray-100);font-weight:700}.excalidraw .UserList__more:active{transform:scale(.94)}.excalidraw .UserList__more-img{width:100%;height:100%;border-radius:100%}.excalidraw .UserList__more:before{content:\"\";position:absolute;inset:-3px;border-radius:100%}.excalidraw .UserList__more.is-followed:before{border-color:var(--color-primary-hover);box-shadow:0 0 0 1px var(--color-primary-hover)}.excalidraw .UserList__more.is-current-user{cursor:auto}.excalidraw .UserList__collaborator-name{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.excalidraw .UserList__collaborator--avatar-only{position:relative;display:flex;flex:0 0 auto}.excalidraw .UserList__collaborator--avatar-only .UserList__collaborator-status-icon{--size: 14px;position:absolute;display:flex;flex:0 0 auto;bottom:-.25rem;right:-.25rem;width:var(--size);height:var(--size)}.excalidraw .UserList__collaborator--avatar-only .UserList__collaborator-status-icon svg{flex:0 0 auto;width:var(--size);height:var(--size)}.excalidraw .UserList__collaborator-status-icons{margin-left:auto;flex:0 0 auto;min-width:2.25rem;gap:.25rem;justify-content:flex-end;display:flex}.excalidraw .UserList__collaborator.is-muted .UserList__collaborator-status-icon-microphone-muted{color:var(--color-danger);filter:drop-shadow(0px 0px 0px rgba(0,0,0,.5))}.excalidraw .UserList__collaborator-status-icon-speaking-indicator{display:flex;flex-flow:row nowrap;align-items:center;justify-content:space-between;width:1rem;padding:0 3px;box-sizing:border-box}.excalidraw .UserList__collaborator-status-icon-speaking-indicator div{width:.125rem;height:.4rem;background-color:#a2f1a6}.excalidraw .UserList__collaborator-status-icon-speaking-indicator div:nth-of-type(1){animation:speaking-indicator-anim 1s -.45s ease-in-out infinite}.excalidraw .UserList__collaborator-status-icon-speaking-indicator div:nth-of-type(2){animation:speaking-indicator-anim 1s -.9s ease-in-out infinite}.excalidraw .UserList__collaborator-status-icon-speaking-indicator div:nth-of-type(3){animation:speaking-indicator-anim 1s -.15s ease-in-out infinite}@keyframes speaking-indicator-anim{0%,to{transform:scaleY(1)}50%{transform:scaleY(2)}}.excalidraw.theme--dark{--userlist-hint-bg-color: var(--color-gray-90);--userlist-hint-heading-color: var(--color-gray-30);--userlist-hint-text-color: var(--color-gray-40);--userlist-collaborators-border-color: var(--color-gray-80)}.excalidraw .UserList__collaborators{top:auto;max-height:50vh}.excalidraw .Card{display:flex;flex-direction:column;align-items:center;max-width:290px;margin:1em;text-align:center}.excalidraw .Card .Card-icon{font-size:2.6em;display:flex;flex:0 0 auto;padding:1.4rem;border-radius:50%;background:var(--card-color);color:#fff}.excalidraw .Card .Card-icon svg{width:2.8rem;height:2.8rem}.excalidraw .Card .Card-details{font-size:.96em;min-height:90px;padding:0 1em;margin-bottom:auto}.excalidraw .Card .Card-button.ToolIcon_type_button{height:2.5rem;margin-top:1em;margin-bottom:.3em;background-color:var(--card-color)}.excalidraw .Card .Card-button.ToolIcon_type_button:hover{background-color:var(--card-color-darker)}.excalidraw .Card .Card-button.ToolIcon_type_button:active{background-color:var(--card-color-darkest)}.excalidraw .Card .Card-button.ToolIcon_type_button .ToolIcon__label{color:#fff}.excalidraw .Card .Card-button.ToolIcon_type_button .Spinner{--spinner-color: #fff}.excalidraw .ExportDialog__preview{--preview-padding: calc(var(--space-factor) * 4);background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==) left center;text-align:center;padding:var(--preview-padding);margin-bottom:calc(var(--space-factor) * 3);display:flex;justify-content:center;align-items:center}.excalidraw .ExportDialog__preview canvas{max-width:calc(100% - var(--preview-padding) * 2);max-height:25rem}.excalidraw.theme--dark .ExportDialog__preview canvas{filter:none}.excalidraw .ExportDialog__actions{width:100%;display:flex;grid-gap:calc(var(--space-factor) * 2);align-items:top;justify-content:space-between}.excalidraw--mobile.excalidraw .ExportDialog{display:flex;flex-direction:column}.excalidraw--mobile.excalidraw .ExportDialog__actions{flex-direction:column;align-items:center}.excalidraw--mobile.excalidraw .ExportDialog__actions>*{margin-bottom:calc(var(--space-factor) * 3)}.excalidraw--mobile.excalidraw .ExportDialog__preview canvas{max-height:30vh}.excalidraw--mobile.excalidraw .ExportDialog__dialog,.excalidraw--mobile.excalidraw .ExportDialog__dialog .Island{height:100%;box-sizing:border-box}.excalidraw--mobile.excalidraw .ExportDialog__dialog .Island{overflow-y:auto}.excalidraw .ExportDialog--json .ExportDialog-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));justify-items:center;row-gap:2em}@media (max-width: 460px){.excalidraw .ExportDialog--json .ExportDialog-cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.excalidraw .ExportDialog--json .ExportDialog-cards .Card-details{min-height:40px}}.excalidraw .ExportDialog--json .ExportDialog-cards .ProjectName{width:fit-content;margin:1em auto;align-items:flex-start;flex-direction:column}.excalidraw .ExportDialog--json .ExportDialog-cards .ProjectName .TextInput{width:auto}.excalidraw .ExportDialog--json .ExportDialog-cards .ProjectName-label{margin:.625em 0;font-weight:700}.excalidraw button.ExportDialog-imageExportButton{border:0;width:5rem;height:5rem;margin:0 .2em;padding:0;display:flex;align-items:center;justify-content:center;border-radius:1rem;background-color:var(--button-color);box-shadow:0 3px 5px -1px #00000047,0 6px 10px #00000024;font-family:Cascadia;font-size:1.8em;color:#fff}.excalidraw button.ExportDialog-imageExportButton:hover{background-color:var(--button-color-darker)}.excalidraw button.ExportDialog-imageExportButton:active{background-color:var(--button-color-darkest);box-shadow:none}.excalidraw button.ExportDialog-imageExportButton svg{width:.9em}.excalidraw .sidebar-trigger{justify-content:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font);border:none;box-shadow:0 0 0 1px var(--color-surface-lowest);background-color:var(--color-surface-low);width:auto;height:var(--lg-button-size);display:flex;align-items:center;gap:.5rem;line-height:0;font-size:.75rem;letter-spacing:.4px}.excalidraw .sidebar-trigger svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw .sidebar-trigger:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw .sidebar-trigger:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw .sidebar-trigger.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw .sidebar-trigger.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw .sidebar-trigger.active svg{color:var(--button-color, var(--color-on-primary-container))}.excalidraw .sidebar-trigger:active{box-shadow:0 0 0 1px var(--color-brand-active)}.excalidraw .sidebar-trigger svg{width:var(--lg-icon-size);height:var(--lg-icon-size)}.excalidraw .sidebar-trigger__label-element{align-self:flex-start}.excalidraw .default-sidebar-trigger .sidebar-trigger__label{display:block;white-space:nowrap}.excalidraw.excalidraw--mobile .default-sidebar-trigger .sidebar-trigger__label{display:none}.excalidraw .sidebar{display:flex;flex-direction:column;position:absolute;top:0;bottom:0;right:0;z-index:5;margin:0;padding:0;box-sizing:border-box;background-color:var(--sidebar-bg-color);box-shadow:var(--sidebar-shadow);pointer-events:var(--ui-pointerEvents);overflow:hidden;border-radius:0;width:calc(var(--right-sidebar-width) - var(--space-factor) * 2);border-left:1px solid var(--sidebar-border-color)}:root[dir=rtl] .excalidraw .sidebar{left:0;right:auto}.excalidraw .sidebar--docked{box-shadow:none}:root[dir=rtl] .excalidraw .sidebar{border-right:1px solid var(--sidebar-border-color);border-left:0}.excalidraw .sidebar__header{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;padding:1rem .75rem;position:relative}.excalidraw .sidebar__header:after{content:\"\";width:calc(100% - 1.5rem);height:1px;background:var(--sidebar-border-color);position:absolute;bottom:-1px}.excalidraw .sidebar__header__buttons{gap:0;display:flex;align-items:center;margin-left:auto}.excalidraw .sidebar__header__buttons button{display:flex;justify-content:center;align-items:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font);--button-bg: transparent;border:0!important;width:var(--lg-button-size);height:var(--lg-button-size);padding:0}.excalidraw .sidebar__header__buttons button svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw .sidebar__header__buttons button:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw .sidebar__header__buttons button:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw .sidebar__header__buttons button.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw .sidebar__header__buttons button.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw .sidebar__header__buttons button.active svg{color:var(--button-color, var(--color-on-primary-container))}.excalidraw .sidebar__header__buttons button svg{width:var(--lg-icon-size);height:var(--lg-icon-size)}.excalidraw .sidebar__header__buttons button:hover{background:var(--button-hover-bg, var(--island-bg-color))}.excalidraw .sidebar__header__buttons .sidebar__dock.selected svg{stroke:var(--color-primary);fill:var(--color-primary)}.excalidraw .sidebar-tabs-root{display:flex;flex-direction:column;flex:1 1 auto;padding:1rem 0}.excalidraw .sidebar-tabs-root [role=tabpanel]{flex:1;flex:1 1 auto;display:flex;flex-direction:column;outline:none}.excalidraw .sidebar-tabs-root [role=tabpanel][data-state=inactive]{display:none!important}.excalidraw .sidebar-tabs-root [role=tablist]{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.excalidraw .sidebar-tabs-root>.sidebar__header{padding-top:0;padding-bottom:1rem}.excalidraw .sidebar-tab-trigger{--button-width: auto;--button-bg: transparent;--button-hover-bg: transparent;--button-active-bg: var(--color-primary);--button-hover-color: var(--color-primary);--button-hover-border: var(--color-primary)}.excalidraw .sidebar-tab-trigger[data-state=active]{--button-bg: var(--color-primary);--button-hover-bg: var(--color-primary-darker);--button-hover-color: var(--color-icon-white);--button-border: var(--color-primary);color:var(--color-icon-white)}.excalidraw .default-sidebar{display:flex;flex-direction:column}.excalidraw .default-sidebar .sidebar-triggers{display:flex;gap:0;padding:2px;margin-top:-3px;margin-bottom:-3px;border:1px solid var(--sidebar-border-color);background:var(--default-bg-color);border-radius:.625rem}.excalidraw .default-sidebar .sidebar-triggers .sidebar-tab-trigger{height:var(--lg-button-size);width:var(--lg-button-size);border:none}.excalidraw .ActiveFile .ActiveFile__fileName{display:flex;align-items:center}.excalidraw .ActiveFile .ActiveFile__fileName span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;width:9.3em}.excalidraw .ActiveFile .ActiveFile__fileName svg{width:1.15em;margin-inline-end:.3em;transform:scaleY(.9)}.excalidraw .OverwriteConfirm{display:flex;flex-direction:column;align-items:center;gap:.75rem;isolation:isolate}.excalidraw .OverwriteConfirm h3{margin:0;font-weight:700;font-size:1.3125rem;line-height:130%;align-self:flex-start;color:var(--text-primary-color)}.excalidraw .OverwriteConfirm__Description{box-sizing:border-box;display:flex;flex-direction:row;align-items:center;width:100%;gap:1rem;padding:2.5rem;background:var(--color-danger-background);border-radius:.5rem;font-family:Assistant;font-style:normal;font-weight:400;font-size:1rem;line-height:150%;color:var(--color-danger-color)}.excalidraw--mobile.excalidraw .OverwriteConfirm__Description{flex-direction:column;text-align:center}.excalidraw .OverwriteConfirm__Description__spacer{flex-grow:1}.excalidraw .OverwriteConfirm__Description__icon{box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:2.5rem;background:var(--color-danger-icon-background);width:3.5rem;height:3.5rem;padding:.75rem}.excalidraw .OverwriteConfirm__Description__icon svg{color:var(--color-danger-icon-color);width:1.5rem;height:1.5rem}.excalidraw .OverwriteConfirm__Description.OverwriteConfirm__Description--color-warning{background:var(--color-warning-background);color:var(--color-warning-color)}.excalidraw .OverwriteConfirm__Description.OverwriteConfirm__Description--color-warning .OverwriteConfirm__Description__icon{background:var(--color-warning-icon-background);flex:0 0 auto}.excalidraw .OverwriteConfirm__Description.OverwriteConfirm__Description--color-warning .OverwriteConfirm__Description__icon svg{color:var(--color-warning-icon-color)}.excalidraw .OverwriteConfirm__Actions{display:flex;flex-direction:row;align-items:stretch;justify-items:stretch;justify-content:center;gap:1.5rem}.excalidraw--mobile.excalidraw .OverwriteConfirm__Actions{flex-direction:column}.excalidraw .OverwriteConfirm__Actions__Action{display:flex;flex-direction:column;align-items:center;padding:1.5rem;gap:.75rem;flex-basis:50%;flex-grow:0}.excalidraw .OverwriteConfirm__Actions__Action__content{height:100%;font-size:.875rem;text-align:center}.excalidraw .OverwriteConfirm__Actions__Action h4{font-weight:700;font-size:1.125rem;line-height:130%;margin:0;color:var(--text-primary-color)}.excalidraw .layer-ui__search{flex:1 0 auto;display:flex;flex-direction:column;padding:8px 0 0}.excalidraw .layer-ui__search-header{display:flex;justify-content:space-between;align-items:center;padding:0 .75rem}.excalidraw .layer-ui__search-header .ExcTextField{flex:1 0 auto}.excalidraw .layer-ui__search-header .ExcTextField__input{background-color:#f5f5f9;border-radius:var(--border-radius-md);border:0}.excalidraw.theme--dark.excalidraw .layer-ui__search-header .ExcTextField__input{background-color:#31303b}.excalidraw .layer-ui__search-header .ExcTextField__input input::placeholder{font-size:.9rem}.excalidraw .layer-ui__search-count{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 0;margin:0 .75rem .25rem;font-size:.8em}.excalidraw .layer-ui__search-count .result-nav{display:flex}.excalidraw .layer-ui__search-count .result-nav .result-nav-btn{width:36px;height:36px;--button-border: transparent}.excalidraw .layer-ui__search-count .result-nav .result-nav-btn:active{background-color:var(--color-surface-high)}.excalidraw .layer-ui__search-count .result-nav .result-nav-btn:first-child{margin-right:4px}.excalidraw .layer-ui__search-result-container{overflow-y:auto;flex:1 1 0;display:flex;flex-direction:column;gap:.125rem}.excalidraw .layer-ui__result-item{display:flex;align-items:center;min-height:2rem;flex:0 0 auto;padding:.25rem .75rem;cursor:pointer;border:1px solid transparent;outline:none;margin:0 .75rem;border-radius:var(--border-radius-md)}.excalidraw .layer-ui__result-item .text-icon{width:1rem;height:1rem;margin-right:.75rem}.excalidraw .layer-ui__result-item .preview-text{flex:1;max-height:48px;line-height:24px;overflow:hidden;text-overflow:ellipsis;word-break:break-all}.excalidraw .layer-ui__result-item:hover{background-color:var(--color-surface-high)}.excalidraw .layer-ui__result-item:active{border-color:var(--color-primary)}.excalidraw .layer-ui__result-item.active{background-color:var(--color-surface-high)}.excalidraw .dialog-mermaid-title{margin-block:.25rem;font-size:1.25rem;font-weight:700;padding-inline:2.5rem}.excalidraw .Modal.Dialog.ttd-dialog{padding:1.25rem}.excalidraw .Modal.Dialog.ttd-dialog.Dialog--fullscreen{margin-top:0}.excalidraw .Modal.Dialog.ttd-dialog .Island{padding-inline:0!important;height:100%;display:flex;flex-direction:column;flex:1 1 auto;box-shadow:none}.excalidraw .Modal.Dialog.ttd-dialog .Modal__content{height:auto;max-height:100%}@media screen and (min-width: 861px){.excalidraw .Modal.Dialog.ttd-dialog .Modal__content{max-height:750px;height:100%}}.excalidraw .Modal.Dialog.ttd-dialog .Dialog__content{flex:1 1 auto}.excalidraw .ttd-dialog-desc{font-size:15px;font-style:italic;font-weight:500;margin-bottom:1.5rem}.excalidraw .ttd-dialog-tabs-root{width:100%;height:100%;display:flex;flex-direction:column}.excalidraw .ttd-dialog-tab-trigger{color:var(--color-on-surface);font-size:.875rem;margin:0;padding:0 1rem;background-color:transparent;border:0;height:2.875rem;font-weight:600;font-family:inherit;letter-spacing:.4px}.excalidraw .ttd-dialog-tab-trigger[data-state=active]{border-bottom:2px solid var(--color-primary)}.excalidraw .ttd-dialog-triggers{border-bottom:1px solid var(--color-surface-high);margin-bottom:1.5rem;padding-inline:2.5rem}.excalidraw .ttd-dialog-content{padding-inline:2.5rem;height:100%;display:flex;flex-direction:column}.excalidraw .ttd-dialog-content[hidden]{display:none}.excalidraw .ttd-dialog-input{width:auto;height:10rem;resize:none;border-radius:var(--border-radius-lg);border:1px solid var(--dialog-border-color);white-space:pre-wrap;padding:.85rem;box-sizing:border-box;font-family:monospace}@media screen and (min-width: 861px){.excalidraw .ttd-dialog-input{width:100%;height:100%}}.excalidraw .ttd-dialog-output-wrapper{display:flex;align-items:center;justify-content:center;padding:.85rem;box-sizing:border-box;flex-grow:1;position:relative;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMUlEQVQ4T2NkYGAQYcAP3uCTZhw1gGGYhAGBZIA/nYDCgBDAm9BGDWAAJyRCgLaBCAAgXwixzAS0pgAAAABJRU5ErkJggg==) left center;border-radius:var(--border-radius-lg);border:1px solid var(--dialog-border-color);height:400px;width:auto}@media screen and (min-width: 861px){.excalidraw .ttd-dialog-output-wrapper{width:100%;height:200px}}.excalidraw .ttd-dialog-output-wrapper canvas{max-width:100%;max-height:100%}.excalidraw .ttd-dialog-output-canvas-container{display:flex;width:100%;height:100%;align-items:center;justify-content:center;flex-grow:1}.excalidraw .ttd-dialog-output-error{color:red;font-weight:700;font-size:30px;word-break:break-word;overflow:auto;max-height:100%;height:100%;width:100%;text-align:center;position:absolute;z-index:10}.excalidraw .ttd-dialog-output-error p{font-weight:500;font-family:Cascadia;text-align:left;white-space:pre-wrap;font-size:.875rem;padding:0 10px}.excalidraw .ttd-dialog-panels{height:100%}@media screen and (min-width: 861px){.excalidraw .ttd-dialog-panels{display:grid;grid-template-columns:1fr 1fr;gap:4rem}}.excalidraw .ttd-dialog-panel{display:flex;flex-direction:column;width:100%}.excalidraw .ttd-dialog-panel__header{display:flex;margin:0 4px 4px;align-items:center;gap:1rem}.excalidraw .ttd-dialog-panel__header label{font-size:14px;font-style:normal;font-weight:600}.excalidraw .ttd-dialog-panel:first-child .ttd-dialog-panel-button-container:not(.invisible){margin-bottom:4rem}@media screen and (min-width: 861px){.excalidraw .ttd-dialog-panel .ttd-dialog-panel-button-container:not(.invisible){margin-bottom:.5rem!important}}.excalidraw .ttd-dialog-panel textarea{height:100%;resize:none;border-radius:var(--border-radius-lg);border:1px solid var(--dialog-border-color);white-space:pre-wrap;padding:.85rem;box-sizing:border-box;width:100%;font-family:monospace}@media screen and (max-width: 861px){.excalidraw .ttd-dialog-panel textarea{width:auto;height:10rem}}.excalidraw .ttd-dialog-panel-button-container{margin-top:1rem;margin-bottom:.5rem}.excalidraw .ttd-dialog-panel-button-container.invisible .ttd-dialog-panel-button{display:none}@media screen and (min-width: 861px){.excalidraw .ttd-dialog-panel-button-container.invisible .ttd-dialog-panel-button{display:block;visibility:hidden}}.excalidraw .ttd-dialog-panel-button{position:relative}.excalidraw .ttd-dialog-panel-button.excalidraw-button{font-family:inherit;font-weight:600;height:2.5rem;font-size:12px;color:#fff;background-color:var(--color-primary);width:100%}.excalidraw .ttd-dialog-panel-button.excalidraw-button:hover{background-color:var(--color-primary-darker)}.excalidraw .ttd-dialog-panel-button.excalidraw-button:active{background-color:var(--color-primary-darkest)}.excalidraw .ttd-dialog-panel-button.excalidraw-button:disabled{opacity:.5;cursor:not-allowed}.excalidraw .ttd-dialog-panel-button.excalidraw-button:disabled:hover{background-color:var(--color-primary)}@media screen and (min-width: 861px){.excalidraw .ttd-dialog-panel-button.excalidraw-button{width:auto;min-width:7.5rem}}.excalidraw.theme--dark.excalidraw .ttd-dialog-panel-button.excalidraw-button{color:var(--color-gray-100)}.excalidraw .ttd-dialog-panel-button div{display:contents}.excalidraw .ttd-dialog-panel-button div.invisible{visibility:hidden}.excalidraw .ttd-dialog-panel-button div.Spinner{display:flex!important;position:absolute;inset:0;--spinner-color: white}.excalidraw.theme--dark.excalidraw .ttd-dialog-panel-button div.Spinner{--spinner-color: var(--color-gray-100)}.excalidraw .ttd-dialog-panel-button div span{padding-left:.5rem;display:flex}.excalidraw .ttd-dialog-submit-shortcut{margin-inline-start:.5rem;font-size:.625rem;opacity:.6;display:flex;gap:.125rem}.excalidraw .ttd-dialog-submit-shortcut__key{border:1px solid gray;padding:2px 3px;border-radius:4px}.excalidraw .drag-input-container{display:flex;width:100%}.excalidraw .drag-input-container:focus-within{box-shadow:0 0 0 1px var(--color-primary-darkest);border-radius:var(--border-radius-md)}.excalidraw .disabled{opacity:.5;pointer-events:none}.excalidraw .drag-input-label{flex-shrink:0;border:1px solid var(--default-border-color);border-right:0;padding:0 .5rem 0 .75rem;min-width:1rem;height:2rem;box-sizing:border-box;color:var(--popup-text-color);display:flex;align-items:center;justify-content:center;position:relative}:root[dir=ltr] .excalidraw .drag-input-label{border-radius:var(--border-radius-md) 0 0 var(--border-radius-md)}:root[dir=rtl] .excalidraw .drag-input-label{border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;border-right:1px solid var(--default-border-color);border-left:0}.excalidraw .drag-input{box-sizing:border-box;width:100%;margin:0;font-size:.875rem;font-family:inherit;background-color:transparent;color:var(--text-primary-color);border:0;outline:none;height:2rem;border:1px solid var(--default-border-color);border-left:0;letter-spacing:.4px;padding:.5rem .5rem .5rem .25rem;appearance:none}:root[dir=ltr] .excalidraw .drag-input{border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}:root[dir=rtl] .excalidraw .drag-input{border-radius:var(--border-radius-md) 0 0 var(--border-radius-md);border-left:1px solid var(--default-border-color);border-right:0}.excalidraw .drag-input:focus-visible{box-shadow:none}.exc-stats{width:204px;position:absolute;top:60px;font-size:12px;z-index:var(--zIndex-layerUI);pointer-events:var(--ui-pointerEvents)}:root[dir=rtl] .exc-stats{left:12px;right:initial}.exc-stats h2{font-size:1.5em;margin-block-start:.83em;margin-block-end:.83em;font-weight:700}.exc-stats h3{white-space:nowrap;font-size:1.17em;margin:0;font-weight:700}.exc-stats__rows{display:flex;flex-direction:column;gap:.3125rem}.exc-stats__row{display:flex;justify-content:space-between;align-items:center;display:grid;gap:4px}.exc-stats__row div+div{text-align:right}.exc-stats__row--heading{text-align:center;font-weight:700;margin:.25rem 0}.exc-stats .title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.exc-stats .title h2{margin:0}.exc-stats .close{height:16px;width:16px;cursor:pointer}.exc-stats .close svg{width:100%;height:100%}.excalidraw .ElementLinkDialog{position:absolute;top:var(--editor-container-padding);left:var(--editor-container-padding);z-index:var(--zIndex-modal);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow-island);background-color:var(--island-bg-color)}.excalidraw--mobile.excalidraw .ElementLinkDialog{left:0;margin-left:.5rem;margin-right:.5rem;width:calc(100% - 1rem);box-sizing:border-box;z-index:5}.excalidraw .ElementLinkDialog .ElementLinkDialog__header{margin-bottom:1.5rem}.excalidraw .ElementLinkDialog .ElementLinkDialog__header h2{margin-top:0;margin-bottom:.5rem}.excalidraw--mobile.excalidraw .ElementLinkDialog .ElementLinkDialog__header h2{font-size:1.25rem}.excalidraw .ElementLinkDialog .ElementLinkDialog__header p{margin:0}.excalidraw--mobile.excalidraw .ElementLinkDialog .ElementLinkDialog__header p{font-size:.875rem}.excalidraw--mobile.excalidraw .ElementLinkDialog .ElementLinkDialog__header{margin-bottom:1rem}.excalidraw .ElementLinkDialog .ElementLinkDialog__input{display:flex}.excalidraw .ElementLinkDialog .ElementLinkDialog__input .ElementLinkDialog__input-field{flex:1}.excalidraw .ElementLinkDialog .ElementLinkDialog__input .ElementLinkDialog__remove{color:#c92a2a;margin-left:1rem}.excalidraw .ElementLinkDialog .ElementLinkDialog__input .ElementLinkDialog__remove .ToolIcon__icon{width:2rem;height:2rem}.excalidraw .ElementLinkDialog .ElementLinkDialog__input .ElementLinkDialog__remove .ToolIcon__icon svg{color:#fa5252}.excalidraw .ElementLinkDialog .ElementLinkDialog__actions{display:flex;justify-content:flex-end;margin-top:1.5rem}.excalidraw--mobile.excalidraw .ElementLinkDialog .ElementLinkDialog__actions{font-size:.875rem;margin-top:1rem}.excalidraw .layer-ui__wrapper.animate{transition:width .1s ease-in-out}.excalidraw .layer-ui__wrapper{position:absolute;width:100%;height:100%;pointer-events:none;z-index:var(--zIndex-layerUI)}.excalidraw .layer-ui__wrapper__top-right{display:flex;width:100%;justify-content:flex-end;gap:.75rem;pointer-events:none!important}.excalidraw .layer-ui__wrapper__top-right>*{pointer-events:var(--ui-pointerEvents)}.excalidraw .layer-ui__wrapper__footer{width:100%}.excalidraw .layer-ui__wrapper__footer-right{z-index:100;display:flex}.excalidraw .layer-ui__wrapper .zen-mode-transition{transition:transform .5s ease-in-out}:root[dir=ltr] .excalidraw .layer-ui__wrapper .zen-mode-transition.transition-left{transform:translate(-999px)}:root[dir=ltr] .excalidraw .layer-ui__wrapper .zen-mode-transition.transition-right{transform:translate(999px)}:root[dir=rtl] .excalidraw .layer-ui__wrapper .zen-mode-transition.transition-left{transform:translate(999px)}:root[dir=rtl] .excalidraw .layer-ui__wrapper .zen-mode-transition.transition-right{transform:translate(-999px)}.excalidraw .layer-ui__wrapper .zen-mode-transition.layer-ui__wrapper__footer-left--transition-bottom{transform:translateY(92px)}.excalidraw .layer-ui__wrapper .disable-zen-mode{padding:10px;position:absolute;bottom:0;opacity:0;visibility:hidden;transition:visibility 0s linear 0s,opacity .5s;font-family:var(--ui-font);font-size:.75rem;font-weight:500;line-height:1;border-radius:var(--border-radius-lg);border:1px solid var(--default-border-color);background-color:var(--island-bg-color);color:var(--text-primary-color)}[dir=ltr] .excalidraw .layer-ui__wrapper .disable-zen-mode{right:1rem}[dir=rtl] .excalidraw .layer-ui__wrapper .disable-zen-mode{left:1rem}.excalidraw .layer-ui__wrapper .disable-zen-mode:hover{background-color:var(--button-hover-bg)}.excalidraw .layer-ui__wrapper .disable-zen-mode:active{border-color:var(--color-primary)}.excalidraw .layer-ui__wrapper .disable-zen-mode--visible{opacity:1;visibility:visible;transition:visibility 0s linear .3s,opacity .5s;transition-delay:.8s;pointer-events:var(--ui-pointerEvents)}.excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-left>*,.excalidraw .layer-ui__wrapper .footer-center>*,.excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-right>*{pointer-events:var(--ui-pointerEvents)}.excalidraw .layer-ui__wrapper .layer-ui__wrapper__footer-right{margin-top:auto;margin-bottom:auto}.excalidraw .App-toolbar.zen-mode .ToolIcon__keybinding,.excalidraw .App-toolbar.zen-mode .HintViewer{display:none}.excalidraw .App-toolbar__divider{width:1px;height:1.5rem;align-self:center;background-color:var(--default-border-color);margin:0 .25rem}.excalidraw--mobile.excalidraw .App-toolbar__divider{margin:0}.excalidraw .App-toolbar__extra-tools-trigger{box-shadow:none;border:0;background-color:transparent}.excalidraw .App-toolbar__extra-tools-trigger:active{background-color:var(--button-hover-bg);box-shadow:0 0 0 1px var(--button-active-border, var(--color-primary-darkest)) inset}.excalidraw .App-toolbar__extra-tools-trigger--selected,.excalidraw .App-toolbar__extra-tools-trigger--selected:hover{background:var(--color-primary-light);color:var(--color-primary)}.excalidraw .App-toolbar__extra-tools-dropdown{margin-top:.375rem;right:0;min-width:11.875rem;z-index:1}.excalidraw .Toast{animation:fade-in .5s;background-color:var(--button-gray-1);border-radius:4px;bottom:10px;box-sizing:border-box;cursor:default;left:50%;margin-left:-150px;padding:4px 0;position:absolute;text-align:center;width:300px;z-index:999999}.excalidraw .Toast .Toast__message{padding:0 1.6rem;color:var(--popup-text-color);white-space:pre-wrap}.excalidraw .Toast .close{position:absolute;top:0;right:0;padding:.4rem}.excalidraw .Toast .close .ToolIcon__icon{width:1.2rem;height:1.2rem}@keyframes fade-in{0%{opacity:0}to{opacity:1}}.excalidraw .SVGLayer{pointer-events:none;width:100vw;height:100vh;position:fixed;top:0;left:0;z-index:var(--zIndex-svgLayer)}.excalidraw .SVGLayer svg{image-rendering:auto;overflow:visible;position:absolute;width:100%;height:100%;top:0;left:0}.excalidraw .excalidraw-canvas-buttons{position:absolute;box-shadow:0 2px 4px #0000004d;z-index:var(--zIndex-canvasButtons);background:var(--island-bg-color);border-radius:var(--border-radius-lg);display:flex;flex-direction:column;gap:.375rem}.excalidraw .follow-mode{position:absolute;box-sizing:border-box;pointer-events:none;border:2px solid var(--color-primary-hover);z-index:9999;display:flex;align-items:flex-end;justify-content:center}.excalidraw .follow-mode__badge{background-color:var(--color-primary-hover);color:var(--color-primary-light);padding:.25rem .5rem;margin-bottom:.5rem;border-radius:.5rem;pointer-events:all;font-size:.75rem;display:flex;gap:.5rem;align-items:center}.excalidraw .follow-mode__badge__label{display:flex;white-space:pre-wrap;line-height:1}.excalidraw .follow-mode__badge__username{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px}.excalidraw .follow-mode__disconnect-btn{all:unset;cursor:pointer;border-radius:.25rem}.excalidraw .follow-mode__disconnect-btn:hover{background-color:var(--color-primary-darker)}.excalidraw .follow-mode__disconnect-btn:active{background-color:var(--color-primary-darkest)}.excalidraw .follow-mode__disconnect-btn svg{display:block;width:1rem;height:1rem}.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;user-select:none}.LoadingMessage{position:absolute;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.LoadingMessage .Spinner{font-size:2.8em}.LoadingMessage .LoadingMessage-text{margin-top:1em;font-size:.8em}.LoadingMessage--dark{background-color:#121212;color:#ced4da}.excalidraw{--theme-filter: none;--button-destructive-bg-color: #ffe3e3;--button-destructive-color: #c92a2a;--button-gray-1: #e9ecef;--button-gray-2: #ced4da;--button-gray-3: #adb5bd;--button-special-active-bg-color: #ebfbee;--dialog-border-color: var(--color-gray-20);--dropdown-icon: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"292.4\" height=\"292.4\" viewBox=\"0 0 292 292\"><path d=\"M287 197L159 69c-4-3-8-5-13-5s-9 2-13 5L5 197c-3 4-5 8-5 13s2 9 5 13c4 4 8 5 13 5h256c5 0 9-1 13-5s5-8 5-13-1-9-5-13z\"/></svg>');--focus-highlight-color: #a5d8ff;--icon-fill-color: var(--color-on-surface);--icon-green-fill-color: #2b8a3e;--default-bg-color: #ffffff;--input-bg-color: #ffffff;--input-border-color: #ced4da;--input-hover-bg-color: #f1f3f5;--input-label-color: #495057;--island-bg-color: #ffffff;--keybinding-color: var(--color-gray-40);--link-color: #1c7ed6;--overlay-bg-color: rgba(255, 255, 255, .88);--popup-bg-color: var(--island-bg-color);--popup-secondary-bg-color: #f1f3f5;--popup-text-color: #000000;--popup-text-inverted-color: #ffffff;--select-highlight-color: #339af0;--shadow-island: 0px 0px .9310142993927002px 0px rgba(0, 0, 0, .17), 0px 0px 3.1270833015441895px 0px rgba(0, 0, 0, .08), 0px 7px 14px 0px rgba(0, 0, 0, .05);--button-hover-bg: var(--color-surface-high);--button-active-bg: var(--color-surface-high);--button-active-border: var(--color-brand-active);--default-border-color: var(--color-surface-high);--default-button-size: 2rem;--default-icon-size: 1rem;--lg-button-size: 2.25rem;--lg-icon-size: 1rem;--editor-container-padding: 1rem;--scrollbar-thumb: var(--button-gray-2);--scrollbar-thumb-hover: var(--button-gray-3);--color-slider-track: hsl(240, 100%, 90%);--color-slider-thumb: var(--color-gray-80);--modal-shadow: 0px 100px 80px rgba(0, 0, 0, .07), 0px 41.7776px 33.4221px rgba(0, 0, 0, .0503198), 0px 22.3363px 17.869px rgba(0, 0, 0, .0417275), 0px 12.5216px 10.0172px rgba(0, 0, 0, .035), 0px 6.6501px 5.32008px rgba(0, 0, 0, .0282725), 0px 2.76726px 2.21381px rgba(0, 0, 0, .0196802);--avatar-border-color: var(--color-gray-20);--sidebar-shadow: 0px 100px 80px rgba(0, 0, 0, .07), 0px 41.7776px 33.4221px rgba(0, 0, 0, .0503198), 0px 22.3363px 17.869px rgba(0, 0, 0, .0417275), 0px 12.5216px 10.0172px rgba(0, 0, 0, .035), 0px 6.6501px 5.32008px rgba(0, 0, 0, .0282725), 0px 2.76726px 2.21381px rgba(0, 0, 0, .0196802);--sidebar-border-color: var(--color-surface-high);--sidebar-bg-color: var(--island-bg-color);--library-dropdown-shadow: 0px 15px 6px rgba(0, 0, 0, .01), 0px 8px 5px rgba(0, 0, 0, .05), 0px 4px 4px rgba(0, 0, 0, .09), 0px 1px 2px rgba(0, 0, 0, .1), 0px 0px 0px rgba(0, 0, 0, .1);--space-factor: .25rem;--text-primary-color: var(--color-on-surface);--color-selection: #6965db;--color-icon-white: #ffffff;--color-primary: #6965db;--color-primary-darker: #5b57d1;--color-primary-darkest: #4a47b1;--color-primary-light: #e3e2fe;--color-primary-light-darker: #d7d5ff;--color-primary-hover: #5753d0;--color-gray-10: #f5f5f5;--color-gray-20: #ebebeb;--color-gray-30: #d6d6d6;--color-gray-40: #b8b8b8;--color-gray-50: #999999;--color-gray-60: #7a7a7a;--color-gray-70: #5c5c5c;--color-gray-80: #3d3d3d;--color-gray-85: #242424;--color-gray-90: #1e1e1e;--color-gray-100: #121212;--color-disabled: var(--color-gray-40);--color-warning: #fceeca;--color-warning-dark: #f5c354;--color-warning-darker: #f3ab2c;--color-warning-darkest: #ec8b14;--color-text-warning: var(--text-primary-color);--color-danger: #db6965;--color-danger-dark: #db6965;--color-danger-darker: #d65550;--color-danger-darkest: #d1413c;--color-danger-text: black;--color-danger-background: #fff0f0;--color-danger-icon-background: #ffdad6;--color-danger-color: #700000;--color-danger-icon-color: #700000;--color-warning-background: var(--color-warning);--color-warning-icon-background: var(--color-warning-dark);--color-warning-color: var(--text-primary-color);--color-warning-icon-color: var(--text-primary-color);--color-muted: var(--color-gray-30);--color-muted-darker: var(--color-gray-60);--color-muted-darkest: var(--color-gray-100);--color-muted-background: var(--color-gray-80);--color-muted-background-darker: var(--color-gray-100);--color-promo: var(--color-primary);--color-success: #cafccc;--color-success-darker: #bafabc;--color-success-darkest: #a5eba8;--color-success-text: #268029;--color-success-contrast: #65bb6a;--color-success-contrast-hover: #6bcf70;--color-success-contrast-active: #6edf74;--color-logo-icon: var(--color-primary);--color-logo-text: #190064;--border-radius-md: .375rem;--border-radius-lg: .5rem;--color-surface-high: #f1f0ff;--color-surface-mid: #f2f2f7;--color-surface-low: #ececf4;--color-surface-lowest: #ffffff;--color-on-surface: #1b1b1f;--color-brand-hover: #5753d0;--color-on-primary-container: #030064;--color-brand-active: #4440bf;--color-border-outline: #767680;--color-border-outline-variant: #c5c5d0;--color-surface-primary-container: #e0dfff;--color-badge: #0b6513;--background-color-badge: #d3ffd2}@media screen and (min-device-width: 1921px){.excalidraw{--lg-button-size: 2.5rem;--lg-icon-size: 1.25rem;--default-button-size: 2.25rem;--default-icon-size: 1.25rem}}.excalidraw.theme--dark.theme--dark-background-none{background:none}.excalidraw.theme--dark{--theme-filter: invert(93%) hue-rotate(180deg);--button-destructive-bg-color: #5a0000;--button-destructive-color: #ffa8a8;--button-gray-1: #363636;--button-gray-2: #272727;--button-gray-3: #222;--button-special-active-bg-color: #204624;--dialog-border-color: var(--color-gray-80);--dropdown-icon: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"292.4\" height=\"292.4\" viewBox=\"0 0 292 292\"><path fill=\"%23ced4da\" d=\"M287 197L159 69c-4-3-8-5-13-5s-9 2-13 5L5 197c-3 4-5 8-5 13s2 9 5 13c4 4 8 5 13 5h256c5 0 9-1 13-5s5-8 5-13-1-9-5-13z\"/></svg>');--focus-highlight-color: #228be6;--icon-green-fill-color: #69db7c;--default-bg-color: #121212;--input-bg-color: #121212;--input-border-color: #2e2e2e;--input-hover-bg-color: #181818;--input-label-color: #e9ecef;--island-bg-color: #232329;--keybinding-color: var(--color-gray-60);--link-color: #4dabf7;--overlay-bg-color: rgba(52, 58, 64, .12);--popup-secondary-bg-color: #222;--popup-text-color: #ced4da;--popup-text-inverted-color: #2c2c2c;--select-highlight-color: #4dabf7;--shadow-island: 0px 0px .9310142993927002px 0px rgba(0, 0, 0, .17), 0px 0px 3.1270833015441895px 0px rgba(0, 0, 0, .08), 0px 7px 14px 0px rgba(0, 0, 0, .05);--modal-shadow: 0px 100px 80px rgba(0, 0, 0, .07), 0px 41.7776px 33.4221px rgba(0, 0, 0, .0503198), 0px 22.3363px 17.869px rgba(0, 0, 0, .0417275), 0px 12.5216px 10.0172px rgba(0, 0, 0, .035), 0px 6.6501px 5.32008px rgba(0, 0, 0, .0282725), 0px 2.76726px 2.21381px rgba(0, 0, 0, .0196802);--avatar-border-color: var(--color-gray-85);--scrollbar-thumb: #343a40;--scrollbar-thumb-hover: #495057;--color-slider-track: hsl(244, 23%, 39%);--color-selection: #3530c4;--color-icon-white: var(--color-gray-90);--color-primary: #a8a5ff;--color-primary-darker: #b2aeff;--color-primary-darkest: #beb9ff;--color-primary-light: #4f4d6f;--color-primary-light-darker: #43415e;--color-primary-hover: #bbb8ff;--color-disabled: var(--color-gray-70);--color-text-warning: var(--color-gray-80);--color-danger: #ffa8a5;--color-danger-dark: #672120;--color-danger-darker: #8f2625;--color-danger-darkest: #ac2b29;--color-danger-text: #fbcbcc;--color-danger-background: #fbcbcc;--color-danger-icon-background: #672120;--color-danger-color: #261919;--color-danger-icon-color: #fbcbcc;--color-warning-background: var(--color-warning);--color-warning-icon-background: var(--color-warning-dark);--color-warning-color: var(--color-gray-80);--color-warning-icon-color: var(--color-gray-80);--color-muted: var(--color-gray-80);--color-muted-darker: var(--color-gray-60);--color-muted-darkest: var(--color-gray-20);--color-muted-background: var(--color-gray-40);--color-muted-background-darker: var(--color-gray-20);--color-logo-text: #e2dfff;--color-surface-high: hsl(245, 10%, 21%);--color-surface-low: hsl(240, 8%, 15%);--color-surface-mid: hsl(240 6% 10%);--color-surface-lowest: hsl(0, 0%, 7%);--color-on-surface: #e3e3e8;--color-brand-hover: #bbb8ff;--color-on-primary-container: #e0dfff;--color-brand-active: #d0ccff;--color-border-outline: #8e8d9c;--color-border-outline-variant: #46464f;--color-surface-primary-container: #403e6a}:root{--zIndex-canvas: 1;--zIndex-interactiveCanvas: 2;--zIndex-svgLayer: 3;--zIndex-wysiwyg: 3;--zIndex-canvasButtons: 3;--zIndex-layerUI: 4;--zIndex-eyeDropperBackdrop: 5;--zIndex-eyeDropperPreview: 6;--zIndex-hyperlinkContainer: 7;--zIndex-modal: 1000;--zIndex-popup: 1001;--zIndex-toast: 999999;--sab: env(safe-area-inset-bottom);--sal: env(safe-area-inset-left);--sar: env(safe-area-inset-right);--sat: env(safe-area-inset-top)}body.excalidraw-cursor-resize,body.excalidraw-cursor-resize a:hover,body.excalidraw-cursor-resize *{cursor:ew-resize}.excalidraw{--ui-font: Assistant, system-ui, BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-family:var(--ui-font);position:relative;overflow:hidden;color:var(--text-primary-color);display:flex;inset:0;height:100%;width:100%;user-select:none}.excalidraw button{cursor:pointer;user-select:none}.excalidraw:focus{outline:none}.excalidraw .excalidraw-link,.excalidraw a{font-weight:500;text-decoration:none;color:var(--link-color);user-select:none;cursor:pointer}.excalidraw .excalidraw-link:hover,.excalidraw a:hover{text-decoration:underline}.excalidraw .excalidraw-link:active,.excalidraw a:active{text-decoration:none}.excalidraw canvas{touch-action:none;image-rendering:pixelated;image-rendering:-moz-crisp-edges;z-index:var(--zIndex-canvas)}.excalidraw canvas.interactive{z-index:var(--zIndex-interactiveCanvas)}.excalidraw__canvas-wrapper,.excalidraw__canvas.static{pointer-events:none}.excalidraw__canvas{position:absolute}.excalidraw__embeddable{width:100%;height:100%;border:0}.excalidraw__embeddable-container{position:absolute;z-index:2;transform-origin:top left;pointer-events:none}.excalidraw.theme--dark canvas{filter:var(--theme-filter)}.excalidraw .FixedSideContainer{padding-top:var(--sat, 0);padding-right:var(--sar, 0);padding-bottom:var(--sab, 0);padding-left:var(--sal, 0)}.excalidraw .panelRow{display:flex;justify-content:space-between}.excalidraw .panelColumn{display:flex;flex-direction:column;row-gap:.75rem}.excalidraw .panelColumn h3,.excalidraw .panelColumn legend,.excalidraw .panelColumn .control-label{margin:0;margin-bottom:.25rem;font-size:.75rem;color:var(--text-primary-color);font-weight:400;display:block}.excalidraw .panelColumn .control-label input{display:block;width:100%}.excalidraw .panelColumn legend{padding:0}.excalidraw .panelColumn .iconSelectList{flex-wrap:wrap;position:relative}.excalidraw .panelColumn .buttonList{flex-wrap:wrap;display:flex;column-gap:.5rem;row-gap:.5rem}.excalidraw .panelColumn .buttonList label{font-size:.75rem}.excalidraw .panelColumn .buttonList input[type=radio],.excalidraw .panelColumn .buttonList input[type=button]{opacity:0;position:absolute;pointer-events:none}.excalidraw .panelColumn .buttonList .iconRow{margin-top:8px}.excalidraw .panelColumn fieldset{margin:0;padding:0;border:none}.excalidraw .divider{width:1px;background-color:#e9ecef;margin:1px}.excalidraw .welcome-screen-menu-item:focus-visible,.excalidraw .dropdown-menu-item:focus-visible,.excalidraw button:focus-visible,.excalidraw .buttonList label:focus-within,.excalidraw input:focus-visible{outline:transparent;box-shadow:0 0 0 1px var(--color-brand-hover)}.excalidraw .buttonList .ToolIcon__icon{all:unset!important;display:flex!important}.excalidraw .buttonList button{background-color:transparent}.excalidraw .buttonList label,.excalidraw .buttonList button,.excalidraw .buttonList .zIndexButton{display:flex;justify-content:center;align-items:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font);padding:0}.excalidraw .buttonList label svg,.excalidraw .buttonList button svg,.excalidraw .buttonList .zIndexButton svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw .buttonList label:hover,.excalidraw .buttonList button:hover,.excalidraw .buttonList .zIndexButton:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw .buttonList label:active,.excalidraw .buttonList button:active,.excalidraw .buttonList .zIndexButton:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw .buttonList label.active,.excalidraw .buttonList button.active,.excalidraw .buttonList .zIndexButton.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw .buttonList label.active:hover,.excalidraw .buttonList button.active:hover,.excalidraw .buttonList .zIndexButton.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw .buttonList label.active svg,.excalidraw .buttonList button.active svg,.excalidraw .buttonList .zIndexButton.active svg{color:var(--button-color, var(--color-on-primary-container))}.excalidraw .buttonList label svg,.excalidraw .buttonList button svg,.excalidraw .buttonList .zIndexButton svg{width:var(--default-icon-size);height:var(--default-icon-size)}.excalidraw .App-top-bar{z-index:var(--zIndex-layerUI);display:flex;flex-direction:column;align-items:center}.excalidraw .App-bottom-bar{position:absolute;inset:0;--bar-padding: calc(4 * var(--space-factor));padding-top:max(var(--bar-padding),var(--sat,0));padding-right:var(--sar, 0);padding-bottom:var(--sab, 0);padding-left:var(--sal, 0);z-index:4;display:flex;align-items:flex-end;pointer-events:none}.excalidraw .App-bottom-bar>.Island{width:100%;max-width:100%;min-width:100%;box-sizing:border-box;max-height:100%;display:flex;flex-direction:column;pointer-events:var(--ui-pointerEvents)}.excalidraw .App-bottom-bar>.Island .panelColumn{padding:8px 8px 0}.excalidraw .App-toolbar{width:100%}.excalidraw .App-toolbar .eraser.ToolIcon:hover{--icon-fill-color: #fff;--keybinding-color: #fff}.excalidraw .App-toolbar .eraser.active{background-color:var(--color-primary)}.excalidraw .App-toolbar-content{display:flex;align-items:center;justify-content:space-between;padding:8px}.excalidraw .App-toolbar-content .dropdown-menu--mobile{bottom:55px;top:auto}.excalidraw .App-mobile-menu{width:100%;overflow-x:visible;overflow-y:auto;box-sizing:border-box;margin-bottom:var(--bar-padding)}.excalidraw .App-menu{display:grid;color:var(--icon-fill-color)}.excalidraw .shapes-section{display:flex;justify-content:center;pointer-events:none!important}.excalidraw .shapes-section>*{pointer-events:var(--ui-pointerEvents)}.excalidraw .App-menu_top{grid-template-columns:1fr 2fr 1fr;grid-gap:2rem;align-items:flex-start;cursor:default;pointer-events:none!important}.excalidraw .App-menu_top>*{pointer-events:var(--ui-pointerEvents)}@media (min-width: 1536px){.excalidraw .App-menu_top{grid-template-columns:1fr 1fr 1fr;grid-gap:3rem}}.excalidraw .App-menu_top>*:first-child{justify-self:flex-start}.excalidraw .App-menu_top>*:last-child{justify-self:flex-end}.excalidraw .App-menu_bottom{position:absolute;bottom:1rem;display:flex;justify-content:space-between;align-items:flex-start;cursor:default;pointer-events:none!important;box-sizing:border-box;padding:0 1rem}.excalidraw .App-menu_bottom--transition-left section{width:185px}.excalidraw .App-menu_bottom section{display:flex}.excalidraw .App-menu_bottom>*:first-child{justify-self:flex-start}.excalidraw .App-menu_bottom>*:last-child{justify-self:flex-end}.excalidraw .App-menu_left{grid-template-rows:1fr auto 1fr;height:100%}.excalidraw .App-menu_right{grid-template-rows:1fr;height:100%}.excalidraw .App-menu__left{overflow-y:auto;padding:.75rem;width:12.5rem;box-sizing:border-box;position:absolute}.excalidraw .dropdown-select{height:1.5rem;padding:0;padding-inline-start:.5rem;padding-inline-end:1.5rem;color:var(--icon-fill-color);background-color:var(--button-gray-1);border-radius:var(--space-factor);border:1px solid var(--button-gray-2);font-size:.8rem;font-family:inherit;outline:none;appearance:none;background-image:var(--dropdown-icon);background-repeat:no-repeat;background-position:right .7rem top 50%,0 0;background-size:.65em auto,100%}:root[dir=rtl] .excalidraw .dropdown-select{background-position:left .7rem top 50%,0 0}.excalidraw .dropdown-select:focus{box-shadow:0 0 0 2px var(--focus-highlight-color)}.excalidraw .dropdown-select:hover,.excalidraw .dropdown-select:active{background-color:var(--button-gray-2)}.excalidraw .dropdown-select__language{height:2rem;background-color:var(--island-bg-color);border-color:var(--default-border-color)!important;cursor:pointer}.excalidraw .dropdown-select__language:hover{background-color:var(--island-bg-color)}.excalidraw .scroll-back-to-content{border-radius:var(--border-radius-lg);background-color:var(--island-bg-color);color:var(--icon-fill-color);border:1px solid var(--default-border-color);padding:10px 20px;position:absolute;left:50%;bottom:30px;transform:translate(-50%);pointer-events:var(--ui-pointerEvents);font-family:inherit}.excalidraw .scroll-back-to-content:hover{background-color:var(--button-hover-bg)}.excalidraw .scroll-back-to-content:active{border:1px solid var(--button-active-border)}.excalidraw .help-icon{display:flex;justify-content:center;align-items:center;padding:.625rem;width:var(--button-width, var(--default-button-size));height:var(--button-height, var(--default-button-size));box-sizing:border-box;border-width:1px;border-style:solid;border-color:var(--button-border, var(--default-border-color));border-radius:var(--border-radius-lg);cursor:pointer;background-color:var(--button-bg, var(--island-bg-color));color:var(--button-color, var(--color-on-surface));font-family:var(--ui-font);border:none;box-shadow:0 0 0 1px var(--color-surface-lowest);background-color:var(--color-surface-low);width:var(--lg-button-size);height:var(--lg-button-size)}.excalidraw .help-icon svg{width:var(--button-width, var(--lg-icon-size));height:var(--button-height, var(--lg-icon-size))}.excalidraw .help-icon:hover{background-color:var(--button-hover-bg, var(--island-bg-color));border-color:var(--button-hover-border, var(--button-border, var(--default-border-color)));color:var(--button-hover-color, var(--button-color, var(--text-primary-color, inherit)))}.excalidraw .help-icon:active{background-color:var(--button-active-bg, var(--island-bg-color));border-color:var(--button-active-border, var(--color-primary-darkest))}.excalidraw .help-icon.active{background-color:var(--button-selected-bg, var(--color-surface-primary-container));border-color:var(--button-selected-border, var(--color-surface-primary-container))}.excalidraw .help-icon.active:hover{background-color:var(--button-selected-hover-bg, var(--color-surface-primary-container))}.excalidraw .help-icon.active svg{color:var(--button-color, var(--color-on-primary-container))}.excalidraw .help-icon:active{box-shadow:0 0 0 1px var(--color-brand-active)}.excalidraw .help-icon svg{width:var(--lg-icon-size);height:var(--lg-icon-size)}.excalidraw .reset-zoom-button{font-family:var(--ui-font)}.excalidraw .finalize-button{display:grid;grid-auto-flow:column;gap:.4em;margin-top:auto;margin-bottom:auto;margin-inline-start:.6em}.excalidraw .undo-redo-buttons,.excalidraw .eraser-buttons{display:grid;grid-auto-flow:column;margin-top:auto;margin-bottom:auto;margin-inline-start:.6em}.excalidraw--mobile.excalidraw aside{display:none}.excalidraw--mobile.excalidraw .scroll-back-to-content{bottom:calc(80px + var(--sab, 0));z-index:-1}:root[dir=rtl] .excalidraw .rtl-mirror{transform:scaleX(-1)}.excalidraw .zen-mode-visibility{visibility:visible;opacity:1;height:auto;width:auto;transition:opacity .5s}.excalidraw .zen-mode-visibility.zen-mode-visibility--hidden{visibility:hidden;opacity:0;height:0;width:0;transition:opacity .5s}.excalidraw .disable-pointerEvents{pointer-events:none!important}.excalidraw.excalidraw--view-mode .App-menu{display:flex;justify-content:space-between}.excalidraw input.is-redacted{-webkit-text-security:disc}.excalidraw input[type=text],.excalidraw textarea:not(.excalidraw-wysiwyg){color:var(--text-primary-color);border:1.5px solid var(--input-border-color);padding:.75rem;white-space:nowrap;border-radius:var(--space-factor);background-color:var(--input-bg-color)}.excalidraw input[type=text]:not(:focus):hover,.excalidraw textarea:not(.excalidraw-wysiwyg):not(:focus):hover{border-color:var(--color-brand-hover)}.excalidraw input[type=text]:focus,.excalidraw textarea:not(.excalidraw-wysiwyg):focus{outline:none;border-color:var(--color-brand-hover)}@media print{.excalidraw .App-bottom-bar,.excalidraw .FixedSideContainer,.excalidraw .layer-ui__wrapper{display:none}}.excalidraw ::-webkit-scrollbar{width:4px;height:3px}.excalidraw select::-webkit-scrollbar{width:10px}.excalidraw ::-webkit-scrollbar-thumb{background:var(--scrollbar-thumb);border-radius:10px}.excalidraw ::-webkit-scrollbar-thumb:hover{background:var(--scrollbar-thumb-hover)}.excalidraw ::-webkit-scrollbar-thumb:active{background:var(--scrollbar-thumb)}.excalidraw .mobile-misc-tools-container{position:absolute;top:calc(5rem - var(--editor-container-padding));right:calc(var(--editor-container-padding) * -1);display:flex;flex-direction:column;border:1px solid var(--sidebar-border-color);border-top-left-radius:var(--border-radius-lg);border-bottom-left-radius:var(--border-radius-lg);border-right:0;overflow:hidden;background-color:var(--island-bg-color)}.excalidraw .mobile-misc-tools-container .ToolIcon__icon{width:2rem;height:2rem;border-radius:0}.excalidraw .mobile-misc-tools-container .default-sidebar-trigger{border:0}.excalidraw .App-toolbar--mobile{overflow:visible;max-width:98vw}.excalidraw .App-toolbar--mobile .ToolIcon__keybinding{display:none}.excalidraw .UserList-Wrapper{margin:0;padding:0;border:none;text-align:left}.excalidraw .UserList-Wrapper legend{display:block;font-size:.75rem;font-weight:400;margin:0 0 .25rem;padding:0}.excalidraw .main-menu-trigger{border:none;box-shadow:0 0 0 1px var(--color-surface-lowest);background-color:var(--color-surface-low)}.excalidraw .main-menu-trigger:active{box-shadow:0 0 0 1px var(--color-brand-active)}.excalidraw .App-mobile-menu,.excalidraw .App-menu__left{--button-border: transparent;--button-bg: var(--color-surface-mid)}.excalidraw.theme--dark.excalidraw .App-mobile-menu,.excalidraw.theme--dark.excalidraw .App-menu__left{--button-hover-bg: #363541;--button-bg: var(--color-surface-high)}.excalidraw .App-menu__left .buttonList{padding:.25rem 0}.excalidraw .excalidraw__paragraph{margin:1rem 0}.excalidraw .Modal__content .excalidraw__paragraph:first-child{margin-top:0}.excalidraw .Modal__content .excalidraw__paragraph+.excalidraw__paragraph{margin-top:0rem}.ErrorSplash.excalidraw{min-height:100vh;padding:20px 0;overflow:auto;display:flex;align-items:center;justify-content:center;user-select:text}.ErrorSplash.excalidraw .ErrorSplash-messageContainer{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;background-color:#ffe3e3;border:3px solid #c92a2a}.ErrorSplash.excalidraw .ErrorSplash-paragraph{margin:15px 0;max-width:600px}.ErrorSplash.excalidraw .ErrorSplash-paragraph.align-center{text-align:center}.ErrorSplash.excalidraw .bigger,.ErrorSplash.excalidraw .bigger button{font-size:1.1em}.ErrorSplash.excalidraw .smaller,.ErrorSplash.excalidraw .smaller button{font-size:.9em}.ErrorSplash.excalidraw .ErrorSplash-details{display:flex;flex-direction:column;align-items:flex-start}.ErrorSplash.excalidraw .ErrorSplash-details textarea{width:100%;margin:10px 0;font-family:Cascadia;font-size:.8em}.excalidraw__embeddable-container .excalidraw__embeddable-container__inner{overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:var(--embeddable-radius)}.excalidraw__embeddable-container .excalidraw__embeddable__outer{width:100%;height:100%}.excalidraw__embeddable-container .excalidraw__embeddable__outer>*{border-radius:var(--embeddable-radius)}.excalidraw__embeddable-container .excalidraw__embeddable-hint{position:absolute;z-index:1;background:#00000080;padding:1rem 1.6rem;border-radius:12px;color:#fff;font-weight:700;letter-spacing:.6px;font-family:Assistant}@font-face{font-family:Assistant;src:url(\"/excalidraw/editor-assets/fonts/Assistant/Assistant-Regular.woff2\") format(\"woff2\");font-weight:400;style:normal;display:swap}@font-face{font-family:Assistant;src:url(\"/excalidraw/editor-assets/fonts/Assistant/Assistant-Medium.woff2\") format(\"woff2\");font-weight:500;style:normal;display:swap}@font-face{font-family:Assistant;src:url(\"/excalidraw/editor-assets/fonts/Assistant/Assistant-SemiBold.woff2\") format(\"woff2\");font-weight:600;style:normal;display:swap}@font-face{font-family:Assistant;src:url(\"/excalidraw/editor-assets/fonts/Assistant/Assistant-Bold.woff2\") format(\"woff2\");font-weight:700;style:normal;display:swap}.footer-center{pointer-events:none;display:flex;width:100%;justify-content:flex-start;margin-inline-end:.6rem}.footer-center>*{pointer-events:var(--ui-pointerEvents)}.excalidraw .ExcalidrawLogo{--logo-icon--xs: 2rem;--logo-text--xs: 1.5rem;--logo-icon--small: 2.5rem;--logo-text--small: 1.75rem;--logo-icon--normal: 3rem;--logo-text--normal: 2.2rem;--logo-icon--large: 90px;--logo-text--large: 65px;display:flex;align-items:center}.excalidraw .ExcalidrawLogo svg{flex:0 0 auto}.excalidraw .ExcalidrawLogo .ExcalidrawLogo-icon{width:auto;color:var(--color-logo-icon)}.excalidraw .ExcalidrawLogo .ExcalidrawLogo-text{margin-left:.75rem;width:auto;color:var(--color-logo-text)}.excalidraw .ExcalidrawLogo.is-xs .ExcalidrawLogo-icon{height:var(--logo-icon--xs)}.excalidraw .ExcalidrawLogo.is-xs .ExcalidrawLogo-text{height:var(--logo-text--xs)}.excalidraw .ExcalidrawLogo.is-small .ExcalidrawLogo-icon{height:var(--logo-icon--small)}.excalidraw .ExcalidrawLogo.is-small .ExcalidrawLogo-text{height:var(--logo-text--small)}.excalidraw .ExcalidrawLogo.is-normal .ExcalidrawLogo-icon{height:var(--logo-icon--normal)}.excalidraw .ExcalidrawLogo.is-normal .ExcalidrawLogo-text{height:var(--logo-text--normal)}.excalidraw .ExcalidrawLogo.is-large .ExcalidrawLogo-icon{height:var(--logo-icon--large)}.excalidraw .ExcalidrawLogo.is-large .ExcalidrawLogo-text{height:var(--logo-text--large)}.excalidraw .excalifont{font-family:Excalifont,Xiaolai}.excalidraw .welcome-screen-decor{pointer-events:none;color:var(--color-gray-40)}.excalidraw .welcome-screen-decor a{--color: var(--color-primary);color:var(--color);text-decoration:none;margin-bottom:-6px}.excalidraw.theme--dark .welcome-screen-decor{color:var(--color-gray-60)}@media (max-height: 599px){.excalidraw .welcome-screen-decor-hint{display:none!important}}@media (max-width: 1024px),(max-width: 800px){.excalidraw .welcome-screen-decor-hint .welcome-screen-decor--help,.excalidraw .welcome-screen-decor-hint .welcome-screen-decor--menu{display:none}}.excalidraw .welcome-screen-decor-hint--help{display:flex;position:absolute;right:0;bottom:100%}:root[dir=rtl] .excalidraw .welcome-screen-decor-hint--help{left:0;right:auto}.excalidraw .welcome-screen-decor-hint--help svg{margin-top:.5rem;width:85px;height:71px;transform:scaleX(-1) rotate(80deg)}:root[dir=rtl] .excalidraw .welcome-screen-decor-hint--help svg{transform:rotate(80deg)}.excalidraw .welcome-screen-decor-hint--toolbar{position:absolute;top:100%;left:50%;transform:translate(-50%);margin-top:2.5rem;display:flex;align-items:baseline}.excalidraw .welcome-screen-decor-hint--toolbar .welcome-screen-decor-hint__label{width:120px;position:relative;top:-.5rem}.excalidraw .welcome-screen-decor-hint--toolbar svg{width:38px;height:78px}:root[dir=rtl] .excalidraw .welcome-screen-decor-hint--toolbar svg{transform:scaleX(-1)}.excalidraw .welcome-screen-decor-hint--menu{position:absolute;width:320px;font-size:1rem;top:100%;margin-top:.25rem;margin-inline-start:.6rem;display:flex;align-items:flex-end;gap:.5rem}.excalidraw .welcome-screen-decor-hint--menu svg{width:41px;height:94px}:root[dir=rtl] .excalidraw .welcome-screen-decor-hint--menu svg{transform:scaleX(-1)}@media (max-width: 860px){.excalidraw .welcome-screen-decor-hint--menu .welcome-screen-decor-hint__label{max-width:160px}}.excalidraw .welcome-screen-center{display:flex;flex-direction:column;gap:2rem;justify-content:center;align-items:center;position:absolute;pointer-events:none;inset:1rem}.excalidraw .welcome-screen-center__logo{display:flex;align-items:center;column-gap:.75rem;font-size:2.25rem}.excalidraw .welcome-screen-center__heading{font-size:1.125rem;text-align:center}.excalidraw .welcome-screen-menu{display:flex;flex-direction:column;gap:2px;justify-content:center;align-items:center}.excalidraw .welcome-screen-menu-item{box-sizing:border-box;pointer-events:var(--ui-pointerEvents);color:var(--color-gray-50);font-size:.875rem;width:100%;min-width:300px;max-width:400px;display:grid;align-items:center;justify-content:space-between;background:none;border:1px solid transparent;padding:.75rem;border-radius:var(--border-radius-md);grid-template-columns:calc(var(--default-icon-size) + .5rem) 1fr 3rem}.excalidraw .welcome-screen-menu-item__text{display:flex;align-items:center;margin-right:auto;text-align:left;column-gap:.5rem}.excalidraw .welcome-screen-menu-item__icon{width:var(--default-icon-size);height:var(--default-icon-size)}.excalidraw .welcome-screen-menu-item__shortcut{margin-left:auto;color:var(--color-gray-40);font-size:.75rem}.excalidraw .welcome-screen-menu-item:hover{text-decoration:none;background:var(--button-hover-bg)}.excalidraw .welcome-screen-menu-item:hover .welcome-screen-menu-item__shortcut,.excalidraw .welcome-screen-menu-item:hover .welcome-screen-menu-item__icon,.excalidraw .welcome-screen-menu-item:hover .welcome-screen-menu-item__text{color:var(--color-gray-100)}.excalidraw .welcome-screen-menu-item:active{background:var(--button-hover-bg);border-color:var(--color-brand-active)}.excalidraw .welcome-screen-menu-item:active .welcome-screen-menu-item__shortcut,.excalidraw .welcome-screen-menu-item:active .welcome-screen-menu-item__icon,.excalidraw .welcome-screen-menu-item:active .welcome-screen-menu-item__text{color:var(--color-gray-100)}.excalidraw.theme--dark .welcome-screen-menu-item,.excalidraw.theme--dark .welcome-screen-menu-item__shortcut{color:var(--color-gray-60)}.excalidraw.theme--dark .welcome-screen-menu-item:hover{background-color:var(--color-surface-low)}.excalidraw.theme--dark .welcome-screen-menu-item:hover .welcome-screen-menu-item__icon,.excalidraw.theme--dark .welcome-screen-menu-item:hover .welcome-screen-menu-item__shortcut,.excalidraw.theme--dark .welcome-screen-menu-item:hover .welcome-screen-menu-item__text,.excalidraw.theme--dark .welcome-screen-menu-item:active .welcome-screen-menu-item__icon,.excalidraw.theme--dark .welcome-screen-menu-item:active .welcome-screen-menu-item__shortcut,.excalidraw.theme--dark .welcome-screen-menu-item:active .welcome-screen-menu-item__text{color:var(--color-gray-10)}@media (max-height: 599px){.excalidraw .welcome-screen-center{margin-top:4rem}}@media (min-height: 600px) and (max-height: 900px){.excalidraw .welcome-screen-center{margin-top:8rem}}@media (max-height: 500px),(max-width: 320px){.excalidraw .welcome-screen-center{display:none}}.excalidraw .collab-button{--button-bg: var(--color-primary);--button-color: var(--color-surface-lowest);--button-border: var(--color-primary);--button-width: var(--lg-button-size);--button-height: var(--lg-button-size);--button-hover-bg: var(--color-primary-darker);--button-hover-border: var(--color-primary-darker);--button-active-bg: var(--color-primary-darker);box-shadow:0 0 0 1px var(--color-surface-lowest);flex-shrink:0}.excalidraw .collab-button.active.active{background-color:#0fb884;border-color:#0fb884}.excalidraw .collab-button.active.active svg{color:#fff}.excalidraw .collab-button.active.active:hover,.excalidraw .collab-button.active.active:active{background-color:#0fb884;border-color:#0fb884}.excalidraw .CollabButton.is-collaborating{background-color:var(--button-special-active-bg-color)}.excalidraw .CollabButton.is-collaborating .ToolIcon__icon svg,.excalidraw .CollabButton.is-collaborating .ToolIcon__label{color:var(--icon-green-fill-color)}.excalidraw .CollabButton-collaborators{min-width:1em;min-height:1em;line-height:1;position:absolute;bottom:-5px;padding:3px;border-radius:50%;background-color:#b2f2bb;color:#2b8a3e;font-size:.6rem;font-family:Cascadia}:root[dir=ltr] .excalidraw .CollabButton-collaborators{right:-5px}:root[dir=rtl] .excalidraw .CollabButton-collaborators{left:-5px}\n\n/*\n * Chrome for the right-sidebar Excalidraw tab.\n *\n * The toolbar copies the Web UI's own panel header rather than inventing a\n * second visual language: 38px tall, a 0.5px hairline, 28px border-less tools\n * with `--dsw-radius-sm`, hover from `--dsw-alias-interactive-bg-hover`, and\n * 12px type. Everything under `.dsh-exc-canvas` is Excalidraw's own UI.\n */\n\n.dsh-exc-root {\n  display: flex;\n  flex-direction: column;\n  height: 100%;\n  min-height: 0;\n  /* Transparent on purpose: the pane's own surface (the sidebar fill) shows\n   * through the toolbar, so the tab body has no seam with the tab strip above. */\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font-size: 12px;\n}\n\n/* Native widgets (the open <select> popup, its scrollbar, focus rings) follow\n * the app's colour scheme instead of the platform default. */\n.dsh-exc-root[data-app-theme='dark'] {\n  color-scheme: dark;\n}\n\n.dsh-exc-root[data-app-theme='light'] {\n  color-scheme: light;\n}\n\n/* ── toolbar ────────────────────────────────────────────────────────── */\n\n.dsh-exc-bar {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex: 0 0 auto;\n  height: 38px;\n  min-width: 0;\n  padding: 0 6px 0 12px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l3);\n  background: transparent;\n  font-size: 12px;\n}\n\n.dsh-exc-spacer {\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n/* A select dressed as a header control: no native chrome, own chevron. */\n.dsh-exc-field {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  min-width: 0;\n  height: 28px;\n  border-radius: var(--dsw-radius-sm);\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dsh-exc-field:hover,\n.dsh-exc-field:focus-within {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dsh-exc-scene {\n  flex: 0 1 auto;\n  min-width: 84px;\n  max-width: 200px;\n}\n\n.dsh-exc-lang {\n  flex: 0 0 auto;\n}\n\n/* ── \"DSH readable\" switch ─────────────────────────────────────────────\n * A small pill switch in the toolbar's right cluster; it says whether the\n * plugin injects its system-prompt section for this canvas.\n */\n.dsh-exc-switch {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex: 0 0 auto;\n  height: 28px;\n  padding: 0 6px;\n  border-radius: 6px;\n  cursor: pointer;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 11px;\n  user-select: none;\n}\n\n.dsh-exc-switch:hover {\n  background: var(--dsw-alias-interactive-bg-hover);\n}\n\n.dsh-exc-switch-input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: -1px;\n  padding: 0;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.dsh-exc-switch-track {\n  position: relative;\n  width: 26px;\n  height: 15px;\n  flex: 0 0 auto;\n  border-radius: 999px;\n  background: rgba(128, 128, 128, 0.35);\n  transition: background 120ms ease;\n}\n\n.dsh-exc-switch-track::after {\n  content: \"\";\n  position: absolute;\n  top: 2px;\n  left: 2px;\n  width: 11px;\n  height: 11px;\n  border-radius: 50%;\n  background: #fff;\n  transition: transform 120ms ease;\n}\n\n.dsh-exc-switch-input:checked + .dsh-exc-switch-track {\n  background: var(--dsw-alias-text-link, #6965db);\n}\n\n.dsh-exc-switch-input:checked + .dsh-exc-switch-track::after {\n  transform: translateX(11px);\n}\n\n.dsh-exc-switch-input:focus-visible + .dsh-exc-switch-track {\n  outline: 2px solid var(--dsw-alias-text-link, #6965db);\n  outline-offset: 2px;\n}\n\n.dsh-exc-switch-input:checked ~ .dsh-exc-switch-text {\n  color: var(--dsw-alias-label-primary);\n}\n\n.dsh-exc-select {\n  appearance: none;\n  -webkit-appearance: none;\n  box-sizing: border-box;\n  width: auto;\n  max-width: 100%;\n  min-width: 0;\n  height: 28px;\n  padding: 0 22px 0 8px;\n  border: 0;\n  border-radius: inherit;\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12px;\n  line-height: 28px;\n  text-overflow: ellipsis;\n  cursor: pointer;\n}\n\n.dsh-exc-chevron {\n  position: absolute;\n  right: 7px;\n  display: inline-flex;\n  pointer-events: none;\n  color: var(--dsw-alias-label-secondary);\n}\n\n/* The native popup of these selects is drawn by the browser, not by us: give\n * its rows an explicit surface and label colour, or a dark theme inherits a\n * light label on the platform's white popup and the options become invisible. */\n.dsh-exc-select option {\n  background-color: var(--dsw-alias-bg-overlay);\n  color: var(--dsw-alias-label-primary);\n}\n\n.dsh-exc-select option:checked {\n  background-color: var(--dsw-alias-interactive-bg-hover);\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ── buttons ────────────────────────────────────────────────────────── */\n\n.dsh-exc-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: 0 0 auto;\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-secondary);\n  line-height: 1;\n  cursor: pointer;\n}\n\n.dsh-exc-text {\n  flex: 0 0 auto;\n  height: 26px;\n  padding: 0 10px;\n  border: 0;\n  border-radius: var(--dsw-radius-sm);\n  background: transparent;\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12px;\n  cursor: pointer;\n}\n\n.dsh-exc-quiet {\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dsh-exc-danger {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n@media (hover: hover) {\n  .dsh-exc-icon:hover,\n  .dsh-exc-text:hover {\n    background: var(--dsw-alias-interactive-bg-hover);\n    color: var(--dsw-alias-label-primary);\n  }\n\n  .dsh-exc-icon-danger:hover,\n  .dsh-exc-danger:hover {\n    color: var(--dsw-alias-state-error-primary);\n  }\n}\n\n.dsh-exc-icon:focus-visible,\n.dsh-exc-text:focus-visible,\n.dsh-exc-select:focus-visible,\n.dsh-exc-input:focus-visible {\n  outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-brand-primary));\n  outline-offset: 1px;\n}\n\n/* ── new-scene row ──────────────────────────────────────────────────── */\n\n.dsh-exc-create {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.dsh-exc-input {\n  flex: 1 1 auto;\n  min-width: 0;\n  height: 28px;\n  padding: 0 8px;\n  border: 0.5px solid var(--dsw-alias-border-l2);\n  border-radius: var(--dsw-radius-sm);\n  background: var(--dsw-alias-bg-layer-1);\n  color: var(--dsw-alias-label-primary);\n  font: inherit;\n  font-size: 12px;\n}\n\n.dsh-exc-input::placeholder {\n  color: var(--dsw-alias-label-secondary);\n}\n\n/* ── status / banners ───────────────────────────────────────────────── */\n\n.dsh-exc-status {\n  flex: 0 0 auto;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-secondary);\n  font-size: 12px;\n}\n\n.dsh-exc-status-dirty {\n  color: var(--dsw-alias-state-warn-primary);\n}\n\n.dsh-exc-status-failed {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.dsh-exc-banner,\n.dsh-exc-problem {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  flex: 0 0 auto;\n  padding: 6px 10px;\n  font-size: 12px;\n  border-bottom: 0.5px solid var(--dsw-alias-border-l1);\n}\n\n.dsh-exc-banner {\n  background: var(--dsw-alias-bg-layer-2);\n  color: var(--dsw-alias-label-primary);\n}\n\n.dsh-exc-problem {\n  color: var(--dsw-alias-state-error-primary);\n}\n\n.dsh-exc-confirm {\n  gap: 8px;\n  background: var(--dsw-alias-bg-layer-2);\n}\n\n.dsh-exc-confirm-text {\n  flex: 1 1 auto;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--dsw-alias-label-primary);\n}\n\n/* ── canvas ─────────────────────────────────────────────────────────── */\n\n.dsh-exc-canvas {\n  position: relative;\n  flex: 1 1 auto;\n  min-height: 0;\n  overflow: hidden;\n}\n\n.dsh-exc-canvas > .excalidraw {\n  position: absolute;\n  inset: 0;\n}\n\n.dsh-exc-hint {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 100%;\n  padding: 12px;\n  color: var(--dsw-alias-label-secondary);\n  font-size: var(--dsh-content-font-size-secondary, 13px);\n  text-align: center;\n}\n\n.dsh-exc-title {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n}\n\n/* ── canvas background presets (inside Excalidraw's main menu) ─────────\n * Excalidraw's own row is five light picks pushed through\n * `filter: var(--theme-filter)`, so a dark theme renders them as five dark\n * squares. These swatches always show the real colour, in both themes.\n */\n\n.dsh-exc-bgmenu {\n  margin-top: 0.5rem;\n  padding: 0 0.625rem 0.5rem;\n}\n\n.dsh-exc-bgmenu-label {\n  font-size: 0.75rem;\n  margin-bottom: 0.5rem;\n  color: var(--dsw-alias-label-secondary);\n}\n\n.dsh-exc-swatches {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.dsh-exc-swatch {\n  width: 22px;\n  height: 22px;\n  padding: 0;\n  margin: 0;\n  border-radius: 6px;\n  border: 1px solid rgba(128, 128, 128, 0.45);\n  cursor: pointer;\n  background: transparent;\n}\n\n.dsh-exc-swatch:hover {\n  box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.55);\n}\n\n.dsh-exc-swatch.is-active {\n  box-shadow: 0 0 0 2px var(--dsw-alias-text-link, #6965db);\n}\n\n/* \"Follow the theme\": the two Excalidraw defaults, split diagonally. */\n.dsh-exc-swatch-auto {\n  background: linear-gradient(135deg, #ffffff 0 50%, #121212 50% 100%);\n}\n\n/* ── Excalidraw's own chrome ─────────────────────────────────────────\n * Only the typeface is shared with the app. Excalidraw keeps its own palette,\n * radii, shadows and accent, so light and dark both look like Excalidraw and\n * stay legible; the theme chip in the toolbar decides which of them is used.\n */\n.dsh-exc-root .excalidraw {\n  --ui-font: -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\",\n    \"Microsoft YaHei\", \"Noto Sans SC\", Roboto, Helvetica, Arial, sans-serif;\n}\n\n/* The canvas is the diagram, not chrome: draw it in literal colours.\n *\n * Excalidraw's dark theme stores every colour pre-inverted and flips the whole\n * surface at paint time (`canvas { filter: invert(93%) hue-rotate(180deg) }`),\n * so a stored white background renders black and a black one renders near-white.\n * That is right for a dark-mode drawing app and wrong here: a diagram has one\n * appearance, the one the SVG export and the read-only view show. Disabling the\n * inversion makes the swatch you pick the colour you get, and keeps what the\n * agent and the export see identical to the screen. Element colour swatches are\n * un-inverted too, for the same reason.\n */\n.dsh-exc-root .excalidraw.theme--dark canvas,\n.dsh-exc-root .excalidraw.theme--dark .color-picker__button,\n.dsh-exc-root .excalidraw.theme--dark .color-picker__button:hover::after,\n.dsh-exc-root .excalidraw.theme--dark .color-picker__button.active .color-picker__button-outline,\n.dsh-exc-root .excalidraw.theme--dark .color-picker-swatch {\n  filter: none;\n}\n";
 
-    // ── inlined src/renderer.mjs ───────────────────────────────────────
-/**
- * dsh-excalidraw — pure, DOM-free, deterministic SVG renderer for Excalidraw
- * scene elements.
- *
- * No dependencies. No DOM. No randomness, clocks or environment lookups: the
- * same element array always produces a byte-identical SVG string.
- *
- * Public API (see docs/CONTRACT.md §6):
- *   renderScene(elements, options) -> { svg, width, height, bounds, rendered, skipped }
- *   sceneBounds(elements)          -> { minX, minY, maxX, maxY } | null
- *
- * Optional helpers exported for the tests and for the client:
- *   escapeXml(value) -> string
- *   arrowHeadPath(points, atStart, type, strokeWidth, strokeColor) -> string
- *   SUPPORTED_TYPES -> frozen array of element types this renderer draws
- */
+var dshClient = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-const DEFAULT_PADDING = 24;
-/** Coordinates beyond this are clamped: a scene of 1e308 made the viewBox Infinity. */
-const MAX_COORD = 1e7;
+  // src/bundle.mjs
+  var bundle_exports = {};
+  __export(bundle_exports, {
+    createClient: () => createClient
+  });
 
-/** Clamp one coordinate into the renderable range. */
-function clampCoord(value) {
-  return Math.max(-MAX_COORD, Math.min(MAX_COORD, value));
-}
-const DEFAULT_STROKE = '#1e1e1e';
-const DEFAULT_FONT_SIZE = 20;
-const DEFAULT_LINE_HEIGHT = 1.25;
-
-const SUPPORTED_TYPES = Object.freeze([
-  'rectangle',
-  'ellipse',
-  'diamond',
-  'line',
-  'arrow',
-  'text',
-  'frame',
-  'image',
-]);
-
-const SUPPORTED_TYPE_SET = new Set(SUPPORTED_TYPES);
-
-/**
- * Excalidraw font families, mapped to web-safe fallback stacks. The first name
- * is the real Excalidraw font when it happens to be installed; the fallbacks
- * keep the SVG readable everywhere.
- */
-const FONT_FAMILIES = Object.freeze({
-  1: "Virgil, 'Segoe Print', 'Comic Sans MS', cursive",
-  2: 'Helvetica, Arial, sans-serif',
-  3: "'Cascadia Code', 'Cascadia Mono', Consolas, monospace",
-  4: "'Liberation Sans', Arial, Helvetica, sans-serif",
-  5: "Excalifont, Virgil, 'Comic Sans MS', cursive",
-  6: "Nunito, 'Segoe UI', sans-serif",
-  7: "'Lilita One', Nunito, 'Segoe UI', sans-serif",
-  8: "'Comic Shanns', 'Comic Mono', monospace",
-});
-
-/* ------------------------------------------------------------------ */
-/* Small validation / formatting helpers                               */
-/* ------------------------------------------------------------------ */
-
-function isFiniteNumber(value) {
-  return typeof value === 'number' && Number.isFinite(value);
-}
-
-function positiveNumber(value) {
-  return isFiniteNumber(value) && value > 0 ? value : null;
-}
-
-/**
- * Format a number for the SVG at most three decimals, never `NaN`, `undefined`
- * or `-0`, and never scientific notation for ordinary scene coordinates.
- */
-function fmt(value) {
-  if (!isFiniteNumber(value)) return '0';
-  const rounded = Math.round((value + Number.EPSILON) * 1000) / 1000;
-  if (Object.is(rounded, -0)) return '0';
-  return String(rounded);
-}
-
-/**
- * Escape the four XML metacharacters that matter in both text content and
- * double-quoted attribute values.
- */
-function escapeXml(value) {
-  return String(value)
-    // A C0 control character is not a legal XML character: it made the whole
-    // SVG unparsable (review round 5).
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-/**
- * Accept a CSS colour-ish string from the scene, reject anything that could
- * break out of the attribute or fetch an external resource, and map Excalidraw's
- * `transparent` to SVG's `none`.
- */
-function cssColor(value, fallback) {
-  if (typeof value !== 'string') return fallback;
-  // Control characters are not legal XML text: strip them before the shape
-  // checks, or a hostile colour breaks the whole exported document.
-  const trimmed = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, '').trim();
-  if (!trimmed) return fallback;
-  if (/[<>"'&\r\n]/.test(trimmed)) return fallback;
-  if (/url\s*\(/i.test(trimmed)) return fallback;
-  if (trimmed.toLowerCase() === 'transparent') return 'none';
-  return trimmed;
-}
-
-/** The CSS stack the renderer uses for one Excalidraw family key. */
-function fontStackOf(value) {
-  const key = typeof value === 'string' ? Number(value) : value;
-  if (isFiniteNumber(key) && key !== 0 && FONT_FAMILIES[key]) return FONT_FAMILIES[key];
-  return FONT_FAMILIES[5];
-}
-
-function fontFamilyOf(value) {
-  if (typeof value === 'string' && value.trim() && !/[<>"&]/.test(value)) {
-    return value.trim();
+  // src/renderer.mjs
+  var DEFAULT_PADDING = 24;
+  var MAX_COORD = 1e7;
+  function clampCoord(value) {
+    return Math.max(-MAX_COORD, Math.min(MAX_COORD, value));
   }
-  const key = typeof value === 'string' ? Number(value) : value;
-  if (isFiniteNumber(key) && FONT_FAMILIES[key]) return FONT_FAMILIES[key];
-  return FONT_FAMILIES[5];
-}
-
-function strokeWidthOf(el) {
-  if (isFiniteNumber(el.strokeWidth)) {
-    return el.strokeWidth > 0 ? Math.min(el.strokeWidth, 100) : 1;
+  var DEFAULT_STROKE = "#1e1e1e";
+  var DEFAULT_FONT_SIZE = 20;
+  var DEFAULT_LINE_HEIGHT = 1.25;
+  var SUPPORTED_TYPES = Object.freeze([
+    "rectangle",
+    "ellipse",
+    "diamond",
+    "line",
+    "arrow",
+    "text",
+    "frame",
+    "image"
+  ]);
+  var SUPPORTED_TYPE_SET = new Set(SUPPORTED_TYPES);
+  var FONT_FAMILIES = Object.freeze({
+    1: "Virgil, 'Segoe Print', 'Comic Sans MS', cursive",
+    2: "Helvetica, Arial, sans-serif",
+    3: "'Cascadia Code', 'Cascadia Mono', Consolas, monospace",
+    4: "'Liberation Sans', Arial, Helvetica, sans-serif",
+    5: "Excalifont, Virgil, 'Comic Sans MS', cursive",
+    6: "Nunito, 'Segoe UI', sans-serif",
+    7: "'Lilita One', Nunito, 'Segoe UI', sans-serif",
+    8: "'Comic Shanns', 'Comic Mono', monospace"
+  });
+  function isFiniteNumber(value) {
+    return typeof value === "number" && Number.isFinite(value);
   }
-  return 2;
-}
-
-function dashArrayOf(style, strokeWidth) {
-  if (style === 'dashed') return `${fmt(strokeWidth * 4)} ${fmt(strokeWidth * 2)}`;
-  if (style === 'dotted') return `${fmt(strokeWidth * 0.1)} ${fmt(strokeWidth * 2)}`;
-  return null;
-}
-
-function opacityOf(el) {
-  if (!isFiniteNumber(el.opacity)) return null;
-  const clamped = Math.max(0, Math.min(100, el.opacity));
-  if (clamped >= 100) return null;
-  return fmt(clamped / 100);
-}
-
-/**
- * Register (once) the SVG `<pattern>` that draws a hachure/cross-hatch fill the
- * way Excalidraw does — parallel strokes, not a solid tint — and return its id.
- *
- * The tile stays axis-aligned and the *pattern transform* rotates it: rotating a
- * line inside a tiny tile clips it against the tile edge (which drew single
- * pixels instead of strokes). Cross-hatch layers a second, opposite-angle tile
- * through a pattern whose content references the first one.
- */
-function hatchPatternOf(hatch, style, color, strokeWidth) {
-  if (!hatch || !(hatch.ids instanceof Map) || !Array.isArray(hatch.defs)) return null;
-  const gap = Math.max(4, Math.min(24, strokeWidth * 4));
-  const width = Math.max(1, strokeWidth);
-  const key = `${style}|${color}|${fmt(gap)}|${fmt(width)}`;
-  const existing = hatch.ids.get(key);
-  if (existing !== undefined) return existing;
-  const id = `hatch-${hatch.ids.size + 1}`;
-  hatch.ids.set(key, id);
-  const tile = (angle) => `<pattern id="${id}-${angle < 0 ? 'b' : 'a'}" patternUnits="userSpaceOnUse" `
-    + `width="${fmt(gap)}" height="${fmt(gap)}" patternTransform="rotate(${angle})">`
-    + `<line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" `
-    + `stroke-width="${fmt(width)}"/></pattern>`;
-  if (style === 'cross-hatch') {
-    hatch.defs.push(tile(41), tile(-41));
-    hatch.defs.push(
-      `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}">`
-        + `<rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-a)"/>`
-        + `<rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-b)"/></pattern>`,
-    );
-  } else {
-    hatch.defs.push(
-      `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}" `
-        + `patternTransform="rotate(${style === 'zigzag' ? 0 : 41})">`
-        + `<line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" `
-        + `stroke-width="${fmt(width)}"/></pattern>`,
-    );
+  function positiveNumber(value) {
+    return isFiniteNumber(value) && value > 0 ? value : null;
   }
-  return id;
-}
-
-function fillAttrsOf(el, hatch) {
-  const fill = cssColor(el.backgroundColor, 'none');
-  if (fill === 'none') return 'fill="none"';
-  const style = el.fillStyle;
-  if (style === 'hachure' || style === 'cross-hatch' || style === 'zigzag') {
-    const id = hatchPatternOf(hatch, style, fill, strokeWidthOf(el));
-    if (id !== null) return `fill="url(#${id})"`;
-    // No pattern registry (a caller rendering one element): keep a light tint.
-    return `fill="${fill}" fill-opacity="0.35"`;
+  function fmt(value) {
+    if (!isFiniteNumber(value))
+      return "0";
+    const rounded = Math.round((value + Number.EPSILON) * 1e3) / 1e3;
+    if (Object.is(rounded, -0))
+      return "0";
+    return String(rounded);
   }
-  return `fill="${fill}"`;
-}
-
-function commonPaint(el, hatch) {
-  const strokeWidth = strokeWidthOf(el);
-  const attrs = [
-    fillAttrsOf(el, hatch),
-    `stroke="${cssColor(el.strokeColor, DEFAULT_STROKE)}"`,
-    `stroke-width="${fmt(strokeWidth)}"`,
-  ];
-  const dash = dashArrayOf(el.strokeStyle, strokeWidth);
-  if (dash) {
-    attrs.push(`stroke-dasharray="${dash}"`);
-    if (el.strokeStyle === 'dotted') attrs.push('stroke-linecap="round"');
+  function escapeXml(value) {
+    return String(value).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  const opacity = opacityOf(el);
-  if (opacity) attrs.push(`opacity="${opacity}"`);
-  return attrs.join(' ');
-}
-
-function group(type, id, inner, transform = '') {
-  const idAttr =
-    typeof id === 'string' && id.length > 0 ? ` data-id="${escapeXml(id)}"` : '';
-  return `<g data-el="${type}"${idAttr}${transform}>${inner}</g>`;
-}
-
-function rotationFor(el, box) {
-  if (!isFiniteNumber(el.angle) || el.angle === 0) return '';
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
-  const degrees = (el.angle * 180) / Math.PI;
-  return ` transform="rotate(${fmt(degrees)} ${fmt(cx)} ${fmt(cy)})"`;
-}
-
-function cornerRadiusOf(el, box) {
-  if (!el.roundness || typeof el.roundness !== 'object') return 0;
-  const type = el.roundness.type;
-  if (type !== 1 && type !== 2 && type !== 3) return 0;
-  const shortest = Math.min(box.width, box.height);
-  if (!(shortest > 0)) return 0;
-  const radius = Math.min(32, shortest * 0.25);
-  return radius >= 0.5 ? radius : 0;
-}
-
-/* ------------------------------------------------------------------ */
-/* Geometry                                                            */
-/* ------------------------------------------------------------------ */
-
-function normalizeBox(el) {
-  if (!el || typeof el !== 'object') return null;
-  let { x, y, width, height } = el;
-  if (
-    !isFiniteNumber(x) ||
-    !isFiniteNumber(y) ||
-    !isFiniteNumber(width) ||
-    !isFiniteNumber(height)
-  ) {
+  function cssColor(value, fallback) {
+    if (typeof value !== "string")
+      return fallback;
+    const trimmed = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\uFFFE\uFFFF]/g, "").trim();
+    if (!trimmed)
+      return fallback;
+    if (/[<>"'&\r\n]/.test(trimmed))
+      return fallback;
+    if (/url\s*\(/i.test(trimmed))
+      return fallback;
+    if (trimmed.toLowerCase() === "transparent")
+      return "none";
+    return trimmed;
+  }
+  function fontStackOf(value) {
+    const key = typeof value === "string" ? Number(value) : value;
+    if (isFiniteNumber(key) && key !== 0 && FONT_FAMILIES[key])
+      return FONT_FAMILIES[key];
+    return FONT_FAMILIES[5];
+  }
+  function fontFamilyOf(value) {
+    if (typeof value === "string" && value.trim() && !/[<>"&]/.test(value)) {
+      return value.trim();
+    }
+    const key = typeof value === "string" ? Number(value) : value;
+    if (isFiniteNumber(key) && FONT_FAMILIES[key])
+      return FONT_FAMILIES[key];
+    return FONT_FAMILIES[5];
+  }
+  function strokeWidthOf(el) {
+    if (isFiniteNumber(el.strokeWidth)) {
+      return el.strokeWidth > 0 ? Math.min(el.strokeWidth, 100) : 1;
+    }
+    return 2;
+  }
+  function dashArrayOf(style, strokeWidth) {
+    if (style === "dashed")
+      return `${fmt(strokeWidth * 4)} ${fmt(strokeWidth * 2)}`;
+    if (style === "dotted")
+      return `${fmt(strokeWidth * 0.1)} ${fmt(strokeWidth * 2)}`;
     return null;
   }
-  if (width < 0) {
-    x += width;
-    width = -width;
+  function opacityOf(el) {
+    if (!isFiniteNumber(el.opacity))
+      return null;
+    const clamped = Math.max(0, Math.min(100, el.opacity));
+    if (clamped >= 100)
+      return null;
+    return fmt(clamped / 100);
   }
-  x = clampCoord(x);
-  y = clampCoord(y);
-  width = Math.min(clampCoord(width), MAX_COORD * 2);
-  height = Math.min(clampCoord(height), MAX_COORD * 2);
-  if (height < 0) {
-    y += height;
-    height = -height;
-  }
-  // Reject boxes whose far corner overflows to Infinity.
-  if (!isFiniteNumber(x + width) || !isFiniteNumber(y + height)) return null;
-  return { x, y, width, height };
-}
-
-function linearPoints(el) {
-  if (!Array.isArray(el.points) || el.points.length < 2) return null;
-  const points = [];
-  for (const point of el.points) {
-    let px;
-    let py;
-    if (Array.isArray(point)) {
-      px = point[0];
-      py = point[1];
-    } else if (point && typeof point === 'object') {
-      px = point.x;
-      py = point.y;
+  function hatchPatternOf(hatch, style, color, strokeWidth) {
+    if (!hatch || !(hatch.ids instanceof Map) || !Array.isArray(hatch.defs))
+      return null;
+    const gap = Math.max(4, Math.min(24, strokeWidth * 4));
+    const width = Math.max(1, strokeWidth);
+    const key = `${style}|${color}|${fmt(gap)}|${fmt(width)}`;
+    const existing = hatch.ids.get(key);
+    if (existing !== void 0)
+      return existing;
+    const id = `hatch-${hatch.ids.size + 1}`;
+    hatch.ids.set(key, id);
+    const tile = (angle) => `<pattern id="${id}-${angle < 0 ? "b" : "a"}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}" patternTransform="rotate(${angle})"><line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" stroke-width="${fmt(width)}"/></pattern>`;
+    if (style === "cross-hatch") {
+      hatch.defs.push(tile(41), tile(-41));
+      hatch.defs.push(
+        `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}"><rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-a)"/><rect width="${fmt(gap)}" height="${fmt(gap)}" fill="url(#${id}-b)"/></pattern>`
+      );
     } else {
+      hatch.defs.push(
+        `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${fmt(gap)}" height="${fmt(gap)}" patternTransform="rotate(${style === "zigzag" ? 0 : 41})"><line x1="${fmt(gap / 2)}" y1="0" x2="${fmt(gap / 2)}" y2="${fmt(gap)}" stroke="${color}" stroke-width="${fmt(width)}"/></pattern>`
+      );
+    }
+    return id;
+  }
+  function fillAttrsOf(el, hatch) {
+    const fill = cssColor(el.backgroundColor, "none");
+    if (fill === "none")
+      return 'fill="none"';
+    const style = el.fillStyle;
+    if (style === "hachure" || style === "cross-hatch" || style === "zigzag") {
+      const id = hatchPatternOf(hatch, style, fill, strokeWidthOf(el));
+      if (id !== null)
+        return `fill="url(#${id})"`;
+      return `fill="${fill}" fill-opacity="0.35"`;
+    }
+    return `fill="${fill}"`;
+  }
+  function commonPaint(el, hatch) {
+    const strokeWidth = strokeWidthOf(el);
+    const attrs = [
+      fillAttrsOf(el, hatch),
+      `stroke="${cssColor(el.strokeColor, DEFAULT_STROKE)}"`,
+      `stroke-width="${fmt(strokeWidth)}"`
+    ];
+    const dash = dashArrayOf(el.strokeStyle, strokeWidth);
+    if (dash) {
+      attrs.push(`stroke-dasharray="${dash}"`);
+      if (el.strokeStyle === "dotted")
+        attrs.push('stroke-linecap="round"');
+    }
+    const opacity = opacityOf(el);
+    if (opacity)
+      attrs.push(`opacity="${opacity}"`);
+    return attrs.join(" ");
+  }
+  function group(type, id, inner, transform = "") {
+    const idAttr = typeof id === "string" && id.length > 0 ? ` data-id="${escapeXml(id)}"` : "";
+    return `<g data-el="${type}"${idAttr}${transform}>${inner}</g>`;
+  }
+  function rotationFor(el, box) {
+    if (!isFiniteNumber(el.angle) || el.angle === 0)
+      return "";
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    const degrees = el.angle * 180 / Math.PI;
+    return ` transform="rotate(${fmt(degrees)} ${fmt(cx)} ${fmt(cy)})"`;
+  }
+  function cornerRadiusOf(el, box) {
+    if (!el.roundness || typeof el.roundness !== "object")
+      return 0;
+    const type = el.roundness.type;
+    if (type !== 1 && type !== 2 && type !== 3)
+      return 0;
+    const shortest = Math.min(box.width, box.height);
+    if (!(shortest > 0))
+      return 0;
+    const radius = Math.min(32, shortest * 0.25);
+    return radius >= 0.5 ? radius : 0;
+  }
+  function normalizeBox(el) {
+    if (!el || typeof el !== "object")
+      return null;
+    let { x, y, width, height } = el;
+    if (!isFiniteNumber(x) || !isFiniteNumber(y) || !isFiniteNumber(width) || !isFiniteNumber(height)) {
       return null;
     }
-    if (!isFiniteNumber(px) || !isFiniteNumber(py)) return null;
-    // Points are added to the element origin: clamp before the sum overflows.
-    const x = clampCoord(clampCoord(el.x) + clampCoord(px));
-    const y = clampCoord(clampCoord(el.y) + clampCoord(py));
-    points.push([x, y]);
-  }
-  return points;
-}
-
-function boundsOfPoints(points) {
-  if (!Array.isArray(points) || points.length === 0) return null;
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const [x, y] of points) {
-    if (!isFiniteNumber(x) || !isFiniteNumber(y)) return null;
-    if (x < minX) minX = x;
-    if (y < minY) minY = y;
-    if (x > maxX) maxX = x;
-    if (y > maxY) maxY = y;
-  }
-  if (!Number.isFinite(minX)) return null;
-  return { minX, minY, maxX, maxY };
-}
-
-function rotateBoxBounds(box, angle) {
-  const cx = box.x + box.width / 2;
-  const cy = box.y + box.height / 2;
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const [px, py] of [
-    [box.x, box.y],
-    [box.x + box.width, box.y],
-    [box.x + box.width, box.y + box.height],
-    [box.x, box.y + box.height],
-  ]) {
-    const dx = px - cx;
-    const dy = py - cy;
-    const x = cx + dx * cos - dy * sin;
-    const y = cy + dx * sin + dy * cos;
-    if (x < minX) minX = x;
-    if (y < minY) minY = y;
-    if (x > maxX) maxX = x;
-    if (y > maxY) maxY = y;
-  }
-  return { minX, minY, maxX, maxY };
-}
-
-function polylineMidpoint(points) {
-  let total = 0;
-  for (let i = 1; i < points.length; i += 1) {
-    total += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
-  }
-  if (!(total > 0)) return { x: points[0][0], y: points[0][1] };
-  let remaining = total / 2;
-  for (let i = 1; i < points.length; i += 1) {
-    const [x0, y0] = points[i - 1];
-    const [x1, y1] = points[i];
-    const segment = Math.hypot(x1 - x0, y1 - y0);
-    if (segment >= remaining && segment > 0) {
-      const t = remaining / segment;
-      return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t };
+    if (width < 0) {
+      x += width;
+      width = -width;
     }
-    remaining -= segment;
-  }
-  const last = points[points.length - 1];
-  return { x: last[0], y: last[1] };
-}
-
-/* ------------------------------------------------------------------ */
-/* Validation                                                          */
-/* ------------------------------------------------------------------ */
-
-function inspect(el) {
-  if (!el || typeof el !== 'object' || Array.isArray(el)) {
-    return { ok: false, reason: 'invalid-element' };
-  }
-  if (el.isDeleted === true) return { ok: false, reason: 'deleted' };
-  if (!SUPPORTED_TYPE_SET.has(el.type)) return { ok: false, reason: 'unknown-type' };
-  const box = normalizeBox(el);
-  if (!box) return { ok: false, reason: 'bad-geometry' };
-  if (el.type === 'arrow' || el.type === 'line') {
-    const points = linearPoints(el);
-    if (!points) return { ok: false, reason: 'bad-points' };
-    return { ok: true, box, points };
-  }
-  if (el.type === 'text' && (typeof el.text !== 'string' || el.text.length === 0)) {
-    return { ok: false, reason: 'empty-text' };
-  }
-  return { ok: true, box };
-}
-
-/**
- * Axis-aligned union of the renderable elements' geometry.
- * Rotation is accounted for by rotating the corners around the element centre.
- * Returns `null` when nothing renderable is present.
- */
-function sceneBounds(elements) {
-  if (!Array.isArray(elements)) return null;
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  let any = false;
-
-  for (const el of elements) {
-    let info;
-    try {
-      info = inspect(el);
-    } catch {
-      continue;
+    x = clampCoord(x);
+    y = clampCoord(y);
+    width = Math.min(clampCoord(width), MAX_COORD * 2);
+    height = Math.min(clampCoord(height), MAX_COORD * 2);
+    if (height < 0) {
+      y += height;
+      height = -height;
     }
-    if (!info.ok) continue;
-    let bounds = info.points ? boundsOfPoints(info.points) : {
-      minX: info.box.x,
-      minY: info.box.y,
-      maxX: info.box.x + info.box.width,
-      maxY: info.box.y + info.box.height,
-    };
-    if (!bounds) continue;
-    if (isFiniteNumber(el.angle) && el.angle !== 0) {
-      bounds = rotateBoxBounds(info.box, el.angle);
+    if (!isFiniteNumber(x + width) || !isFiniteNumber(y + height))
+      return null;
+    return { x, y, width, height };
+  }
+  function linearPoints(el) {
+    if (!Array.isArray(el.points) || el.points.length < 2)
+      return null;
+    const points = [];
+    for (const point of el.points) {
+      let px;
+      let py;
+      if (Array.isArray(point)) {
+        px = point[0];
+        py = point[1];
+      } else if (point && typeof point === "object") {
+        px = point.x;
+        py = point.y;
+      } else {
+        return null;
+      }
+      if (!isFiniteNumber(px) || !isFiniteNumber(py))
+        return null;
+      const x = clampCoord(clampCoord(el.x) + clampCoord(px));
+      const y = clampCoord(clampCoord(el.y) + clampCoord(py));
+      points.push([x, y]);
     }
-    if (bounds.maxX < bounds.minX || bounds.maxY < bounds.minY) continue;
-    any = true;
-    if (bounds.minX < minX) minX = bounds.minX;
-    if (bounds.minY < minY) minY = bounds.minY;
-    if (bounds.maxX > maxX) maxX = bounds.maxX;
-    if (bounds.maxY > maxY) maxY = bounds.maxY;
+    return points;
   }
-
-  if (!any) return null;
-  return { minX, minY, maxX, maxY };
-}
-
-/* ------------------------------------------------------------------ */
-/* Selection geometry (preview-only hit testing)                       */
-/* ------------------------------------------------------------------ */
-
-/**
- * The selectable geometry of every renderable element, in scene coordinates and
- * in paint order (the last entry is the topmost element).
- *
- * @param {Array<object>} elements
- * @returns {Array<{id: string, index: number, type: string, box: object, angle: number, points: Array<[number,number]>|null}>}
- */
-function elementGeometries(elements) {
-  const result = [];
-  if (!Array.isArray(elements)) return result;
-  for (let index = 0; index < elements.length; index += 1) {
-    const element = elements[index];
-    let info;
-    try {
-      info = inspect(element);
-    } catch {
-      continue;
+  function boundsOfPoints(points) {
+    if (!Array.isArray(points) || points.length === 0)
+      return null;
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const [x, y] of points) {
+      if (!isFiniteNumber(x) || !isFiniteNumber(y))
+        return null;
+      if (x < minX)
+        minX = x;
+      if (y < minY)
+        minY = y;
+      if (x > maxX)
+        maxX = x;
+      if (y > maxY)
+        maxY = y;
     }
-    if (!info.ok) continue;
-    result.push({
-      id: typeof element.id === 'string' && element.id !== '' ? element.id : `element-${index}`,
-      index,
-      type: element.type,
-      box: info.box,
-      angle: isFiniteNumber(element.angle) ? element.angle : 0,
-      points: info.points ?? null,
-    });
+    if (!Number.isFinite(minX))
+      return null;
+    return { minX, minY, maxX, maxY };
   }
-  return result;
-}
-
-/** Rotate a point into an element's own (unrotated) coordinate frame. */
-function unrotate(point, geometry) {
-  const angle = geometry.angle;
-  if (angle === 0) return point;
-  const cx = geometry.box.x + geometry.box.width / 2;
-  const cy = geometry.box.y + geometry.box.height / 2;
-  const dx = point.x - cx;
-  const dy = point.y - cy;
-  const cos = Math.cos(-angle);
-  const sin = Math.sin(-angle);
-  return { x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos };
-}
-
-/** Shortest distance from a point to a segment. */
-function distanceToSegment(point, a, b) {
-  const dx = b[0] - a[0];
-  const dy = b[1] - a[1];
-  const lengthSquared = dx * dx + dy * dy;
-  if (lengthSquared === 0) return Math.hypot(point.x - a[0], point.y - a[1]);
-  let t = ((point.x - a[0]) * dx + (point.y - a[1]) * dy) / lengthSquared;
-  t = Math.max(0, Math.min(1, t));
-  return Math.hypot(point.x - (a[0] + dx * t), point.y - (a[1] + dy * t));
-}
-
-/**
- * Whether a scene point is inside (or close enough to) one geometry.
- *
- * Rectangles, ellipses, diamonds and text use their box (with `slop` pixels of
- * tolerance); arrows, lines and freedraw use their polyline, so a click near the
- * stroke works and the empty corner of a diagonal arrow does not.
- *
- * @param {object} geometry an entry of {@link elementGeometries}
- * @param {{x: number, y: number}} point scene coordinates
- * @param {number} [slop=6] tolerance in scene units
- */
-function hitsGeometry(geometry, point, slop = 6) {
-  if (geometry === null || geometry === undefined) return false;
-  const local = unrotate(point, geometry);
-  if (geometry.points !== null) {
-    const points = geometry.points;
-    if (points.length === 1) return Math.hypot(local.x - points[0][0], local.y - points[0][1]) <= slop;
-    for (let index = 1; index < points.length; index += 1) {
-      if (distanceToSegment(local, points[index - 1], points[index]) <= slop) return true;
+  function rotateBoxBounds(box, angle) {
+    const cx = box.x + box.width / 2;
+    const cy = box.y + box.height / 2;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const [px, py] of [
+      [box.x, box.y],
+      [box.x + box.width, box.y],
+      [box.x + box.width, box.y + box.height],
+      [box.x, box.y + box.height]
+    ]) {
+      const dx = px - cx;
+      const dy = py - cy;
+      const x = cx + dx * cos - dy * sin;
+      const y = cy + dx * sin + dy * cos;
+      if (x < minX)
+        minX = x;
+      if (y < minY)
+        minY = y;
+      if (x > maxX)
+        maxX = x;
+      if (y > maxY)
+        maxY = y;
     }
-    return false;
+    return { minX, minY, maxX, maxY };
   }
-  const box = geometry.box;
-  const tolerance = geometry.type === 'text' ? 2 : slop;
-  return local.x >= box.x - tolerance && local.x <= box.x + box.width + tolerance
-    && local.y >= box.y - tolerance && local.y <= box.y + box.height + tolerance;
-}
-
-/**
- * The topmost selectable element under a scene point (last painted wins).
- *
- * @param {Array<object>} geometries result of {@link elementGeometries}
- * @param {{x: number, y: number}} point scene coordinates
- * @param {number} [slop=6]
- * @returns {object|null}
- */
-function hitTestGeometry(geometries, point, slop = 6) {
-  if (!Array.isArray(geometries)) return null;
-  for (let index = geometries.length - 1; index >= 0; index -= 1) {
-    if (hitsGeometry(geometries[index], point, slop)) return geometries[index];
-  }
-  return null;
-}
-
-/** Whether an element's (rotated) bounds intersect a marquee rectangle. */
-function intersectsRect(geometry, rect) {
-  if (geometry === null || geometry === undefined) return false;
-  const bounds = geometry.angle === 0
-    ? {
-      minX: geometry.box.x, minY: geometry.box.y,
-      maxX: geometry.box.x + geometry.box.width, maxY: geometry.box.y + geometry.box.height,
-    }
-    : rotateBoxBounds(geometry.box, geometry.angle);
-  return bounds.maxX >= rect.minX && bounds.minX <= rect.maxX
-    && bounds.maxY >= rect.minY && bounds.minY <= rect.maxY;
-}
-
-/**
- * Every element a marquee rectangle touches, in paint order.
- *
- * @param {Array<object>} geometries result of {@link elementGeometries}
- * @param {{minX: number, minY: number, maxX: number, maxY: number}} rect
- */
-function elementsInRect(geometries, rect) {
-  if (!Array.isArray(geometries)) return [];
-  return geometries.filter((geometry) => intersectsRect(geometry, rect));
-}
-
-/* ------------------------------------------------------------------ */
-/* Arrowheads                                                          */
-/* ------------------------------------------------------------------ */
-
-/**
- * One arrowhead as SVG markup, in absolute scene coordinates.
- *
- * @param {Array<[number, number]>} points absolute polyline points
- * @param {boolean} atStart true for the first point, false for the last
- * @param {string} type `arrow`, `triangle`, `triangle_outline`, `bar`, `dot`
- *   or `circle`; anything else (including `null`/`none`) draws nothing
- * @param {number} [strokeWidth=2]
- * @param {string} [strokeColor='#1e1e1e']
- * @returns {string} markup, or an empty string when there is no head
- */
-function arrowHeadPath(
-  points,
-  atStart,
-  type,
-  strokeWidth = 2,
-  strokeColor = DEFAULT_STROKE,
-) {
-  if (!Array.isArray(points) || points.length < 2) return '';
-  const kind = typeof type === 'string' ? type.toLowerCase() : '';
-  if (!kind || kind === 'none' || kind === 'null' || kind === 'undefined') return '';
-
-  const tipIndex = atStart ? 0 : points.length - 1;
-  const tip = points[tipIndex];
-  if (!Array.isArray(tip) || !isFiniteNumber(tip[0]) || !isFiniteNumber(tip[1])) {
-    return '';
-  }
-
-  let previous = null;
-  if (atStart) {
+  function polylineMidpoint(points) {
+    let total = 0;
     for (let i = 1; i < points.length; i += 1) {
-      if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
-        previous = points[i];
-        break;
+      total += Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]);
+    }
+    if (!(total > 0))
+      return { x: points[0][0], y: points[0][1] };
+    let remaining = total / 2;
+    for (let i = 1; i < points.length; i += 1) {
+      const [x0, y0] = points[i - 1];
+      const [x1, y1] = points[i];
+      const segment = Math.hypot(x1 - x0, y1 - y0);
+      if (segment >= remaining && segment > 0) {
+        const t = remaining / segment;
+        return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t };
+      }
+      remaining -= segment;
+    }
+    const last = points[points.length - 1];
+    return { x: last[0], y: last[1] };
+  }
+  function inspect(el) {
+    if (!el || typeof el !== "object" || Array.isArray(el)) {
+      return { ok: false, reason: "invalid-element" };
+    }
+    if (el.isDeleted === true)
+      return { ok: false, reason: "deleted" };
+    if (!SUPPORTED_TYPE_SET.has(el.type))
+      return { ok: false, reason: "unknown-type" };
+    const box = normalizeBox(el);
+    if (!box)
+      return { ok: false, reason: "bad-geometry" };
+    if (el.type === "arrow" || el.type === "line") {
+      const points = linearPoints(el);
+      if (!points)
+        return { ok: false, reason: "bad-points" };
+      return { ok: true, box, points };
+    }
+    if (el.type === "text" && (typeof el.text !== "string" || el.text.length === 0)) {
+      return { ok: false, reason: "empty-text" };
+    }
+    return { ok: true, box };
+  }
+  function sceneBounds(elements) {
+    if (!Array.isArray(elements))
+      return null;
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    let any = false;
+    for (const el of elements) {
+      let info;
+      try {
+        info = inspect(el);
+      } catch {
+        continue;
+      }
+      if (!info.ok)
+        continue;
+      let bounds = info.points ? boundsOfPoints(info.points) : {
+        minX: info.box.x,
+        minY: info.box.y,
+        maxX: info.box.x + info.box.width,
+        maxY: info.box.y + info.box.height
+      };
+      if (!bounds)
+        continue;
+      if (isFiniteNumber(el.angle) && el.angle !== 0) {
+        bounds = rotateBoxBounds(info.box, el.angle);
+      }
+      if (bounds.maxX < bounds.minX || bounds.maxY < bounds.minY)
+        continue;
+      any = true;
+      if (bounds.minX < minX)
+        minX = bounds.minX;
+      if (bounds.minY < minY)
+        minY = bounds.minY;
+      if (bounds.maxX > maxX)
+        maxX = bounds.maxX;
+      if (bounds.maxY > maxY)
+        maxY = bounds.maxY;
+    }
+    if (!any)
+      return null;
+    return { minX, minY, maxX, maxY };
+  }
+  function elementGeometries(elements) {
+    const result = [];
+    if (!Array.isArray(elements))
+      return result;
+    for (let index = 0; index < elements.length; index += 1) {
+      const element = elements[index];
+      let info;
+      try {
+        info = inspect(element);
+      } catch {
+        continue;
+      }
+      if (!info.ok)
+        continue;
+      result.push({
+        id: typeof element.id === "string" && element.id !== "" ? element.id : `element-${index}`,
+        index,
+        type: element.type,
+        box: info.box,
+        angle: isFiniteNumber(element.angle) ? element.angle : 0,
+        points: info.points ?? null
+      });
+    }
+    return result;
+  }
+  function unrotate(point, geometry) {
+    const angle = geometry.angle;
+    if (angle === 0)
+      return point;
+    const cx = geometry.box.x + geometry.box.width / 2;
+    const cy = geometry.box.y + geometry.box.height / 2;
+    const dx = point.x - cx;
+    const dy = point.y - cy;
+    const cos = Math.cos(-angle);
+    const sin = Math.sin(-angle);
+    return { x: cx + dx * cos - dy * sin, y: cy + dx * sin + dy * cos };
+  }
+  function distanceToSegment(point, a, b) {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const lengthSquared = dx * dx + dy * dy;
+    if (lengthSquared === 0)
+      return Math.hypot(point.x - a[0], point.y - a[1]);
+    let t = ((point.x - a[0]) * dx + (point.y - a[1]) * dy) / lengthSquared;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(point.x - (a[0] + dx * t), point.y - (a[1] + dy * t));
+  }
+  function hitsGeometry(geometry, point, slop = 6) {
+    if (geometry === null || geometry === void 0)
+      return false;
+    const local = unrotate(point, geometry);
+    if (geometry.points !== null) {
+      const points = geometry.points;
+      if (points.length === 1)
+        return Math.hypot(local.x - points[0][0], local.y - points[0][1]) <= slop;
+      for (let index = 1; index < points.length; index += 1) {
+        if (distanceToSegment(local, points[index - 1], points[index]) <= slop)
+          return true;
+      }
+      return false;
+    }
+    const box = geometry.box;
+    const tolerance = geometry.type === "text" ? 2 : slop;
+    return local.x >= box.x - tolerance && local.x <= box.x + box.width + tolerance && local.y >= box.y - tolerance && local.y <= box.y + box.height + tolerance;
+  }
+  function hitTestGeometry(geometries, point, slop = 6) {
+    if (!Array.isArray(geometries))
+      return null;
+    for (let index = geometries.length - 1; index >= 0; index -= 1) {
+      if (hitsGeometry(geometries[index], point, slop))
+        return geometries[index];
+    }
+    return null;
+  }
+  function intersectsRect(geometry, rect) {
+    if (geometry === null || geometry === void 0)
+      return false;
+    const bounds = geometry.angle === 0 ? {
+      minX: geometry.box.x,
+      minY: geometry.box.y,
+      maxX: geometry.box.x + geometry.box.width,
+      maxY: geometry.box.y + geometry.box.height
+    } : rotateBoxBounds(geometry.box, geometry.angle);
+    return bounds.maxX >= rect.minX && bounds.minX <= rect.maxX && bounds.maxY >= rect.minY && bounds.minY <= rect.maxY;
+  }
+  function elementsInRect(geometries, rect) {
+    if (!Array.isArray(geometries))
+      return [];
+    return geometries.filter((geometry) => intersectsRect(geometry, rect));
+  }
+  function arrowHeadPath(points, atStart, type, strokeWidth = 2, strokeColor = DEFAULT_STROKE) {
+    if (!Array.isArray(points) || points.length < 2)
+      return "";
+    const kind = typeof type === "string" ? type.toLowerCase() : "";
+    if (!kind || kind === "none" || kind === "null" || kind === "undefined")
+      return "";
+    const tipIndex = atStart ? 0 : points.length - 1;
+    const tip = points[tipIndex];
+    if (!Array.isArray(tip) || !isFiniteNumber(tip[0]) || !isFiniteNumber(tip[1])) {
+      return "";
+    }
+    let previous = null;
+    if (atStart) {
+      for (let i = 1; i < points.length; i += 1) {
+        if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
+          previous = points[i];
+          break;
+        }
+      }
+    } else {
+      for (let i = points.length - 2; i >= 0; i -= 1) {
+        if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
+          previous = points[i];
+          break;
+        }
       }
     }
-  } else {
-    for (let i = points.length - 2; i >= 0; i -= 1) {
-      if (Math.hypot(points[i][0] - tip[0], points[i][1] - tip[1]) > 1e-6) {
-        previous = points[i];
-        break;
-      }
+    if (!previous)
+      return "";
+    const direction = Math.atan2(tip[1] - previous[1], tip[0] - previous[0]);
+    const sw = isFiniteNumber(strokeWidth) && strokeWidth > 0 ? Math.min(strokeWidth, 100) : 2;
+    const size = Math.max(12, Math.min(30, sw * 6));
+    const ux = Math.cos(direction);
+    const uy = Math.sin(direction);
+    const px = -uy;
+    const py = ux;
+    const stroke = cssColor(strokeColor, DEFAULT_STROKE);
+    const bx1 = tip[0] - ux * size + px * size * 0.55;
+    const by1 = tip[1] - uy * size + py * size * 0.55;
+    const bx2 = tip[0] - ux * size - px * size * 0.55;
+    const by2 = tip[1] - uy * size - py * size * 0.55;
+    if (kind === "arrow") {
+      return `<path d="M ${fmt(bx1)} ${fmt(by1)} L ${fmt(tip[0])} ${fmt(tip[1])} L ${fmt(bx2)} ${fmt(by2)}" fill="none" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-  }
-  if (!previous) return '';
-
-  const direction = Math.atan2(tip[1] - previous[1], tip[0] - previous[0]);
-  const sw = isFiniteNumber(strokeWidth) && strokeWidth > 0 ? Math.min(strokeWidth, 100) : 2;
-  const size = Math.max(12, Math.min(30, sw * 6));
-  const ux = Math.cos(direction);
-  const uy = Math.sin(direction);
-  const px = -uy;
-  const py = ux;
-  const stroke = cssColor(strokeColor, DEFAULT_STROKE);
-
-  const bx1 = tip[0] - ux * size + px * size * 0.55;
-  const by1 = tip[1] - uy * size + py * size * 0.55;
-  const bx2 = tip[0] - ux * size - px * size * 0.55;
-  const by2 = tip[1] - uy * size - py * size * 0.55;
-
-  if (kind === 'arrow') {
-    return (
-      `<path d="M ${fmt(bx1)} ${fmt(by1)} L ${fmt(tip[0])} ${fmt(tip[1])} ` +
-      `L ${fmt(bx2)} ${fmt(by2)}" fill="none" stroke="${stroke}" ` +
-      `stroke-width="${fmt(sw)}" stroke-linecap="round" stroke-linejoin="round"/>`
-    );
-  }
-  if (kind === 'triangle' || kind === 'triangle_outline') {
-    const fill = kind === 'triangle' ? stroke : 'none';
-    return (
-      `<path d="M ${fmt(tip[0])} ${fmt(tip[1])} L ${fmt(bx1)} ${fmt(by1)} ` +
-      `L ${fmt(bx2)} ${fmt(by2)} Z" fill="${fill}" stroke="${stroke}" ` +
-      `stroke-width="${fmt(sw)}" stroke-linejoin="round"/>`
-    );
-  }
-  if (kind === 'bar') {
-    const half = size * 0.6;
-    return (
-      `<line x1="${fmt(tip[0] + px * half)}" y1="${fmt(tip[1] + py * half)}" ` +
-      `x2="${fmt(tip[0] - px * half)}" y2="${fmt(tip[1] - py * half)}" ` +
-      `stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linecap="round"/>`
-    );
-  }
-  if (kind === 'dot' || kind === 'circle') {
-    return (
-      `<circle cx="${fmt(tip[0])}" cy="${fmt(tip[1])}" r="${fmt(size * 0.35)}" ` +
-      `fill="${stroke}" stroke="none"/>`
-    );
-  }
-  // Unknown head types are ignored rather than guessed.
-  return '';
-}
-
-/* ------------------------------------------------------------------ */
-/* Element renderers                                                   */
-/* ------------------------------------------------------------------ */
-
-function renderRectangle(el, info, hatch) {
-  const b = info.box;
-  const radius = cornerRadiusOf(el, b);
-  const round = radius > 0 ? ` rx="${fmt(radius)}" ry="${fmt(radius)}"` : '';
-  return group(
-    'rectangle',
-    el.id,
-    `<rect x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.width)}" ` +
-      `height="${fmt(b.height)}"${round} ${commonPaint(el, hatch)}/>`,
-    rotationFor(el, b),
-  );
-}
-
-function renderEllipse(el, info, hatch) {
-  const b = info.box;
-  const cx = b.x + b.width / 2;
-  const cy = b.y + b.height / 2;
-  return group(
-    'ellipse',
-    el.id,
-    `<ellipse cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(b.width / 2)}" ` +
-      `ry="${fmt(b.height / 2)}" ${commonPaint(el, hatch)}/>`,
-    rotationFor(el, b),
-  );
-}
-
-function renderDiamond(el, info, hatch) {
-  const b = info.box;
-  const cx = b.x + b.width / 2;
-  const cy = b.y + b.height / 2;
-  const points = [
-    [cx, b.y],
-    [b.x + b.width, cy],
-    [cx, b.y + b.height],
-    [b.x, cy],
-  ]
-    .map(([x, y]) => `${fmt(x)},${fmt(y)}`)
-    .join(' ');
-  return group(
-    'diamond',
-    el.id,
-    `<polygon points="${points}" ${commonPaint(el, hatch)} stroke-linejoin="round"/>`,
-    rotationFor(el, b),
-  );
-}
-
-function renderLinear(el, info) {
-  const points = info.points;
-  const strokeWidth = strokeWidthOf(el);
-  const attrs = [
-    `fill="none"`,
-    `stroke="${cssColor(el.strokeColor, DEFAULT_STROKE)}"`,
-    `stroke-width="${fmt(strokeWidth)}"`,
-    'stroke-linecap="round"',
-    'stroke-linejoin="round"',
-  ];
-  const dash = dashArrayOf(el.strokeStyle, strokeWidth);
-  if (dash) attrs.push(`stroke-dasharray="${dash}"`);
-  const opacity = opacityOf(el);
-  if (opacity) attrs.push(`opacity="${opacity}"`);
-
-  const pointList = points.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join(' ');
-  let inner = `<polyline points="${pointList}" ${attrs.join(' ')}/>`;
-
-  if (el.type === 'arrow') {
-    const color = cssColor(el.strokeColor, DEFAULT_STROKE);
-    if (el.startArrowhead) {
-      inner += arrowHeadPath(points, true, el.startArrowhead, strokeWidth, color);
+    if (kind === "triangle" || kind === "triangle_outline") {
+      const fill = kind === "triangle" ? stroke : "none";
+      return `<path d="M ${fmt(tip[0])} ${fmt(tip[1])} L ${fmt(bx1)} ${fmt(by1)} L ${fmt(bx2)} ${fmt(by2)} Z" fill="${fill}" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linejoin="round"/>`;
     }
-    if (el.endArrowhead) {
-      inner += arrowHeadPath(points, false, el.endArrowhead, strokeWidth, color);
+    if (kind === "bar") {
+      const half = size * 0.6;
+      return `<line x1="${fmt(tip[0] + px * half)}" y1="${fmt(tip[1] + py * half)}" x2="${fmt(tip[0] - px * half)}" y2="${fmt(tip[1] - py * half)}" stroke="${stroke}" stroke-width="${fmt(sw)}" stroke-linecap="round"/>`;
     }
+    if (kind === "dot" || kind === "circle") {
+      return `<circle cx="${fmt(tip[0])}" cy="${fmt(tip[1])}" r="${fmt(size * 0.35)}" fill="${stroke}" stroke="none"/>`;
+    }
+    return "";
   }
-
-  return group(el.type, el.id, inner, rotationFor(el, info.box));
-}
-
-function renderFrame(el, info) {
-  const b = info.box;
-  const stroke = cssColor(el.strokeColor, '#adb5bd');
-  const fill = cssColor(el.backgroundColor, 'none');
-  const angle = rotationFor(el, b);
-  const name =
-    typeof el.name === 'string' && el.name.length > 0
-      ? `<text data-role="frame-name" x="${fmt(b.x)}" y="${fmt(b.y - 7)}" ` +
-        `font-family="${escapeXml(fontFamilyOf(el.fontFamily))}" font-size="12" ` +
-        `fill="#868e96">${escapeXml(el.name)}</text>`
-      : '';
-  return group(
-    'frame',
-    el.id,
-    name +
-      `<rect x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.width)}" ` +
-      `height="${fmt(b.height)}" rx="8" ry="8" fill="${fill}" ` +
-      `stroke="${stroke}" stroke-width="1" stroke-dasharray="6 4"/>`,
-    angle,
-  );
-}
-
-/** Only a self-contained raster/SVG image may become an `<image href>`. */
-const SAFE_IMAGE_SRC = /^data:image\/(png|jpeg|jpg|gif|webp|avif|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
-
-function renderImage(el, info, files) {
-  const b = info.box;
-  const opacity = opacityOf(el);
-  const opacityAttr = opacity ? ` opacity="${opacity}"` : '';
-  const fileId = typeof el.fileId === 'string' ? el.fileId : '';
-  const dataURL = fileId !== '' && files !== null && typeof files === 'object' ? files[fileId]?.dataURL : undefined;
-  if (typeof dataURL === 'string' && SAFE_IMAGE_SRC.test(dataURL)) {
-    // Excalidraw stretches an image to its element box.
+  function renderRectangle(el, info, hatch) {
+    const b = info.box;
+    const radius = cornerRadiusOf(el, b);
+    const round = radius > 0 ? ` rx="${fmt(radius)}" ry="${fmt(radius)}"` : "";
     return group(
-      'image',
+      "rectangle",
       el.id,
-      `<image data-role="image" x="${fmt(b.x)}" y="${fmt(b.y)}" ` +
-        `width="${fmt(b.width)}" height="${fmt(b.height)}" preserveAspectRatio="none" ` +
-        `href="${dataURL}"${opacityAttr}/>`,
-      rotationFor(el, b),
+      `<rect x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.width)}" height="${fmt(b.height)}"${round} ${commonPaint(el, hatch)}/>`,
+      rotationFor(el, b)
     );
   }
-  return group(
-    'image',
-    el.id,
-    `<rect data-role="image-placeholder" x="${fmt(b.x)}" y="${fmt(b.y)}" ` +
-      `width="${fmt(b.width)}" height="${fmt(b.height)}" fill="#e9ecef" ` +
-      `stroke="#adb5bd" stroke-width="1" stroke-dasharray="6 4"${opacityAttr}/>`,
-    rotationFor(el, b),
-  );
-}
-
-function findContainer(el, byId) {
-  if (typeof el.containerId !== 'string' || el.containerId.length === 0) return null;
-  const container = byId.get(el.containerId);
-  if (!container || container.isDeleted === true) return null;
-  if (!SUPPORTED_TYPE_SET.has(container.type)) return null;
-  return container;
-}
-
-function renderText(el, info, state) {
-  const text = el.text;
-  if (typeof text !== 'string' || text.length === 0) return null;
-  const lines = text.split('\n');
-  const fontSize = Math.min(
-    4096,
-    positiveNumber(el.fontSize) ?? positiveNumber(el.baseFontSize) ?? DEFAULT_FONT_SIZE,
-  );
-  const lineHeight = Math.min(10, positiveNumber(el.lineHeight) ?? DEFAULT_LINE_HEIGHT);
-  const step = fontSize * lineHeight;
-  const blockHeight = step * lines.length;
-  const box = info.box;
-  const container = findContainer(el, state.byId);
-
-  let textAnchor = 'start';
-  let anchorX;
-  let top;
-  let chip = '';
-  let rotationSource = el;
-  let rotationBox = box;
-  let positioned = false;
-
-  if (container) {
-    const containerBox = normalizeBox(container);
-    if (containerBox) {
-      if (container.type === 'arrow' || container.type === 'line') {
-        const points = linearPoints(container);
-        if (points) {
-          const midpoint = polylineMidpoint(points);
-          textAnchor = 'middle';
-          anchorX = midpoint.x;
-          top = midpoint.y - blockHeight / 2;
-          const chipWidth = Math.max(0, box.width) + 8;
-          const chipHeight = Math.max(0, box.height) + 6;
-          chip =
-            `<rect data-role="label-chip" x="${fmt(midpoint.x - chipWidth / 2)}" ` +
-            `y="${fmt(midpoint.y - chipHeight / 2)}" width="${fmt(chipWidth)}" ` +
-            `height="${fmt(chipHeight)}" rx="3" ry="3" fill="#ffffff"/>`;
+  function renderEllipse(el, info, hatch) {
+    const b = info.box;
+    const cx = b.x + b.width / 2;
+    const cy = b.y + b.height / 2;
+    return group(
+      "ellipse",
+      el.id,
+      `<ellipse cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(b.width / 2)}" ry="${fmt(b.height / 2)}" ${commonPaint(el, hatch)}/>`,
+      rotationFor(el, b)
+    );
+  }
+  function renderDiamond(el, info, hatch) {
+    const b = info.box;
+    const cx = b.x + b.width / 2;
+    const cy = b.y + b.height / 2;
+    const points = [
+      [cx, b.y],
+      [b.x + b.width, cy],
+      [cx, b.y + b.height],
+      [b.x, cy]
+    ].map(([x, y]) => `${fmt(x)},${fmt(y)}`).join(" ");
+    return group(
+      "diamond",
+      el.id,
+      `<polygon points="${points}" ${commonPaint(el, hatch)} stroke-linejoin="round"/>`,
+      rotationFor(el, b)
+    );
+  }
+  function renderLinear(el, info) {
+    const points = info.points;
+    const strokeWidth = strokeWidthOf(el);
+    const attrs = [
+      `fill="none"`,
+      `stroke="${cssColor(el.strokeColor, DEFAULT_STROKE)}"`,
+      `stroke-width="${fmt(strokeWidth)}"`,
+      'stroke-linecap="round"',
+      'stroke-linejoin="round"'
+    ];
+    const dash = dashArrayOf(el.strokeStyle, strokeWidth);
+    if (dash)
+      attrs.push(`stroke-dasharray="${dash}"`);
+    const opacity = opacityOf(el);
+    if (opacity)
+      attrs.push(`opacity="${opacity}"`);
+    const pointList = points.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join(" ");
+    let inner = `<polyline points="${pointList}" ${attrs.join(" ")}/>`;
+    if (el.type === "arrow") {
+      const color = cssColor(el.strokeColor, DEFAULT_STROKE);
+      if (el.startArrowhead) {
+        inner += arrowHeadPath(points, true, el.startArrowhead, strokeWidth, color);
+      }
+      if (el.endArrowhead) {
+        inner += arrowHeadPath(points, false, el.endArrowhead, strokeWidth, color);
+      }
+    }
+    return group(el.type, el.id, inner, rotationFor(el, info.box));
+  }
+  function renderFrame(el, info) {
+    const b = info.box;
+    const stroke = cssColor(el.strokeColor, "#adb5bd");
+    const fill = cssColor(el.backgroundColor, "none");
+    const angle = rotationFor(el, b);
+    const name = typeof el.name === "string" && el.name.length > 0 ? `<text data-role="frame-name" x="${fmt(b.x)}" y="${fmt(b.y - 7)}" font-family="${escapeXml(fontFamilyOf(el.fontFamily))}" font-size="12" fill="#868e96">${escapeXml(el.name)}</text>` : "";
+    return group(
+      "frame",
+      el.id,
+      name + `<rect x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.width)}" height="${fmt(b.height)}" rx="8" ry="8" fill="${fill}" stroke="${stroke}" stroke-width="1" stroke-dasharray="6 4"/>`,
+      angle
+    );
+  }
+  var SAFE_IMAGE_SRC = /^data:image\/(png|jpeg|jpg|gif|webp|avif|svg\+xml);base64,[A-Za-z0-9+/=]+$/;
+  function renderImage(el, info, files) {
+    const b = info.box;
+    const opacity = opacityOf(el);
+    const opacityAttr = opacity ? ` opacity="${opacity}"` : "";
+    const fileId = typeof el.fileId === "string" ? el.fileId : "";
+    const dataURL = fileId !== "" && files !== null && typeof files === "object" ? files[fileId]?.dataURL : void 0;
+    if (typeof dataURL === "string" && SAFE_IMAGE_SRC.test(dataURL)) {
+      return group(
+        "image",
+        el.id,
+        `<image data-role="image" x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.width)}" height="${fmt(b.height)}" preserveAspectRatio="none" href="${dataURL}"${opacityAttr}/>`,
+        rotationFor(el, b)
+      );
+    }
+    return group(
+      "image",
+      el.id,
+      `<rect data-role="image-placeholder" x="${fmt(b.x)}" y="${fmt(b.y)}" width="${fmt(b.width)}" height="${fmt(b.height)}" fill="#e9ecef" stroke="#adb5bd" stroke-width="1" stroke-dasharray="6 4"${opacityAttr}/>`,
+      rotationFor(el, b)
+    );
+  }
+  function findContainer(el, byId) {
+    if (typeof el.containerId !== "string" || el.containerId.length === 0)
+      return null;
+    const container = byId.get(el.containerId);
+    if (!container || container.isDeleted === true)
+      return null;
+    if (!SUPPORTED_TYPE_SET.has(container.type))
+      return null;
+    return container;
+  }
+  function renderText(el, info, state) {
+    const text = el.text;
+    if (typeof text !== "string" || text.length === 0)
+      return null;
+    const lines = text.split("\n");
+    const fontSize = Math.min(
+      4096,
+      positiveNumber(el.fontSize) ?? positiveNumber(el.baseFontSize) ?? DEFAULT_FONT_SIZE
+    );
+    const lineHeight = Math.min(10, positiveNumber(el.lineHeight) ?? DEFAULT_LINE_HEIGHT);
+    const step = fontSize * lineHeight;
+    const blockHeight = step * lines.length;
+    const box = info.box;
+    const container = findContainer(el, state.byId);
+    let textAnchor = "start";
+    let anchorX;
+    let top;
+    let chip = "";
+    let rotationSource = el;
+    let rotationBox = box;
+    let positioned = false;
+    if (container) {
+      const containerBox = normalizeBox(container);
+      if (containerBox) {
+        if (container.type === "arrow" || container.type === "line") {
+          const points = linearPoints(container);
+          if (points) {
+            const midpoint = polylineMidpoint(points);
+            textAnchor = "middle";
+            anchorX = midpoint.x;
+            top = midpoint.y - blockHeight / 2;
+            const chipWidth = Math.max(0, box.width) + 8;
+            const chipHeight = Math.max(0, box.height) + 6;
+            chip = `<rect data-role="label-chip" x="${fmt(midpoint.x - chipWidth / 2)}" y="${fmt(midpoint.y - chipHeight / 2)}" width="${fmt(chipWidth)}" height="${fmt(chipHeight)}" rx="3" ry="3" fill="#ffffff"/>`;
+            rotationSource = container;
+            rotationBox = containerBox;
+            positioned = true;
+          }
+        } else {
+          textAnchor = "middle";
+          anchorX = containerBox.x + containerBox.width / 2;
+          const vertical = el.verticalAlign;
+          if (vertical === "top") {
+            top = containerBox.y + 5;
+          } else if (vertical === "bottom") {
+            top = containerBox.y + containerBox.height - 5 - blockHeight;
+          } else {
+            top = containerBox.y + containerBox.height / 2 - blockHeight / 2;
+          }
           rotationSource = container;
           rotationBox = containerBox;
           positioned = true;
         }
-      } else {
-        // CONTRACT §6: bound text is centred in its container, honouring
-        // verticalAlign. Horizontal centring wins over textAlign here.
-        textAnchor = 'middle';
-        anchorX = containerBox.x + containerBox.width / 2;
-        const vertical = el.verticalAlign;
-        if (vertical === 'top') {
-          top = containerBox.y + 5;
-        } else if (vertical === 'bottom') {
-          top = containerBox.y + containerBox.height - 5 - blockHeight;
-        } else {
-          top = containerBox.y + containerBox.height / 2 - blockHeight / 2;
-        }
-        rotationSource = container;
-        rotationBox = containerBox;
-        positioned = true;
       }
     }
-  }
-
-  if (!positioned) {
-    // Standalone text (or bound text whose container is gone/invalid).
-    const align = el.textAlign;
-    if (align === 'center') {
-      textAnchor = 'middle';
-      anchorX = box.x + box.width / 2;
-    } else if (align === 'right') {
-      textAnchor = 'end';
-      anchorX = box.x + box.width;
-    } else {
-      textAnchor = 'start';
-      anchorX = box.x;
-    }
-    const vertical = el.verticalAlign;
-    if (vertical === 'middle') {
-      top = box.y + box.height / 2 - blockHeight / 2;
-    } else if (vertical === 'bottom') {
-      top = box.y + box.height - blockHeight;
-    } else {
-      top = box.y;
-    }
-  }
-
-  const color = cssColor(el.strokeColor, DEFAULT_STROKE);
-  const font = fontFamilyOf(el.fontFamily);
-  const opacity = opacityOf(el);
-  const tspans = lines
-    .map(
-      (line, index) =>
-        `<tspan x="${fmt(anchorX)}" y="${fmt(top + step * index + step / 2)}">` +
-        `${escapeXml(line)}</tspan>`,
-    )
-    .join('');
-  const textMarkup =
-    `<text text-anchor="${textAnchor}" font-family="${escapeXml(font)}" ` +
-    `font-size="${fmt(fontSize)}" fill="${color}" dominant-baseline="central" ` +
-    `xml:space="preserve"${opacity ? ` opacity="${opacity}"` : ''}>${tspans}</text>`;
-
-  return group('text', el.id, chip + textMarkup, rotationFor(rotationSource, rotationBox));
-}
-
-function renderElement(el, info, state) {
-  switch (el.type) {
-    case 'rectangle':
-      return renderRectangle(el, info, state?.hatch);
-    case 'ellipse':
-      return renderEllipse(el, info, state?.hatch);
-    case 'diamond':
-      return renderDiamond(el, info, state?.hatch);
-    case 'line':
-    case 'arrow':
-      return renderLinear(el, info);
-    case 'frame':
-      return renderFrame(el, info);
-    case 'image':
-      return renderImage(el, info, state?.files);
-    case 'text':
-      return renderText(el, info, state);
-    default:
-      return null;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Public entry point                                                  */
-/* ------------------------------------------------------------------ */
-
-function normalizePadding(value) {
-  if (!isFiniteNumber(value) || value < 0) return DEFAULT_PADDING;
-  return Math.min(value, 100000);
-}
-
-/**
- * Render an Excalidraw `elements` array to a standalone SVG string.
- *
- * @param {Array<object>} elements
- * @param {{ padding?: number, background?: boolean | string }} [options]
- * @returns {{ svg: string, width: number, height: number, bounds: object|null,
- *             rendered: number, skipped: Array<{id: any, type: any, reason: string}> }}
- */
-function renderScene(elements, options = {}) {
-  const list = Array.isArray(elements) ? elements : [];
-  const opts = options && typeof options === 'object' ? options : {};
-  const padding = normalizePadding(opts.padding);
-  // `true` keeps the historical white backing; a colour string paints exactly
-  // that colour, which is how a scene's own `appState.viewBackgroundColor`
-  // survives into the read-only view. An empty value means "no backing".
-  const background = opts.background === true
-    ? '#ffffff'
-    : typeof opts.background === 'string' && opts.background.trim() !== ''
-      ? cssColor(opts.background, '#ffffff')
-      : null;
-
-  const byId = new Map();
-  for (const el of list) {
-    if (el && typeof el === 'object' && typeof el.id === 'string' && el.id.length > 0) {
-      byId.set(el.id, el);
-    }
-  }
-
-  const bounds = sceneBounds(list);
-  const paddedWidth = bounds ? bounds.maxX - bounds.minX + padding * 2 : padding * 2;
-  const paddedHeight = bounds ? bounds.maxY - bounds.minY + padding * 2 : padding * 2;
-  const width = Math.max(1, paddedWidth);
-  const height = Math.max(1, paddedHeight);
-  const minX = bounds ? bounds.minX - padding : 0;
-  const minY = bounds ? bounds.minY - padding : 0;
-
-  const svgParts = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(width)}" height="${fmt(height)}" ` +
-      `viewBox="${fmt(minX)} ${fmt(minY)} ${fmt(width)} ${fmt(height)}" fill="none">`,
-  ];
-
-  if (background !== null) {
-    svgParts.push(
-      `<rect data-el="background" x="${fmt(minX)}" y="${fmt(minY)}" ` +
-        `width="${fmt(width)}" height="${fmt(height)}" fill="${background}"/>`,
-    );
-  }
-
-  const hatch = { ids: new Map(), defs: [] };
-  const state = { byId, hatch, files: opts.files ?? null };
-  const skipped = [];
-  let rendered = 0;
-
-  for (let index = 0; index < list.length; index += 1) {
-    const el = list[index];
-    let info;
-    try {
-      info = inspect(el);
-    } catch {
-      skipped.push({ id: null, type: null, reason: 'invalid-element' });
-      continue;
-    }
-    if (!info.ok) {
-      skipped.push({
-        id: el && typeof el === 'object' ? el.id ?? null : null,
-        type: el && typeof el === 'object' ? el.type ?? null : null,
-        reason: info.reason,
-      });
-      continue;
-    }
-    try {
-      const markup = renderElement(el, info, state);
-      if (markup) {
-        svgParts.push(markup);
-        rendered += 1;
+    if (!positioned) {
+      const align = el.textAlign;
+      if (align === "center") {
+        textAnchor = "middle";
+        anchorX = box.x + box.width / 2;
+      } else if (align === "right") {
+        textAnchor = "end";
+        anchorX = box.x + box.width;
       } else {
+        textAnchor = "start";
+        anchorX = box.x;
+      }
+      const vertical = el.verticalAlign;
+      if (vertical === "middle") {
+        top = box.y + box.height / 2 - blockHeight / 2;
+      } else if (vertical === "bottom") {
+        top = box.y + box.height - blockHeight;
+      } else {
+        top = box.y;
+      }
+    }
+    const color = cssColor(el.strokeColor, DEFAULT_STROKE);
+    const font = fontFamilyOf(el.fontFamily);
+    const opacity = opacityOf(el);
+    const tspans = lines.map(
+      (line, index) => `<tspan x="${fmt(anchorX)}" y="${fmt(top + step * index + step / 2)}">${escapeXml(line)}</tspan>`
+    ).join("");
+    const textMarkup = `<text text-anchor="${textAnchor}" font-family="${escapeXml(font)}" font-size="${fmt(fontSize)}" fill="${color}" dominant-baseline="central" xml:space="preserve"${opacity ? ` opacity="${opacity}"` : ""}>${tspans}</text>`;
+    return group("text", el.id, chip + textMarkup, rotationFor(rotationSource, rotationBox));
+  }
+  function renderElement(el, info, state) {
+    switch (el.type) {
+      case "rectangle":
+        return renderRectangle(el, info, state?.hatch);
+      case "ellipse":
+        return renderEllipse(el, info, state?.hatch);
+      case "diamond":
+        return renderDiamond(el, info, state?.hatch);
+      case "line":
+      case "arrow":
+        return renderLinear(el, info);
+      case "frame":
+        return renderFrame(el, info);
+      case "image":
+        return renderImage(el, info, state?.files);
+      case "text":
+        return renderText(el, info, state);
+      default:
+        return null;
+    }
+  }
+  function normalizePadding(value) {
+    if (!isFiniteNumber(value) || value < 0)
+      return DEFAULT_PADDING;
+    return Math.min(value, 1e5);
+  }
+  function renderScene(elements, options = {}) {
+    const list = Array.isArray(elements) ? elements : [];
+    const opts = options && typeof options === "object" ? options : {};
+    const padding = normalizePadding(opts.padding);
+    const background = opts.background === true ? "#ffffff" : typeof opts.background === "string" && opts.background.trim() !== "" ? cssColor(opts.background, "#ffffff") : null;
+    const byId = /* @__PURE__ */ new Map();
+    for (const el of list) {
+      if (el && typeof el === "object" && typeof el.id === "string" && el.id.length > 0) {
+        byId.set(el.id, el);
+      }
+    }
+    const bounds = sceneBounds(list);
+    const paddedWidth = bounds ? bounds.maxX - bounds.minX + padding * 2 : padding * 2;
+    const paddedHeight = bounds ? bounds.maxY - bounds.minY + padding * 2 : padding * 2;
+    const width = Math.max(1, paddedWidth);
+    const height = Math.max(1, paddedHeight);
+    const minX = bounds ? bounds.minX - padding : 0;
+    const minY = bounds ? bounds.minY - padding : 0;
+    const svgParts = [
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${fmt(width)}" height="${fmt(height)}" viewBox="${fmt(minX)} ${fmt(minY)} ${fmt(width)} ${fmt(height)}" fill="none">`
+    ];
+    if (background !== null) {
+      svgParts.push(
+        `<rect data-el="background" x="${fmt(minX)}" y="${fmt(minY)}" width="${fmt(width)}" height="${fmt(height)}" fill="${background}"/>`
+      );
+    }
+    const hatch = { ids: /* @__PURE__ */ new Map(), defs: [] };
+    const state = { byId, hatch, files: opts.files ?? null };
+    const skipped = [];
+    let rendered = 0;
+    for (let index = 0; index < list.length; index += 1) {
+      const el = list[index];
+      let info;
+      try {
+        info = inspect(el);
+      } catch {
+        skipped.push({ id: null, type: null, reason: "invalid-element" });
+        continue;
+      }
+      if (!info.ok) {
+        skipped.push({
+          id: el && typeof el === "object" ? el.id ?? null : null,
+          type: el && typeof el === "object" ? el.type ?? null : null,
+          reason: info.reason
+        });
+        continue;
+      }
+      try {
+        const markup = renderElement(el, info, state);
+        if (markup) {
+          svgParts.push(markup);
+          rendered += 1;
+        } else {
+          skipped.push({
+            id: el.id ?? null,
+            type: el.type ?? null,
+            reason: "render-error"
+          });
+        }
+      } catch {
         skipped.push({
           id: el.id ?? null,
           type: el.type ?? null,
-          reason: 'render-error',
+          reason: "render-error"
         });
       }
-    } catch {
-      skipped.push({
-        id: el.id ?? null,
-        type: el.type ?? null,
-        reason: 'render-error',
-      });
     }
+    if (hatch.defs.length > 0) {
+      svgParts.splice(svgParts.length, 0, `<defs>${hatch.defs.join("")}</defs>`);
+    }
+    svgParts.push("</svg>");
+    const svg = `${svgParts.join("\n")}
+`;
+    return { svg, width, height, bounds, rendered, skipped };
   }
 
-  if (hatch.defs.length > 0) {
-    // <defs> may appear after the referencing elements in SVG, but emitting it
-    // before the body keeps the file readable and streaming-friendly.
-    svgParts.splice(svgParts.length, 0, `<defs>${hatch.defs.join('')}</defs>`);
-  }
-  svgParts.push('</svg>');
-  const svg = `${svgParts.join('\n')}\n`;
-
-  return { svg, width, height, bounds, rendered, skipped };
-}
-
-    // ── inlined src/fonts-data.mjs ─────────────────────────────────────
-// Generated by scripts/gen-fonts-data.mjs from fonts/MANIFEST.json — do not edit by hand.
-const FONTS = [
-  {
-    family: "Comic Shanns",
-    file: "ComicShanns-Regular-279a7b317d12eb88de06167bd672b4b4.woff2",
-    weight: 400,
-    style: "normal",
-    version: "fa930fce",
-    unicodeRange: "U+20-7e,U+a1-a6,U+a8,U+ab-ac,U+af-b1,U+b4,U+b8,U+bb-bc,U+bf-cf,U+d1-d7,U+d9-de,U+e0-ef,U+f1-f7,U+f9-ff,U+131,U+152-153,U+2c6,U+2da,U+2dc,U+2013-2014,U+2018-201a,U+201c-201d,U+2020-2022,U+2026,U+2039-203a,U+2044,U+20ac,U+2191,U+2193,U+2212",
-  },
-  {
-    family: "Comic Shanns",
-    file: "ComicShanns-Regular-fcb0fc02dcbee4c9846b3e2508668039.woff2",
-    weight: 400,
-    style: "normal",
-    version: "ee641c2e",
-    unicodeRange: "U+100-10f,U+112-125,U+128-130,U+134-137,U+139-13c,U+141-148,U+14c-151,U+154-161,U+164-165,U+168-17f,U+1bf,U+1f7,U+218-21b,U+237,U+1e80-1e85,U+1ef2-1ef3,U+a75b",
-  },
-  {
-    family: "Comic Shanns",
-    file: "ComicShanns-Regular-dc6a8806fa96795d7b3be5026f989a17.woff2",
-    weight: 400,
-    style: "normal",
-    version: "61c376d3",
-    unicodeRange: "U+2c7,U+2d8-2d9,U+2db,U+2dd,U+315,U+2190,U+2192,U+2200,U+2203-2204,U+2264-2265,U+f6c3",
-  },
-  {
-    family: "Comic Shanns",
-    file: "ComicShanns-Regular-6e066e8de2ac57ea9283adb9c24d7f0c.woff2",
-    weight: 400,
-    style: "normal",
-    version: "782f2408",
-    unicodeRange: "U+3bb",
-  },
-  {
-    family: "Virgil",
-    file: "Virgil-Regular.woff2",
-    weight: 400,
-    style: "normal",
-    version: "2279cf7d",
-  },
-  {
-    family: "Lilita One",
-    file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYEF8RXi4EwQ.woff2",
-    weight: 400,
-    style: "normal",
-    version: "8d6cd0f2",
-    unicodeRange: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
-  },
-  {
-    family: "Lilita One",
-    file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYE98RXi4EwSsbg.woff2",
-    weight: 400,
-    style: "normal",
-    version: "2b6568c7",
-    unicodeRange: "U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
-  },
-]
-
-    // Inlined src/editor/api.mjs
-/** Editor HTTP transport. Diagnostics must never affect a user operation. */
-function createEditorApi(baseUrl) {
-  const base = (typeof baseUrl === 'string' && baseUrl.trim()) || '/excalidraw/api'
-  // Reporting is a browser affordance; a Node harness has no page to report on.
-  const reporting = typeof window !== 'undefined' && typeof window.document === 'object'
-
-  const apiUrl = (path, params) => {
-    const search = new URLSearchParams()
-    for (const [key, value] of Object.entries(params ?? {})) {
-      if (value === undefined || value === null || value === '') continue
-      search.set(key, String(value))
+  // src/fonts-data.mjs
+  var FONTS = [
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-279a7b317d12eb88de06167bd672b4b4.woff2",
+      weight: 400,
+      style: "normal",
+      version: "fa930fce",
+      unicodeRange: "U+20-7e,U+a1-a6,U+a8,U+ab-ac,U+af-b1,U+b4,U+b8,U+bb-bc,U+bf-cf,U+d1-d7,U+d9-de,U+e0-ef,U+f1-f7,U+f9-ff,U+131,U+152-153,U+2c6,U+2da,U+2dc,U+2013-2014,U+2018-201a,U+201c-201d,U+2020-2022,U+2026,U+2039-203a,U+2044,U+20ac,U+2191,U+2193,U+2212"
+    },
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-fcb0fc02dcbee4c9846b3e2508668039.woff2",
+      weight: 400,
+      style: "normal",
+      version: "ee641c2e",
+      unicodeRange: "U+100-10f,U+112-125,U+128-130,U+134-137,U+139-13c,U+141-148,U+14c-151,U+154-161,U+164-165,U+168-17f,U+1bf,U+1f7,U+218-21b,U+237,U+1e80-1e85,U+1ef2-1ef3,U+a75b"
+    },
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-dc6a8806fa96795d7b3be5026f989a17.woff2",
+      weight: 400,
+      style: "normal",
+      version: "61c376d3",
+      unicodeRange: "U+2c7,U+2d8-2d9,U+2db,U+2dd,U+315,U+2190,U+2192,U+2200,U+2203-2204,U+2264-2265,U+f6c3"
+    },
+    {
+      family: "Comic Shanns",
+      file: "ComicShanns-Regular-6e066e8de2ac57ea9283adb9c24d7f0c.woff2",
+      weight: 400,
+      style: "normal",
+      version: "782f2408",
+      unicodeRange: "U+3bb"
+    },
+    {
+      family: "Virgil",
+      file: "Virgil-Regular.woff2",
+      weight: 400,
+      style: "normal",
+      version: "2279cf7d"
+    },
+    {
+      family: "Lilita One",
+      file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYEF8RXi4EwQ.woff2",
+      weight: 400,
+      style: "normal",
+      version: "8d6cd0f2",
+      unicodeRange: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+    },
+    {
+      family: "Lilita One",
+      file: "Lilita-Regular-i7dPIFZ9Zz-WBtRtedDbYE98RXi4EwSsbg.woff2",
+      weight: 400,
+      style: "normal",
+      version: "2b6568c7",
+      unicodeRange: "U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
     }
-    const query = search.toString()
-    return `${base}${path}${query === '' ? '' : `?${query}`}`
-  }
+  ];
 
-  async function requestJson(url, init, onResponse) {
-    const response = await fetch(url, { ...init, signal: AbortSignal.timeout(10000) })
-    if (response.ok === true) {
-      onResponse?.(response)
-      return response.json()
-    }
-
-    let message, code
-    try {
-      const body = await response.json()
-      code = body?.error
-      if (typeof body?.message === 'string') message = body.message.trim()
-    } catch {
-      // A proxy or an older host may return a non-JSON error page.
-    }
-    throw Object.assign(new Error(message || `HTTP ${response.status}`), { code, status: response.status })
-  }
-
-  function getJson(path, params, onResponse) {
-    return requestJson(apiUrl(path, params), { headers: { accept: 'application/json' } }, onResponse)
-  }
-
-  async function postJson(path, payload) {
-    return requestJson(apiUrl(path), {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify(payload),
-    })
-  }
-
-  /**
-   * One line of browser-side truth, appended to
-   * `<workspace>/.dsh/excalidraw/client-diagnostic.log` by the host. Nothing
-   * user-facing depends on it, and it never throws.
-   */
-  function sendReport(stage, detail, sessionId) {
-    if (reporting !== true) return
-    try {
-      const body = JSON.stringify({
-        sessionId,
-        stage,
-        detail: typeof detail === 'string' ? detail : JSON.stringify(detail ?? null),
-      })
-      fetch(`${base}/diagnostic`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body,
-      }).catch(() => {})
-    } catch {
-      /* diagnostics must never throw */
-    }
-  }
-
-  return { getJson, postJson, sendReport }
-}
-    // Inlined src/editor/use-editor-scene.mjs
-/** One scene per mounted editor tab. React and the transport belong to the host. */
-function slugify(name, fallback) {
-  const ascii = name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 64)
-  return ascii !== '' ? ascii : fallback
-}
-
-function emptyDocument(slug) {
-  return { elements: [], appState: {}, files: {}, slug, baseVersion: 'missing' }
-}
-
-function createUseEditorScene(React, { getJson, postJson }) {
-  const { useEffect, useRef, useState } = React
-
-  // EditorBody is keyed by session. Each instance owns its timers, requests
-  // and editor API, including any last save still draining after unmount.
-  return function useEditorScene({ initialSlug, sessionId, library, t }) {
-    const [body, setBody] = useState(null)
-    const [scenes, setScenes] = useState([])
-    const [status, setStatus] = useState('idle')
-    const [problem, setProblem] = useState('')
-    const [conflict, setConflict] = useState(false)
-    const [busy, setBusy] = useState(false)
-    const apiRef = useRef(null)
-    const state = useRef({
-      slug: initialSlug, revision: 0, baseVersion: 'missing',
-      saved: null, observed: null, dirty: false, saving: null, timer: null,
-      busy: false, conflict: false, ready: false, disposed: false, deleting: false,
-      generation: 0, listRequest: 0, afterDelete: false, pollFailed: false,
-    }).current
-
-    function versionOf(elements) {
-      // A replacement or reorder can leave the sum of versions unchanged.
-      const version = library?.getSceneVersion?.(elements)
-      if (!Number.isFinite(version)) return JSON.stringify(elements)
-      return `${version}:${library.hashElementsVersion?.(elements) ?? 0}`
-    }
-
-    function fail(key, error) {
-      setStatus(key === 'save.failed' ? 'failed' : 'error')
-      setProblem(`${t(key)}: ${error instanceof Error ? error.message : String(error)}`)
-    }
-
-    function cancelTimer() {
-      if (state.timer !== null) clearTimeout(state.timer)
-      state.timer = null
-    }
-
-    function pauseForConflict() {
-      cancelTimer()
-      state.conflict = true
-      setConflict(true)
-    }
-
-    async function loadScene(slug) {
-      let baseVersion
-      const raw = await getJson('/scene', { session: sessionId, slug }, (response) => {
-        baseVersion = response.headers.get('x-scene-version')
-      })
-      const document = Array.isArray(raw) ? { elements: raw } : raw
-      if (!Array.isArray(document?.elements)) throw new Error('Invalid Excalidraw document')
-      if (!baseVersion) throw new Error('Missing scene version')
-      return {
-        slug, baseVersion, elements: document.elements,
-        appState: document.appState ?? {}, files: document.files ?? {},
+  // src/client.mjs
+  function createPlugin(React) {
+    const h = React.createElement;
+    const { useState, useEffect, useMemo, useRef, useCallback } = React;
+    const API_BASE = "excalidraw/api";
+    const TAB_TYPE = "excalidraw";
+    const LOCALE_NS = "excalidraw";
+    const POLL_FLOOR = 500;
+    const POLL_CEIL = 1e4;
+    const REQUEST_TIMEOUT = 1e4;
+    const FOCUS_POLL = 6e3;
+    const DEFAULT_POLL_MS = 1500;
+    const MAX_PNG_DIMENSION = 2048;
+    const MIN_SCALE = 1e-3;
+    const MIN_PNG_SCALE = 5e-4;
+    const MAX_SCALE = 8;
+    const DICT2 = {
+      en: {
+        title: "Excalidraw",
+        description: "Live Excalidraw scene of this workspace",
+        refresh: "Refresh",
+        refreshTitle: "Pull the newest scene from Excalidraw+",
+        empty: "No scene yet. Ask the agent to refresh from Excalidraw+ or import a local scene.",
+        loading: "Loading scene\u2026",
+        error: "Could not load the scene",
+        updated: "Updated",
+        elements: "elements",
+        noScene: "No scene yet",
+        readonly: "Read-only",
+        exportSvg: "SVG",
+        exportPng: "PNG",
+        exportSvgTitle: "Download the scene as SVG",
+        exportPngTitle: "Download the scene as PNG (up to 2x, capped at 2048 px)",
+        exportFailed: "Export failed",
+        follow: "Follow",
+        emptyHint: "Ask the agent to refresh or import a scene first",
+        canvasHint: "Drag to pan \xB7 \u2318/Ctrl + wheel or pinch to zoom \xB7 Shift-drag to select",
+        selected: "selected",
+        zoomIn: "Zoom in",
+        zoomOut: "Zoom out",
+        resetZoom: "Reset zoom to 100%",
+        fitToScreen: "Fit to screen"
+      },
+      zh: {
+        title: "Excalidraw \u56FE",
+        description: "\u5F53\u524D\u5DE5\u4F5C\u533A\u7684\u5B9E\u65F6 Excalidraw \u573A\u666F",
+        refresh: "\u5237\u65B0",
+        refreshTitle: "\u4ECE Excalidraw+ \u62C9\u53D6\u6700\u65B0\u573A\u666F",
+        empty: "\u8FD8\u6CA1\u6709\u573A\u666F\u3002\u8BA9 agent \u4ECE Excalidraw+ \u5237\u65B0\uFF0C\u6216\u5BFC\u5165\u672C\u5730\u573A\u666F\u3002",
+        loading: "\u6B63\u5728\u52A0\u8F7D\u573A\u666F\u2026",
+        error: "\u573A\u666F\u52A0\u8F7D\u5931\u8D25",
+        updated: "\u66F4\u65B0\u4E8E",
+        elements: "\u4E2A\u5143\u7D20",
+        noScene: "\u6682\u65E0\u573A\u666F",
+        readonly: "\u53EA\u8BFB",
+        exportSvg: "SVG",
+        exportPng: "PNG",
+        exportSvgTitle: "\u628A\u5F53\u524D\u573A\u666F\u4E0B\u8F7D\u4E3A SVG",
+        exportPngTitle: "\u628A\u5F53\u524D\u573A\u666F\u4E0B\u8F7D\u4E3A PNG\uFF08\u6700\u591A 2 \u500D\uFF0C\u957F\u8FB9\u4E0A\u9650 2048 px\uFF09",
+        exportFailed: "\u5BFC\u51FA\u5931\u8D25",
+        follow: "\u8DDF\u968F\u6700\u65B0",
+        emptyHint: "\u5148\u8BA9 agent \u5237\u65B0\u6216\u5BFC\u5165\u4E00\u6B21\u573A\u666F",
+        canvasHint: "\u62D6\u52A8\u5E73\u79FB \xB7 \u2318/Ctrl + \u6EDA\u8F6E\u6216\u53CC\u6307\u7F29\u653E \xB7 Shift + \u62D6\u52A8\u6846\u9009",
+        selected: "\u5DF2\u9009\u4E2D",
+        zoomIn: "\u653E\u5927",
+        zoomOut: "\u7F29\u5C0F",
+        resetZoom: "\u91CD\u7F6E\u4E3A 100%",
+        fitToScreen: "\u9002\u5E94\u7A97\u53E3"
       }
-    }
-
-    async function listScenes() {
-      const id = ++state.listRequest
-      const listed = await getJson('/scenes', { session: sessionId })
-      if (!Array.isArray(listed?.items)) throw new Error('Invalid scene list')
-      if (id === state.listRequest && !state.disposed) setScenes(listed.items)
-      // A list response says nothing about which bytes reached the editor.
-      return listed
-    }
-
-    function refreshList() {
-      listScenes().catch(() => {}) // A successful save remains successful.
-    }
-
-    function selectDocument(next, update = false) {
-      cancelTimer()
-      state.generation++
-      const version = versionOf(next.elements)
-      if (update && apiRef.current) {
-        state.applying = true
-        try {
-          const files = Object.values(next.files)
-          if (files.length) apiRef.current.addFiles?.(files)
-          apiRef.current.updateScene({ elements: next.elements, captureUpdate: 'NEVER' })
-        } finally {
-          state.applying = false
-        }
+    };
+    const LITERAL_FALLBACK = DICT2.en;
+    const translateCache = /* @__PURE__ */ new WeakMap();
+    let pluginTranslate = null;
+    let hostPollMs = DEFAULT_POLL_MS;
+    function createTranslate(ctx) {
+      if (pluginTranslate !== null)
+        return pluginTranslate;
+      if (ctx !== null && typeof ctx === "object") {
+        const cached = translateCache.get(ctx);
+        if (cached !== void 0)
+          return cached;
+        const fresh = buildTranslate(ctx);
+        translateCache.set(ctx, fresh);
+        return fresh;
       }
-      Object.assign(state, {
-        slug: next.slug, baseVersion: next.baseVersion, ready: true, afterDelete: false,
-        saved: version, observed: version, dirty: false, conflict: false, pollFailed: false,
-      })
-      setBody(next)
-      setConflict(false)
-      setProblem('')
-      setStatus('saved')
+      return buildTranslate(ctx);
     }
-
-    async function initialDocument() {
-      const listed = await listScenes().catch(() => null)
+    function buildTranslate(ctx) {
+      let bound = null;
+      let active = LITERAL_FALLBACK;
+      let unsubscribe = null;
       try {
-        const next = await loadScene(initialSlug)
-        return { next, revision: listed?.revision ?? 0 }
-      } catch (error) {
-        if (error.code !== 'no-scene' || !listed || listed.items.some((item) => item.slug === initialSlug)) throw error
-        return { next: emptyDocument(initialSlug), revision: listed.revision }
-      }
-    }
-
-    useEffect(() => {
-      let stopped = false
-      state.disposed = false
-      initialDocument().then(({ next, revision }) => {
-        if (stopped) return
-        state.revision = revision
-        selectDocument(next)
-      }).catch((error) => {
-        if (!stopped) fail('load.failed', error)
-      })
-      return () => {
-        stopped = true
-        state.disposed = true
-        cancelTimer()
-        if (state.dirty) flush()
-      }
-    }, [])
-
-    useEffect(() => {
-      if (body === null || sessionId === undefined) return
-      postJson('/active', { session: sessionId, slug: body.slug, name: body.slug }).catch(() => {})
-    }, [body?.slug, sessionId])
-
-    async function writeDocument(slug, name, scene, baseVersion) {
-      const written = await postJson('/save', {
-        session: sessionId, slug, name, source: 'editor', baseVersion, scene,
-      })
-      if (written?.ok !== true || typeof written.version !== 'string' || !written.version || !Number.isFinite(written.revision)
-        || (written.slug !== undefined && written.slug !== slug)) {
-        throw new Error('Invalid save response')
-      }
-      return written
-    }
-
-    async function saveOnce() {
-      const api = apiRef.current
-      if (!api || !library) return false
-      try {
-        const elements = api.getSceneElements()
-        const version = versionOf(elements)
-        if (version !== state.saved) {
-          setStatus('saving')
-          const scene = JSON.parse(library.serializeAsJSON(elements, api.getAppState(), api.getFiles(), 'local'))
-          const written = await writeDocument(state.slug, state.slug, scene, state.baseVersion)
-          state.saved = version
-          state.baseVersion = written.version
-          state.revision = written.revision
-          if (!state.disposed) refreshList()
-        }
-        // A stroke (including undo) may have arrived during the request.
-        state.dirty = versionOf(api.getSceneElements()) !== state.saved
-        setStatus(state.dirty ? 'dirty' : 'saved')
-        setProblem('')
-        return true
-      } catch (error) {
-        if (error.code === 'conflict') pauseForConflict()
-        fail('save.failed', error)
-        return false
-      }
-    }
-
-    // Every caller awaits the same write. Drain subsequent edits before a
-    // navigation can replace the API or change the target slug.
-    async function flush() {
-      cancelTimer()
-      while (state.dirty || state.saving) {
-        if (state.conflict) return false
-        state.saving ??= saveOnce().finally(() => { state.saving = null })
-        if (!await state.saving) return false
-        cancelTimer()
-      }
-      return true
-    }
-
-    function onChange(elements) {
-      if (state.applying || state.disposed || state.deleting || state.afterDelete) return
-      if (body && body.slug !== state.slug) return
-      const version = versionOf(apiRef.current?.getSceneElements() ?? elements)
-      if (version === state.observed) return
-      state.observed = version
-      state.generation++
-      state.dirty = true
-      if (state.conflict) return
-      setStatus('dirty')
-      cancelTimer()
-      state.timer = setTimeout(flush, 700)
-    }
-
-    // Serialize toolbar actions. The canvas is inert while an action runs.
-    // A late change from the editor must still invalidate a pending load.
-    async function transition(action, kind = 'load') {
-      const reload = kind === 'reload'
-      if (state.busy || state.disposed || (!state.ready && !reload)) return false
-      state.busy = true
-      state.generation++
-      setBusy(true)
-      try {
-        if (!reload && !await flush()) return false
-        if (reload && state.saving && !await state.saving) return false
-        if (state.disposed) return false
-        const generation = state.generation
-        const next = await action()
-        if (state.disposed || generation !== state.generation) return false
-        selectDocument(next, reload && !state.afterDelete && next.slug === state.slug)
-        return true
-      } catch (error) {
-        if (error.code === 'conflict' && kind === 'delete') pauseForConflict()
-        const key = kind === 'delete' && !state.afterDelete ? 'delete.failed'
-          : kind === 'create' ? 'save.failed' : 'load.failed'
-        fail(key, error)
-        return false
-      } finally {
-        state.busy = false
-        setBusy(false)
-      }
-    }
-
-    function switchTo(next) {
-      if (next === state.slug) return
-      return transition(() => loadScene(next))
-    }
-
-    function createScene(draft) {
-      const name = draft.trim()
-      if (!name) return false
-      return transition(async () => {
-        const slug = slugify(name, 'diagram')
-        const written = await writeDocument(slug, name, {
-          type: 'excalidraw', version: 2, source: 'dsh-excalidraw', elements: [], appState: {}, files: {},
-        }, 'missing')
-        refreshList()
-        return { ...emptyDocument(written.slug ?? slug), baseVersion: written.version }
-      }, 'create')
-    }
-
-    async function remainingDocument() {
-      const { items } = await listScenes()
-      return items.length ? loadScene(items[0].slug) : emptyDocument('architecture')
-    }
-
-    function removeScene() {
-      return transition(async () => {
-        state.deleting = true
-        try {
-          const removed = await postJson('/delete', { session: sessionId, slug: state.slug, baseVersion: state.baseVersion })
-          if (removed?.ok !== true) throw new Error('Invalid delete response')
-        } finally {
-          state.deleting = false
-        }
-        // Once deleted, a failed list/read must never re-enable the old API.
-        state.afterDelete = true
-        state.ready = false
-        cancelTimer()
-        state.dirty = false
-        apiRef.current = null
-        setBody(null)
-        return remainingDocument()
-      }, 'delete')
-    }
-
-    function onReload() {
-      return transition(async () => {
-        if (state.afterDelete) return remainingDocument()
-        if (!state.ready) return (await initialDocument()).next
-        try {
-          return await loadScene(state.slug)
-        } catch (error) {
-          if (error.code === 'no-scene' && state.conflict) return remainingDocument()
-          throw error
-        }
-      }, 'reload')
-    }
-
-    useEffect(() => {
-      let stopped = false
-      let interval = 1500
-      let timer
-      async function tick() {
-        const generation = state.generation
-        const stale = () => stopped || generation !== state.generation || state.busy || !state.ready
-        try {
-          if (stale() || state.conflict || (typeof document !== 'undefined' && document.visibilityState !== 'visible')) return
-          const snapshot = await getJson('/rev', { session: sessionId })
-          if (snapshot.pollMs > 0) interval = snapshot.pollMs
-          const revision = snapshot.revision
-          if (stale() || !Number.isFinite(revision) || revision === state.revision || state.dirty || state.saving) return
-          let next
+        ctx.inject(["locale"], (lctx) => {
+          const service = lctx.locale;
+          if (service === void 0)
+            return;
           try {
-            next = await loadScene(state.slug)
+            service.register(LOCALE_NS, DICT2);
           } catch (error) {
-            if (error.code !== 'no-scene' || state.baseVersion !== 'missing') throw error
+            if (ctx.logger !== void 0)
+              ctx.logger.warn?.(`dsh-excalidraw: locale register failed: ${String(error)}`);
           }
-          if (stale() || state.dirty || state.saving) return
-          if (next && next.baseVersion !== state.baseVersion) selectDocument(next, true)
-          else if (state.pollFailed) {
-            state.pollFailed = false
-            setProblem('')
-            setStatus('saved')
-          }
-          state.revision = revision
-          refreshList()
-        } catch (error) {
-          if (!stale() && !state.dirty) {
-            state.pollFailed = true
-            if (error.code === 'no-scene') pauseForConflict()
-            fail('load.failed', error)
-          }
-        } finally {
-          if (!stopped) timer = setTimeout(tick, interval)
-        }
-      }
-      timer = setTimeout(tick, interval)
-      return () => {
-        stopped = true
-        clearTimeout(timer)
-      }
-    }, [])
-
-    return {
-      apiRef, body, slug: body?.slug ?? initialSlug, scenes, status, problem, conflict, busy,
-      onChange, switchTo, createScene, removeScene, onReload,
-    }
-  }
-}
-    // Inlined src/editor/plugin.mjs
-/**
- * The right-sidebar Excalidraw tab: registration, persistence and the React
- * surface that hosts the editor.
- *
- * The build inlines the editor modules into the client bundle. Excalidraw
- * itself is loaded on first render, keeping registration usable without a DOM.
- */
-
-
-
-/** Tab type identity: unique across every sidebar-right registration. */
-const EDITOR_TAB_ID = 'dsh-excalidraw/editor'
-/** The user-visible tab kind (what `ctx.sidebarRight.openTab` names). */
-const EDITOR_KIND = 'excalidraw'
-/** Locale namespace for the editor copy. */
-const EDITOR_NS = 'dshExcalidrawEditor'
-/** Where the host serves the editor's own fonts. */
-const EDITOR_ASSET_BASE = '/excalidraw/editor-assets/'
-
-/**
- * The editor languages offered in the tab toolbar.
- *
- * `auto` follows DSH's own UI language; every other entry is an Excalidraw
- * language code. Excalidraw ships 55 locale files inside the bundle, so adding
- * a language is one line here (plus a `DICT` entry when the toolbar copy should
- * follow it).
- */
-const EDITOR_LANGUAGES = Object.freeze([
-  { id: 'auto', key: 'lang.auto', shortKey: 'lang.auto.short' },
-  { id: 'zh-CN', label: '简体中文', short: '中文' },
-  { id: 'en', label: 'English', short: 'EN' },
-])
-
-/** localStorage key holding the user's choice (per device, not per workspace). */
-const LANGUAGE_STORAGE_KEY = 'dsh.excalidraw.editor-language'
-
-/** Prefix families `auto` maps from a DSH locale id to an Excalidraw code. */
-const LOCALE_FAMILIES = Object.freeze([
-  ['zh-TW', ['zh-tw', 'zh-hk', 'zh-hant']],
-  ['zh-CN', ['zh']],
-  ['ja-JP', ['ja']],
-  ['ko-KR', ['ko']],
-  ['de-DE', ['de']],
-  ['fr-FR', ['fr']],
-  ['es-ES', ['es']],
-  ['ru-RU', ['ru']],
-  ['pt-BR', ['pt']],
-  ['it-IT', ['it']],
-  ['nl-NL', ['nl']],
-  ['pl-PL', ['pl']],
-  ['tr-TR', ['tr']],
-  ['vi-VN', ['vi']],
-  ['th-TH', ['th']],
-])
-
-/** The Excalidraw language code for a stored choice and the DSH locale id. */
-function resolveLanguage(choice, dshLocale) {
-  const picked = typeof choice === 'string' ? choice.trim() : ''
-  if (picked !== '' && picked !== 'auto') return picked
-  const id = String(dshLocale ?? '').toLowerCase()
-  for (const [code, prefixes] of LOCALE_FAMILIES) {
-    if (prefixes.some((prefix) => id.startsWith(prefix))) return code
-  }
-  return 'en'
-}
-
-/** The toolbar dictionary for one Excalidraw language code. */
-function dictFor(language) {
-  const id = String(language ?? '').toLowerCase()
-  if (id.startsWith('zh')) return DICT.zh
-  return DICT.en
-}
-
-/** The locale id out of whatever shape the locale service publishes. */
-function pickLocaleId(snapshot) {
-  if (snapshot === null || typeof snapshot !== 'object') return undefined
-  for (const key of ['id', 'locale', 'language', 'code']) {
-    const value = snapshot[key]
-    if (typeof value === 'string' && value !== '') return value
-  }
-  return undefined
-}
-
-function readLanguageChoice() {
-  try {
-    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
-    if (typeof stored === 'string' && stored !== '') return stored
-  } catch {
-    /* private mode or no storage */
-  }
-  return 'auto'
-}
-
-function writeLanguageChoice(id) {
-  try {
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, id)
-  } catch {
-    /* private mode or no storage */
-  }
-}
-
-/** localStorage key holding the canvas background preset (per device). */
-const BACKGROUND_STORAGE_KEY = 'dsh.excalidraw.editor-background'
-
-/**
- * The canvas backgrounds offered in the tab toolbar.
- *
- * A dark DSH theme makes every Excalidraw canvas dark, which is wrong for
- * diagrams meant to be read or exported on white. `auto` keeps the theme
- * behaviour; every other entry is an explicit colour, with a light half and a
- * dark half so both are one click away.
- */
-const BACKGROUND_PRESETS = Object.freeze([
-  { id: 'auto', key: 'bg.auto' },
-  { id: 'white', key: 'bg.white', color: '#ffffff' },
-  { id: 'paper', key: 'bg.paper', color: '#f7f4ed' },
-  { id: 'mist', key: 'bg.mist', color: '#eef2f7' },
-  { id: 'sage', key: 'bg.sage', color: '#eef4ec' },
-  { id: 'black', key: 'bg.black', color: '#000000' },
-  { id: 'ink', key: 'bg.ink', color: '#111417' },
-  { id: 'slate', key: 'bg.slate', color: '#1e2430' },
-  { id: 'navy', key: 'bg.navy', color: '#0d1a2b' },
-])
-
-/** The preset for a stored id, falling back to `auto`. */
-function presetById(id) {
-  const wanted = typeof id === 'string' ? id : ''
-  return BACKGROUND_PRESETS.find((preset) => preset.id === wanted) ?? BACKGROUND_PRESETS[0]
-}
-
-/**
- * The canvas colour a preset choice means.
- *
- * An explicit preset wins; `auto` keeps the colour the scene already stores
- * (the editor saved it with the document) and otherwise follows the theme, with
- * the same two defaults Excalidraw uses on its own.
- */
-function backgroundFor(choice, dark, storedColor) {
-  const preset = presetById(choice)
-  if (preset.color !== undefined) return preset.color
-  if (typeof storedColor === 'string' && storedColor.trim() !== '') return storedColor
-  return dark === true ? '#121212' : '#ffffff'
-}
-
-function readBackgroundChoice() {
-  try {
-    const stored = localStorage.getItem(BACKGROUND_STORAGE_KEY)
-    if (typeof stored === 'string' && presetById(stored).id === stored) return stored
-  } catch {
-    /* private mode or no storage */
-  }
-  return 'auto'
-}
-
-function writeBackgroundChoice(id) {
-  try {
-    localStorage.setItem(BACKGROUND_STORAGE_KEY, id)
-  } catch {
-    /* private mode or no storage */
-  }
-}
-
-const DICT = {
-  en: {
-    'tab.title': 'Excalidraw',
-    'tab.guide': 'Draw or edit the diagram here',
-    loading: 'Loading scene…',
-    retry: 'Retry',
-    empty: 'No scene yet.',
-    'new': 'New',
-    'new.name': 'Scene name',
-    create: 'Create',
-    cancel: 'Cancel',
-    delete: 'Delete',
-    'delete.ask': 'Delete this scene?',
-    'delete.failed': 'Could not delete the scene',
-    saving: 'Saving…',
-    saved: 'Saved',
-    dirty: 'Unsaved changes',
-    failed: 'Save failed',
-    'reload.banner': 'This scene changed on disk. Reloading discards unsaved changes.',
-    'reload.action': 'Load the new version',
-    'load.failed': 'Could not load the scene',
-    'save.failed': 'Could not save the scene',
-    'scene.label': 'Scene',
-    'editor.unavailable': 'The Excalidraw editor could not be loaded.',
-    'lang.label': 'Editor language',
-    'lang.auto': 'Automatic',
-    'lang.auto.short': 'Auto',
-    'bg.label': 'Canvas background',
-    'bg.auto': 'Follow theme',
-    'bg.white': 'White',
-    'bg.paper': 'Paper',
-    'bg.mist': 'Mist',
-    'bg.sage': 'Sage',
-    'bg.black': 'Black',
-    'bg.ink': 'Ink',
-    'bg.slate': 'Slate',
-    'bg.navy': 'Navy',
-    'readable.label': 'DSH readable',
-    'readable.hint': 'Tell the agent about this canvas in its system prompt. Off: the plugin injects no prompt section at all.',
-  },
-  zh: {
-    'tab.title': 'Excalidraw',
-    'tab.guide': '在这里直接画图或修改图',
-    loading: '正在载入场景…',
-    retry: '重试',
-    empty: '还没有场景。',
-    'new': '新建',
-    'new.name': '场景名称',
-    create: '创建',
-    cancel: '取消',
-    delete: '删除',
-    'delete.ask': '删除这个场景？',
-    'delete.failed': '无法删除场景',
-    saving: '保存中…',
-    saved: '已保存',
-    dirty: '有未保存的修改',
-    failed: '保存失败',
-    'reload.banner': '磁盘上的场景已更改。重新载入会丢弃未保存的修改。',
-    'reload.action': '载入新版本',
-    'load.failed': '无法载入场景',
-    'save.failed': '无法保存场景',
-    'scene.label': '场景',
-    'editor.unavailable': 'Excalidraw 编辑器加载失败。',
-    'lang.label': '编辑器语言',
-    'lang.auto': '跟随 DSH',
-    'lang.auto.short': '自动',
-    'bg.label': '画布背景',
-    'bg.auto': '跟随主题',
-    'bg.white': '白色',
-    'bg.paper': '纸张',
-    'bg.mist': '雾蓝',
-    'bg.sage': '浅绿',
-    'bg.black': '纯黑',
-    'bg.ink': '墨黑',
-    'bg.slate': '石板',
-    'bg.navy': '深海',
-    'readable.label': 'DSH可读',
-    'readable.hint': '让智能体的系统提示词知道这块画布的存在。关闭后插件不再注入任何提示词段落。',
-  },
-}
-
-/** App state keys worth restoring; everything else is rebuilt by the editor. */
-const APP_STATE_KEYS = [
-  'viewBackgroundColor',
-  'gridSize',
-  'gridStep',
-  'gridModeEnabled',
-  'currentItemStrokeColor',
-  'currentItemBackgroundColor',
-  'currentItemFillStyle',
-  'currentItemStrokeWidth',
-  'currentItemStrokeStyle',
-  'currentItemRoughness',
-  'currentItemOpacity',
-  'currentItemFontFamily',
-  'currentItemFontSize',
-  'currentItemTextAlign',
-  'currentItemStrokeSharpness',
-  'currentItemArrowType',
-  'scrollX',
-  'scrollY',
-  'zoom',
-]
-
-function initialAppState(appState) {
-  const picked = {}
-  if (appState !== null && typeof appState === 'object') {
-    for (const key of APP_STATE_KEYS) {
-      if (appState[key] !== undefined) picked[key] = appState[key]
-    }
-  }
-  return picked
-}
-
-/** Read the slug an `openTab` call carried in its navigation params, if any. */
-function slugOfTab(tab) {
-  try {
-    const navigation = typeof tab?.navigation?.getSnapshot === 'function'
-      ? tab.navigation.getSnapshot()
-      : tab?.navigation
-    const value = navigation?.params?.slug
-    return typeof value === 'string' && value !== '' ? value : undefined
-  } catch {
-    return undefined
-  }
-}
-
-/** Best-effort light/dark detection from the theme snapshot, then the document. */
-function isDarkTheme(snapshot) {
-  const named = String(snapshot?.theme ?? snapshot?.id ?? snapshot?.mode ?? snapshot?.resolved ?? '').toLowerCase()
-  if (named.includes('dark')) return true
-  if (named.includes('light')) return false
-  if (typeof document === 'undefined') return false
-  try {
-    const scheme = String(globalThis.getComputedStyle?.(document.documentElement)?.colorScheme ?? '').toLowerCase()
-    if (scheme.includes('dark')) return true
-    if (scheme.includes('light')) return false
-  } catch {
-    /* fall through */
-  }
-  return false
-}
-
-function styleElement(css) {
-  if (typeof document === 'undefined' || typeof css !== 'string' || css === '') return () => {}
-  const previous = document.querySelector('style[data-plugin="dsh-excalidraw"][data-plugin-css="editor"]')
-  if (previous !== null && previous.textContent === css) return () => {}
-  const element = document.createElement('style')
-  element.dataset.plugin = 'dsh-excalidraw'
-  element.dataset.pluginCss = 'editor'
-  element.textContent = css
-  document.head.appendChild(element)
-  return () => {
-    element.remove()
-  }
-}
-
-/**
- * Build the editor plugin object.
- *
- * @param {object} React - DSH's React, from the browser module table.
- * @param {{css?: string, base?: string, load?: () => {Excalidraw: Function, serializeAsJSON: Function}}} [options]
- * @returns {{apply: Function}}
- */
-function createEditorPlugin(React, options = {}) {
-  const transport = createEditorApi(options.base)
-  const { getJson, postJson, sendReport } = transport
-  const useEditorScene = createUseEditorScene(React, transport)
-  const css = typeof options.css === 'string' ? options.css : ''
-  const load = typeof options.load === 'function' ? options.load : () => { throw new Error('no editor loader') }
-  const h = React.createElement
-  const { useEffect, useMemo, useState } = React
-
-  /**
-   * Keeps an editor crash inside this tab: a slot entry that throws blanks the
-   * whole pane, which reads as "the tab does not open".
-   */
-  class EditorBoundary extends React.Component {
-    constructor(props) {
-      super(props)
-      this.state = { error: null }
-    }
-
-    static getDerivedStateFromError(error) {
-      return { error }
-    }
-
-    componentDidCatch(error) {
-      try {
-        console.error('[dsh-excalidraw] the Excalidraw editor crashed while rendering', error)
-      } catch {
-        /* logging must not throw */
-      }
-      try {
-        this.props.onError?.(error)
-      } catch {
-        /* reporting must not throw */
-      }
-    }
-
-    render() {
-      if (this.state.error !== null) {
-        const detail = this.state.error instanceof Error ? this.state.error.message : String(this.state.error)
-        return h('div', { className: 'dsh-exc-hint' }, `${this.props.label}: ${detail}`)
-      }
-      return this.props.children
-    }
-  }
-
-  /** A 14px trash glyph for the scene toolbar. */
-  function trashIcon() {
-    return h('svg', {
-      viewBox: '0 0 16 16',
-      width: 14,
-      height: 14,
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth: 1.4,
-      strokeLinecap: 'round',
-      strokeLinejoin: 'round',
-      'aria-hidden': 'true',
-      focusable: 'false',
-    },
-    h('path', { d: 'M2.5 4.5h11' }),
-    h('path', { d: 'M6 4.5V3.2h4v1.3' }),
-    h('path', { d: 'M3.8 4.5l.7 8.1h7l.7-8.1' }),
-    h('path', { d: 'M6.5 7v3.6M9.5 7v3.6' }))
-  }
-
-  /** A 10px chevron for the compact selects. */
-  function chevronIcon() {
-    return h('svg', {
-      viewBox: '0 0 10 10',
-      width: 10,
-      height: 10,
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth: 1.3,
-      strokeLinecap: 'round',
-      strokeLinejoin: 'round',
-      'aria-hidden': 'true',
-      focusable: 'false',
-    }, h('path', { d: 'M2.2 3.8 5 6.6l2.8-2.8' }))
-  }
-
-  /** A 14px plus glyph for the new-scene action. */
-  function plusIcon() {
-    return h('svg', {
-      viewBox: '0 0 16 16',
-      width: 14,
-      height: 14,
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth: 1.5,
-      strokeLinecap: 'round',
-      'aria-hidden': 'true',
-      focusable: 'false',
-    }, h('path', { d: 'M8 3v10M3 8h10' }))
-  }
-
-  // Never reuse an editor API or a pending save across conversations.
-  function SessionEditor(props) {
-    return h(EditorBody, { ...props, key: props.sessionId })
-  }
-
-  function EditorBody(props) {
-    useEffect(() => styleElement(css), [])
-    const sessionId = props.sessionId
-    const report = (stage, detail) => sendReport(stage, detail, sessionId)
-    useEffect(() => {
-      report('mounted', { library: loaded.api !== null, theme: dark ? 'dark' : 'light' })
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
-    const theme = typeof props.useTheme === 'function' ? props.useTheme((value) => value) : undefined
-    const dark = isDarkTheme(theme)
-    // The injected locale hook publishes whatever shape the locale service uses;
-    // `document.documentElement.lang` covers a host that does not inject it.
-    const localeSnapshot = typeof props.useLocale === 'function' ? props.useLocale((value) => value) : undefined
-    const [language, setLanguage] = useState(readLanguageChoice)
-    const [background, setBackground] = useState(readBackgroundChoice)
-    // Whether the plugin injects its system-prompt section. The host owns the
-    // value (and persists it); this is a mirror refreshed on mount. Off until
-    // the host says otherwise, so a failed read never opts a user in silently.
-    const [readable, setReadable] = useState(false)
-    useEffect(() => {
-      let live = true
-      getJson('/prompt')
-        .then((value) => {
-          if (live === true && typeof value?.enabled === 'boolean') setReadable(value.enabled)
-        })
-        .catch(() => {
-          /* an older host has no switch: keep the default */
-        })
-      return () => {
-        live = false
-      }
-    }, [])
-    const dshLocale = pickLocaleId(localeSnapshot)
-      ?? (typeof document !== 'undefined' ? document.documentElement?.lang : undefined)
-    const editorLanguage = resolveLanguage(language, dshLocale)
-    const t = (key) => {
-      if (language !== 'auto' || typeof props.t !== 'function') {
-        const dict = dictFor(editorLanguage)
-        const local = dict[key]
-        if (typeof local === 'string') return local
-      }
-      return typeof props.t === 'function' ? props.t(key) : key
-    }
-    const tab = typeof props.useTabInfo === 'function' ? props.useTabInfo().tab : undefined
-    const initialSlug = useMemo(() => slugOfTab(tab) ?? 'architecture', [])
-    const loaded = useMemo(() => {
-      try {
-        return { api: load(), error: null }
-      } catch (error) {
-        // Never blank the slot: report the reason in the panel and in the
-        // console, because this is the one failure a user cannot work around.
-        try {
-          console.error('[dsh-excalidraw] the Excalidraw bundle failed to initialise', error)
-        } catch {
-          /* logging must not throw */
-        }
-        return { api: null, error }
-      }
-    }, [])
-    const library = loaded.api
-
-    const [creating, setCreating] = useState(false)
-    const [confirmingDelete, setConfirmingDelete] = useState(false)
-    const [draft, setDraft] = useState('')
-
-    const {
-      apiRef, body, slug, scenes, status, problem, conflict, busy,
-      onChange, switchTo, createScene: create, removeScene: remove, onReload,
-    } = useEditorScene({ initialSlug, sessionId, library, t })
-
-    async function createScene() {
-      if (await create(draft)) {
-        setCreating(false)
-        setDraft('')
-      }
-    }
-
-    function removeScene() {
-      setConfirmingDelete(false)
-      return remove()
-    }
-
-    const options = scenes.map((entry) => h('option', { key: entry.slug, value: entry.slug }, entry.name ?? entry.slug))
-    if (!scenes.some((entry) => entry.slug === slug)) options.push(h('option', { key: slug, value: slug }, slug))
-
-    const statusText = status === 'saving'
-      ? t('saving')
-      : status === 'dirty'
-        ? t('dirty')
-        : status === 'failed'
-          ? t('failed')
-          : ''
-
-    const languageOptions = EDITOR_LANGUAGES.map((entry) => h('option', {
-      key: entry.id,
-      value: entry.id,
-      title: typeof entry.label === 'string' ? entry.label : t(entry.key),
-    }, typeof entry.short === 'string' ? entry.short : t(entry.shortKey)))
-
-    // A compact select dressed as a DSH header control: no native chrome, a
-    // chevron from our own sheet, 28px tall, radius from the theme.
-    const field = (className, title, value, onChange, options) => h('span', { className: `dsh-exc-field ${className}`, title },
-      h('select', {
-        className: 'dsh-exc-select',
-        disabled: className === 'dsh-exc-scene' && (busy || !body),
-        value,
-        'aria-label': title,
-        onChange,
-      }, options),
-      h('span', { className: 'dsh-exc-chevron', 'aria-hidden': 'true' }, chevronIcon()),
-    )
-
-    const backgroundOptions = BACKGROUND_PRESETS.filter((preset) => typeof preset.color === 'string')
-
-    // The colour is applied to the live canvas and remembered per device; the
-    // scene keeps it too, because the editor autosaves `viewBackgroundColor`
-    // with the document. `auto` gives the theme behaviour back.
-    const chooseBackground = (next) => {
-      const choice = presetById(next).id
-      const colour = backgroundFor(choice, dark, body?.appState?.viewBackgroundColor)
-      setBackground(choice)
-      writeBackgroundChoice(choice)
-      const api = apiRef.current
-      if (api !== null && typeof api.updateScene === 'function') {
-        try {
-          api.updateScene({ appState: { viewBackgroundColor: colour } })
-        } catch {
-          /* not mounted yet: initialData already carries the colour */
-        }
-      }
-    }
-
-    // Flip the host's prompt section. The host applies it immediately and
-    // persists it in the background; a failed write reverts the switch.
-    const toggleReadable = () => {
-      const next = readable !== true
-      setReadable(next)
-      postJson('/prompt', { enabled: next }).catch(() => setReadable(!next))
-    }
-
-    const bar = confirmingDelete
-      ? h('div', { className: 'dsh-exc-bar dsh-exc-confirm', role: 'alertdialog', 'aria-label': t('delete.ask') },
-          h('span', { className: 'dsh-exc-confirm-text' }, `${t('delete.ask')} “${slug}”`),
-          h('button', { type: 'button', className: 'dsh-exc-text dsh-exc-danger', onClick: removeScene }, t('delete')),
-          h('button', { type: 'button', className: 'dsh-exc-text dsh-exc-quiet', onClick: () => setConfirmingDelete(false) }, t('cancel')),
-        )
-      : h('div', { className: 'dsh-exc-bar' },
-        // New scene first: it is the most reached-for action in the tab.
-        creating
-          ? null
-          : h('button', {
-              type: 'button',
-              className: 'dsh-exc-icon',
-              disabled: busy || !body,
-              onClick: () => setCreating(true),
-              title: t('new'),
-              'aria-label': t('new'),
-            }, plusIcon()),
-        creating
-          ? h('span', { className: 'dsh-exc-create' },
-              h('input', {
-                className: 'dsh-exc-input',
-                value: draft,
-                placeholder: t('new.name'),
-                'aria-label': t('new.name'),
-                autoFocus: true,
-                onChange: (event) => setDraft(event.target.value),
-                onKeyDown: (event) => {
-                  if (event.key === 'Enter') createScene()
-                  if (event.key === 'Escape') { setCreating(false); setDraft('') }
-                },
-              }),
-              h('button', { type: 'button', className: 'dsh-exc-text', disabled: busy, onClick: createScene }, t('create')),
-              h('button', { type: 'button', className: 'dsh-exc-text dsh-exc-quiet', onClick: () => { setCreating(false); setDraft('') } }, t('cancel')),
-            )
-          : field('dsh-exc-scene', t('scene.label'), slug, (event) => { switchTo(event.target.value) }, options),
-        h('span', { className: 'dsh-exc-spacer' }),
-        statusText === ''
-          ? null
-          : h('span', {
-              className: `dsh-exc-status dsh-exc-status-${status}`,
-              role: 'status',
-              'aria-live': 'polite',
-            }, statusText),
-        // "DSH readable": whether the agent's system prompt is told about this
-        // canvas. Sits in the top-right cluster, next to the language chooser.
-        h('label', { className: 'dsh-exc-switch', title: t('readable.hint') },
-          h('input', {
-            type: 'checkbox',
-            className: 'dsh-exc-switch-input',
-            checked: readable,
-            onChange: toggleReadable,
-            role: 'switch',
-            'aria-label': t('readable.label'),
-            'aria-checked': readable === true ? 'true' : 'false',
-            'data-testid': 'dsh-exc-readable',
-          }),
-          h('span', { className: 'dsh-exc-switch-track', 'aria-hidden': 'true' }),
-          h('span', { className: 'dsh-exc-switch-text' }, t('readable.label')),
-        ),
-        field('dsh-exc-lang', t('lang.label'), language, (event) => {
-          const next = event.target.value
-          setLanguage(next)
-          writeLanguageChoice(next)
-        }, languageOptions),
-        h('button', {
-          type: 'button',
-          className: 'dsh-exc-icon dsh-exc-icon-danger',
-          disabled: busy || !body,
-          onClick: () => setConfirmingDelete(true),
-          title: t('delete'),
-          'aria-label': t('delete'),
-        }, trashIcon()),
-      )
-
-    const banner = conflict
-      ? h('div', { className: 'dsh-exc-banner' },
-          h('span', null, t('reload.banner')),
-          h('button', { type: 'button', className: 'dsh-exc-button', disabled: busy, onClick: onReload }, t('reload.action')),
-        )
-      : null
-
-    let canvas
-    if (library === null) {
-      const detail = loaded.error instanceof Error ? loaded.error.message : String(loaded.error ?? '')
-      canvas = h('div', { className: 'dsh-exc-hint' }, `${t('editor.unavailable')}${detail === '' ? '' : ` ${detail}`}`)
-    } else if (body === null) {
-      canvas = h('div', { className: 'dsh-exc-hint' }, problem && !busy
-        ? h('button', { type: 'button', className: 'dsh-exc-button', onClick: onReload }, t('retry'))
-        : t('loading'))
-    } else {
-      // Excalidraw swaps its main menu for host children (the menu tunnel). We
-      // render the standard items and replace the fixed canvas-background
-      // swatches with our presets: the built-in five are light colours that the
-      // dark theme's `--theme-filter` inverts into five dark squares, and none
-      // of them is a dark background.
-      const menu = typeof library.MainMenu === 'function' ? h(library.MainMenu, null,
-        h(library.MainMenu.DefaultItems.Export),
-        h(library.MainMenu.DefaultItems.SaveAsImage),
-        h(library.MainMenu.DefaultItems.SearchMenu),
-        h(library.MainMenu.DefaultItems.Help),
-        h(library.MainMenu.DefaultItems.ClearCanvas),
-        h(library.MainMenu.Separator),
-        h(library.MainMenu.Group, { title: 'Excalidraw links' }, h(library.MainMenu.DefaultItems.Socials)),
-        h(library.MainMenu.Separator),
-        h('div', { className: 'dsh-exc-bgmenu' },
-          h('div', { className: 'dsh-exc-bgmenu-label' }, t('bg.label')),
-          h('div', { className: 'dsh-exc-swatches', role: 'group', 'aria-label': t('bg.label') },
-            h('button', {
-              type: 'button',
-              key: 'auto',
-              className: `dsh-exc-swatch dsh-exc-swatch-auto${background === 'auto' ? ' is-active' : ''}`,
-              title: t('bg.auto'),
-              'aria-label': t('bg.auto'),
-              'data-testid': 'dsh-exc-swatch-auto',
-              onClick: () => chooseBackground('auto'),
-            }),
-            backgroundOptions.map((preset) => h('button', {
-              type: 'button',
-              key: preset.id,
-              className: `dsh-exc-swatch${background === preset.id ? ' is-active' : ''}`,
-              title: `${t(preset.key)} · ${preset.color}`,
-              'aria-label': t(preset.key),
-              'data-testid': `dsh-exc-swatch-${preset.id}`,
-              style: { backgroundColor: preset.color },
-              onClick: () => chooseBackground(preset.id),
-            })),
-          ),
-        ),
-      ) : null
-      canvas = h('div', { className: 'dsh-exc-canvas', inert: busy },
-        h(EditorBoundary, { label: t('editor.unavailable'), onError: (error) => report('render-error', String(error?.message ?? error)) },
-          h(library.Excalidraw, {
-            key: body.slug,
-            initialData: {
-              elements: body.elements,
-              appState: {
-                ...initialAppState(body.appState),
-                // The chosen preset wins; `auto` keeps the scene's own colour or
-                // the theme default, so opening a saved scene looks as it was.
-                viewBackgroundColor: backgroundFor(background, dark, body.appState?.viewBackgroundColor),
-              },
-              files: body.files,
-              scrollToContent: true,
-            },
-            theme: dark ? 'dark' : 'light',
-            // Excalidraw re-reads this prop on update (componentDidUpdate →
-            // updateLanguage), so switching the toolbar choice re-labels the
-            // canvas in place without remounting the scene.
-            langCode: editorLanguage,
-            excalidrawAPI: (api) => { apiRef.current = api },
-            onChange,
-            UIOptions: {
-              canvasActions: {
-                loadScene: false,
-                saveToActiveFile: false,
-                export: { saveFileToDisk: true },
-                saveAsImage: true,
-                clearCanvas: true,
-                // The default picker is replaced by ours in the menu tunnel.
-                changeViewBackgroundColor: false,
-              },
-            },
-          }, menu),
-        ),
-      )
-    }
-
-    return h('div', {
-      className: 'dsh-exc-root',
-      // Tells the browser to draw native widgets (notably the open <select>
-      // popup and its scrollbar) in the app's colour scheme.
-      'data-app-theme': dark ? 'dark' : 'light',
-    },
-      bar,
-      problem === '' ? null : h('div', { className: 'dsh-exc-problem', role: 'alert' }, problem),
-      banner,
-      canvas,
-    )
-  }
-
-  return {
-    /** Test seam: pure language and background helpers, exercised from Node. */
-    __test: {
-      EDITOR_LANGUAGES,
-      LANGUAGE_STORAGE_KEY,
-      BACKGROUND_PRESETS,
-      BACKGROUND_STORAGE_KEY,
-      backgroundFor,
-      presetById,
-      resolveLanguage,
-      dictFor,
-    },
-    apply(ctx) {
-      // The editor resolves its relative font URLs against this base.
-      try {
-        window.EXCALIDRAW_ASSET_PATH = EDITOR_ASSET_BASE
-      } catch {
-        /* no window: nothing to configure */
-      }
-      // The exported plugin names these services in `inject`, so they are ready
-      // here; reading them through `get` keeps this half inert (rather than
-      // throwing) in a host that mounts the plugin without declaring them.
-      const read = (name) => (typeof ctx.get === 'function' ? ctx.get(name) : ctx[name])
-      const slots = read('slots')
-      const locale = read('locale')
-      const tabTypes = read('sidebarRightTabs')
-      const status = {
-        slots: typeof slots?.register === 'function' && typeof slots?.inject === 'function',
-        locale: typeof locale?.register === 'function' && typeof locale?.bind === 'function',
-        tabTypes: typeof tabTypes?.register === 'function',
-      }
-      sendReport('apply', status)
-      if (!status.slots || !status.locale || !status.tabTypes) {
-        sendReport('register-skip', status)
-        return
-      }
-      const fail = (step, error) => {
-        sendReport('register-error', `${step}: ${error?.stack ?? error}`)
-        try {
-          console.error(`[dsh-excalidraw] ${step} registration failed`, error)
-        } catch {
-          /* logging must not throw */
-        }
-      }
-      const dicts = {}
-      for (const [code, entries] of Object.entries(DICT)) dicts[code] = entries
-      try {
-        ctx.effect(() => locale.register(EDITOR_NS, dicts), 'dsh-excalidraw: editor dictionaries')
-        status.localeRegistered = true
-      } catch (error) {
-        fail('locale', error)
-      }
-      const t = locale.bind(EDITOR_NS)
-      const themeService = read('theme')
-      const themeFace = {
-        getSnapshot: () => {
+          const snapshot = service.getSnapshot?.();
+          if (snapshot?.language !== void 0)
+            active = DICT2[snapshot.language] ?? LITERAL_FALLBACK;
           try {
-            return themeService?.getTheme?.()
+            const stop = service.subscribe?.((snap) => {
+              active = DICT2[snap?.language] ?? LITERAL_FALLBACK;
+            });
+            if (typeof stop === "function")
+              unsubscribe = stop;
           } catch {
-            return undefined
           }
-        },
-        subscribe: (listener) => {
-          try {
-            return ctx.on?.('theme/change', listener) ?? (() => {})
-          } catch {
-            return () => {}
-          }
-        },
-      }
-      // The editor language choice ("自动") follows DSH's own UI language.
-      const localeFace = {
-        getSnapshot: () => {
-          try {
-            return locale.getSnapshot?.()
-          } catch {
-            return undefined
-          }
-        },
-        subscribe: (listener) => {
-          try {
-            return locale.subscribe?.(listener) ?? (() => {})
-          } catch {
-            return () => {}
-          }
-        },
-      }
-      // Body and title first, so the tab type never points at a missing cell.
-      try {
-        ctx.effect(() => slots.inject('sidebar.right.pane.tab', () => slots.register({
-          name: 'sidebar.right.pane.tab',
-          key: EDITOR_TAB_ID,
-          locale: EDITOR_NS,
-          inject: (sessionId) => ({ sessionId, hooks: { theme: themeFace, locale: localeFace } }),
-        }, SessionEditor)), 'dsh-excalidraw: editor tab body')
-        status.body = true
-      } catch (error) {
-        fail('tab body', error)
-      }
-      try {
-        ctx.effect(() => slots.inject('sidebar.right.pane.tab.title', () => slots.register({
-          name: 'sidebar.right.pane.tab.title',
-          key: EDITOR_TAB_ID,
-          locale: EDITOR_NS,
-        }, (props) => {
-          const info = typeof props.useTabInfo === 'function' ? props.useTabInfo() : undefined
-          const label = info?.tab?.title ?? t('tab.title')
-          return h('span', { className: 'dsh-exc-title' }, label)
-        })), 'dsh-excalidraw: editor tab title')
-        status.title = true
-      } catch (error) {
-        fail('tab title', error)
-      }
-      try {
-        ctx.effect(() => tabTypes.register({
-          id: EDITOR_TAB_ID,
-          kind: EDITOR_KIND,
-          keepMounted: true,
-          title: () => t('tab.title'),
-          guide: [{
-            id: 'board',
-            order: 30,
-            title: () => t('tab.title'),
-            description: () => t('tab.guide'),
-          }],
-        }), 'dsh-excalidraw: editor tab type')
-        status.type = true
-      } catch (error) {
-        fail('tab type', error)
-      }
-      sendReport('registered', status)
-    },
-  }
-}
-
-    // ── inlined src/client.mjs ────────────────────────────────────────
-/**
- * dsh-excalidraw — client half.
- *
- * A lazy client module for DSH's module loader: `scripts/build-client.mjs`
- * inlines `src/renderer.mjs` and wraps this factory into `client.js`, which
- * registers the "Excalidraw" sidebar tab and a `.excalidraw` file viewer through
- * `ctx.betterSidebar`.
- *
- * This file is authored as an ESM factory with no imports: the build strips the
- * `export` keyword and calls `createPlugin(React)` inside the loader factory, so
- * the renderer functions (`renderScene`, `sceneBounds`) and the shipped font list
- * (`FONTS`) are free variables supplied by the inlined modules.
- *
- * See docs/CONTRACT.md §5 for the normative behaviour.
- */
-
-function createPlugin(React) {
-  const h = React.createElement;
-  const { useState, useEffect, useMemo, useRef, useCallback } = React;
-
-  const API_BASE = 'excalidraw/api';
-  const TAB_TYPE = 'excalidraw';
-  const LOCALE_NS = 'excalidraw';
-  const POLL_FLOOR = 500;
-  const POLL_CEIL = 10000;
-  const REQUEST_TIMEOUT = 10000;
-  const FOCUS_POLL = 6000;
-  const DEFAULT_POLL_MS = 1500;
-  const MAX_PNG_DIMENSION = 2048;
-  const MIN_SCALE = 0.001;
-  const MIN_PNG_SCALE = 0.0005;
-  const MAX_SCALE = 8;
-
-  /* ------------------------------------------------------------------ */
-  /* copy                                                                */
-  /* ------------------------------------------------------------------ */
-
-  const DICT = {
-    en: {
-      title: 'Excalidraw',
-      description: 'Live Excalidraw scene of this workspace',
-      refresh: 'Refresh',
-      refreshTitle: 'Pull the newest scene from Excalidraw+',
-      empty: 'No scene yet. Ask the agent to refresh from Excalidraw+ or import a local scene.',
-      loading: 'Loading scene…',
-      error: 'Could not load the scene',
-      updated: 'Updated',
-      elements: 'elements',
-      noScene: 'No scene yet',
-      readonly: 'Read-only',
-      exportSvg: 'SVG',
-      exportPng: 'PNG',
-      exportSvgTitle: 'Download the scene as SVG',
-      exportPngTitle: 'Download the scene as PNG (up to 2x, capped at 2048 px)',
-      exportFailed: 'Export failed',
-      follow: 'Follow',
-      emptyHint: 'Ask the agent to refresh or import a scene first',
-      canvasHint: 'Drag to pan · ⌘/Ctrl + wheel or pinch to zoom · Shift-drag to select',
-      selected: 'selected',
-      zoomIn: 'Zoom in',
-      zoomOut: 'Zoom out',
-      resetZoom: 'Reset zoom to 100%',
-      fitToScreen: 'Fit to screen',
-    },
-    zh: {
-      title: 'Excalidraw 图',
-      description: '当前工作区的实时 Excalidraw 场景',
-      refresh: '刷新',
-      refreshTitle: '从 Excalidraw+ 拉取最新场景',
-      empty: '还没有场景。让 agent 从 Excalidraw+ 刷新，或导入本地场景。',
-      loading: '正在加载场景…',
-      error: '场景加载失败',
-      updated: '更新于',
-      elements: '个元素',
-      noScene: '暂无场景',
-      readonly: '只读',
-      exportSvg: 'SVG',
-      exportPng: 'PNG',
-      exportSvgTitle: '把当前场景下载为 SVG',
-      exportPngTitle: '把当前场景下载为 PNG（最多 2 倍，长边上限 2048 px）',
-      exportFailed: '导出失败',
-      follow: '跟随最新',
-      emptyHint: '先让 agent 刷新或导入一次场景',
-      canvasHint: '拖动平移 · ⌘/Ctrl + 滚轮或双指缩放 · Shift + 拖动框选',
-      selected: '已选中',
-      zoomIn: '放大',
-      zoomOut: '缩小',
-      resetZoom: '重置为 100%',
-      fitToScreen: '适应窗口',
-    },
-  };
-
-  const LITERAL_FALLBACK = DICT.en;
-
-  const translateCache = new WeakMap();
-  // The plugin's own translate seat, created once in apply; components never
-  // register the locale namespace during a render.
-  let pluginTranslate = null;
-  // The poll interval the host asked for (`/rev.public pollMs`), used until a
-  // response arrives.
-  let hostPollMs = DEFAULT_POLL_MS;
-
-  /** Translation seat: the locale service when present, plain literals otherwise. */
-  function createTranslate(ctx) {
-    if (pluginTranslate !== null) return pluginTranslate;
-    if (ctx !== null && typeof ctx === 'object') {
-      const cached = translateCache.get(ctx);
-      if (cached !== undefined) return cached;
-      const fresh = buildTranslate(ctx);
-      translateCache.set(ctx, fresh);
-      return fresh;
-    }
-    return buildTranslate(ctx);
-  }
-
-  function buildTranslate(ctx) {
-    let bound = null;
-    let active = LITERAL_FALLBACK;
-    let unsubscribe = null;
-    try {
-      ctx.inject(['locale'], (lctx) => {
-        const service = lctx.locale;
-        if (service === undefined) return;
-        try {
-          service.register(LOCALE_NS, DICT);
-        } catch (error) {
-          // A duplicate namespace registration must not take the tab down.
-          if (ctx.logger !== undefined) ctx.logger.warn?.(`dsh-excalidraw: locale register failed: ${String(error)}`);
-        }
-        const snapshot = service.getSnapshot?.();
-        if (snapshot?.language !== undefined) active = DICT[snapshot.language] ?? LITERAL_FALLBACK;
-        try {
-          const stop = service.subscribe?.((snap) => {
-            active = DICT[snap?.language] ?? LITERAL_FALLBACK;
-          });
-          if (typeof stop === 'function') unsubscribe = stop;
-        } catch {
-          /* subscribe is best-effort */
-        }
-        bound = service.bind?.(LOCALE_NS) ?? null;
-      });
-    } catch {
-      /* no locale service: literals */
-    }
-    const translate = (key) => {
-      if (typeof bound === 'function') {
-        try {
-          const text = bound(key);
-          if (typeof text === 'string' && text !== key) return text;
-        } catch {
-          /* fall through to the literal */
-        }
-      }
-      return active[key] ?? LITERAL_FALLBACK[key] ?? key;
-    };
-    // The locale service keeps the listener until it is released; the plugin's
-    // own dispose must release it (one per context, so this is the only one).
-    if (typeof unsubscribe === 'function') {
-      const dispose = () => {
-        try { unsubscribe(); } catch { /* already gone */ }
-        translateCache.delete(ctx);
-      };
-      if (ctx?.effect !== undefined) ctx.effect(() => dispose, 'dsh-excalidraw: locale subscription');
-    }
-    return translate;
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* transport                                                           */
-  /* ------------------------------------------------------------------ */
-
-  /**
-   * Resolve one host route against the PAGE's own base, never the origin root:
-   * a reverse-proxied subpath and Electron's `dsh-app://app/` both break a
-   * leading-slash URL. `ctx.betterSidebar.hostRouteUrl` is the same rule, and is
-   * preferred when the service is there.
-   */
-  function resolveHostUrl(ctx, path) {
-    const relative = String(path).replace(/^\/+/, '');
-    // `ctx.get` must be used, not `ctx.betterSidebar`: cordis throws on a direct
-    // read of a service the plugin did not inject, and this runs during apply
-    // (font registration) before `ctx.inject(['betterSidebar'])` has fired.
-    // Reading the property first would throw even behind `??`.
-    const service = typeof ctx?.get === 'function' ? ctx.get('betterSidebar') : undefined;
-    if (service !== undefined && typeof service.hostRouteUrl === 'function') {
-      try {
-        const resolved = service.hostRouteUrl(relative);
-        if (resolved !== undefined && resolved !== null) {
-          return resolved instanceof URL ? resolved : new URL(String(resolved), document.baseURI);
-        }
-      } catch {
-        /* fall through to the base rule */
-      }
-    }
-    const base = typeof document !== 'undefined' && typeof document.baseURI === 'string' && document.baseURI !== ''
-      ? document.baseURI
-      : `${window.location.origin}${window.location.pathname}`;
-    return new URL(relative, base);
-  }
-
-  function createApi(ctx) {
-    const request = async (method, path, { params, body, etag } = {}) => {
-      const url = resolveHostUrl(ctx, API_BASE + path);
-      for (const [key, value] of Object.entries(params ?? {})) {
-        if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, String(value));
-      }
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
-      try {
-        const response = await fetch(url, {
-          method,
-          credentials: 'same-origin',
-          headers: {
-            ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-            ...(etag === undefined ? {} : { 'if-none-match': etag }),
-          },
-          body: body === undefined ? undefined : JSON.stringify(body),
-          signal: controller.signal,
+          bound = service.bind?.(LOCALE_NS) ?? null;
         });
-        if (response.status === 304) return { notModified: true, etag: response.headers.get('etag') };
-        const text = await response.text();
-        let payload = null;
-        if (text !== '') {
+      } catch {
+      }
+      const translate = (key) => {
+        if (typeof bound === "function") {
           try {
-            payload = JSON.parse(text);
+            const text = bound(key);
+            if (typeof text === "string" && text !== key)
+              return text;
           } catch {
-            payload = null;
           }
         }
-        if (!response.ok) {
-          const code = typeof payload?.error === 'string' && payload.error !== '' ? payload.error : `http-${response.status}`;
-          const message = typeof payload?.message === 'string' && payload.message !== '' ? payload.message : response.statusText;
-          throw Object.assign(new Error(message), { code, status: response.status });
-        }
-        return { payload, etag: response.headers.get('etag') };
-      } catch (error) {
-        if (error?.name === 'AbortError') {
-          throw Object.assign(new Error('request timed out'), { code: 'timeout' });
-        }
-        throw error;
-      } finally {
-        clearTimeout(timer);
+        return active[key] ?? LITERAL_FALLBACK[key] ?? key;
+      };
+      if (typeof unsubscribe === "function") {
+        const dispose = () => {
+          try {
+            unsubscribe();
+          } catch {
+          }
+          translateCache.delete(ctx);
+        };
+        if (ctx?.effect !== void 0)
+          ctx.effect(() => dispose, "dsh-excalidraw: locale subscription");
       }
-    };
-    return {
-      rev: (params, etag) => request('GET', '/rev', { params, etag }),
-      focus: () => request('GET', '/focus'),
-      scenes: (params) => request('GET', '/scenes', { params }),
-      scene: (params, etag) => request('GET', '/scene', { params, etag }),
-      health: (params) => request('GET', '/health', { params }),
-      refresh: (body) => request('POST', '/refresh', { body }),
-    };
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* scene helpers                                                       */
-  /* ------------------------------------------------------------------ */
-
-  /**
-   * The slug to show when the caller did not name one: the explicit slug wins,
-   * then the NEWEST stored scene (the store appends, and the tab follows the
-   * last refresh), then the default.
-   */
-  function pickSceneSlug(items, explicit) {
-    if (typeof explicit === 'string' && explicit !== '') return explicit;
-    if (!Array.isArray(items) || items.length === 0) return 'architecture';
-    let newest = items[items.length - 1];
-    for (const entry of items) {
-      const a = Number(entry?.updatedAt ?? 0);
-      const b = Number(newest?.updatedAt ?? 0);
-      if (a > b) newest = entry;
+      return translate;
     }
-    return typeof newest?.slug === 'string' && newest.slug !== '' ? newest.slug : 'architecture';
-  }
-
-  /**
-   * Which scene a revision bump should load: a pinned (manually picked) slug
-   * stays; otherwise `undefined` asks for the newest stored scene, so an
-   * agent-driven refresh of another scene moves the tab with it.
-   */
-  function followTarget(pinned, currentSlug) {
-    return pinned === true ? currentSlug : undefined;
-  }
-
-  /** Parse an Excalidraw document from text; null when it is not one. */
-  function parseScene(input) {
-    if (input === null || input === undefined) return null;
-    let doc;
-    if (typeof input === 'string') {
-      if (input.trim() === '') return null;
-      try {
-        doc = JSON.parse(input);
-      } catch {
+    function resolveHostUrl(ctx, path) {
+      const relative = String(path).replace(/^\/+/, "");
+      const service = typeof ctx?.get === "function" ? ctx.get("betterSidebar") : void 0;
+      if (service !== void 0 && typeof service.hostRouteUrl === "function") {
+        try {
+          const resolved = service.hostRouteUrl(relative);
+          if (resolved !== void 0 && resolved !== null) {
+            return resolved instanceof URL ? resolved : new URL(String(resolved), document.baseURI);
+          }
+        } catch {
+        }
+      }
+      const base = typeof document !== "undefined" && typeof document.baseURI === "string" && document.baseURI !== "" ? document.baseURI : `${window.location.origin}${window.location.pathname}`;
+      return new URL(relative, base);
+    }
+    function createApi(ctx) {
+      const request = async (method, path, { params, body, etag } = {}) => {
+        const url = resolveHostUrl(ctx, API_BASE + path);
+        for (const [key, value] of Object.entries(params ?? {})) {
+          if (value !== void 0 && value !== null && value !== "")
+            url.searchParams.set(key, String(value));
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
+        try {
+          const response = await fetch(url, {
+            method,
+            credentials: "same-origin",
+            headers: {
+              ...body === void 0 ? {} : { "content-type": "application/json" },
+              ...etag === void 0 ? {} : { "if-none-match": etag }
+            },
+            body: body === void 0 ? void 0 : JSON.stringify(body),
+            signal: controller.signal
+          });
+          if (response.status === 304)
+            return { notModified: true, etag: response.headers.get("etag") };
+          const text = await response.text();
+          let payload = null;
+          if (text !== "") {
+            try {
+              payload = JSON.parse(text);
+            } catch {
+              payload = null;
+            }
+          }
+          if (!response.ok) {
+            const code = typeof payload?.error === "string" && payload.error !== "" ? payload.error : `http-${response.status}`;
+            const message = typeof payload?.message === "string" && payload.message !== "" ? payload.message : response.statusText;
+            throw Object.assign(new Error(message), { code, status: response.status });
+          }
+          return { payload, etag: response.headers.get("etag") };
+        } catch (error) {
+          if (error?.name === "AbortError") {
+            throw Object.assign(new Error("request timed out"), { code: "timeout" });
+          }
+          throw error;
+        } finally {
+          clearTimeout(timer);
+        }
+      };
+      return {
+        rev: (params, etag) => request("GET", "/rev", { params, etag }),
+        focus: () => request("GET", "/focus"),
+        scenes: (params) => request("GET", "/scenes", { params }),
+        scene: (params, etag) => request("GET", "/scene", { params, etag }),
+        health: (params) => request("GET", "/health", { params }),
+        refresh: (body) => request("POST", "/refresh", { body })
+      };
+    }
+    function pickSceneSlug(items, explicit) {
+      if (typeof explicit === "string" && explicit !== "")
+        return explicit;
+      if (!Array.isArray(items) || items.length === 0)
+        return "architecture";
+      let newest = items[items.length - 1];
+      for (const entry of items) {
+        const a = Number(entry?.updatedAt ?? 0);
+        const b = Number(newest?.updatedAt ?? 0);
+        if (a > b)
+          newest = entry;
+      }
+      return typeof newest?.slug === "string" && newest.slug !== "" ? newest.slug : "architecture";
+    }
+    function followTarget(pinned, currentSlug) {
+      return pinned === true ? currentSlug : void 0;
+    }
+    function parseScene(input) {
+      if (input === null || input === void 0)
+        return null;
+      let doc;
+      if (typeof input === "string") {
+        if (input.trim() === "")
+          return null;
+        try {
+          doc = JSON.parse(input);
+        } catch {
+          return null;
+        }
+      } else if (typeof input === "object") {
+        doc = input;
+      } else {
         return null;
       }
-    } else if (typeof input === 'object') {
-      doc = input;
-    } else {
-      return null;
+      const elements = Array.isArray(doc) ? doc : doc?.elements;
+      if (!Array.isArray(elements))
+        return null;
+      return { elements, appState: doc?.appState ?? null, files: doc?.files ?? null };
     }
-    const elements = Array.isArray(doc) ? doc : doc?.elements;
-    if (!Array.isArray(elements)) return null;
-    return { elements, appState: doc?.appState ?? null, files: doc?.files ?? null };
-  }
-
-  function formatClock(value) {
-    const at = typeof value === 'number' ? value : Date.parse(value);
-    if (!Number.isFinite(at)) return '';
-    try {
-      return new Date(at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    } catch {
-      return new Date(at).toISOString().slice(11, 16);
+    function formatClock(value) {
+      const at = typeof value === "number" ? value : Date.parse(value);
+      if (!Number.isFinite(at))
+        return "";
+      try {
+        return new Date(at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      } catch {
+        return new Date(at).toISOString().slice(11, 16);
+      }
     }
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* styles                                                              */
-  /* ------------------------------------------------------------------ */
-
-  const STYLE_ID = 'dsh-excalidraw-styles';
-  const CSS = `
+    const STYLE_ID = "dsh-excalidraw-styles";
+    const CSS = `
 .dsh-xcal { display:flex; flex-direction:column; height:100%; min-height:0; font-size:12px; color:currentColor; background:transparent; }
 /* The native conversation view fills the conversation pane, which may not be a
    flex column with a definite height: give it the frame it expects. */
@@ -3342,1592 +1784,2814 @@ function createPlugin(React) {
 .dsh-xcal-dot.error { background:#fa5252; }
 .dsh-xcal-grow { flex:1 1 auto; }
 `;
-
-  /** The URL one shipped font is served from (versioned: the route is immutable). */
-  function fontUrl(ctx, font) {
-    const relative = `excalidraw/fonts/${encodeURIComponent(font.file)}${font.version ? `?v=${font.version}` : ''}`
-    return String(resolveHostUrl(ctx, relative))
-  }
-
-  /** One `@font-face` rule for a shipped font, or '' when it cannot be resolved. */
-  function fontFaceRule(ctx, font) {
-    const url = fontUrl(ctx, font)
-    if (url === '') return ''
-    const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : ''
-    return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");`
-      + `font-weight:${font.weight ?? 400};font-style:${font.style ?? 'normal'};font-display:swap${range}}`
-  }
-
-
-  /** The plugin context, captured for the native slot component (props carry only sessionId). */
-  let nativeCtx = null;
-
-  /**
-   * The "Excalidraw" conversation view: the same scene, rendered on DSH's own slot
-   * surface, so the plugin is useful without better-sidebar. Props are the slot
-   * injection (`sessionId`); everything else comes from the captured context.
-   */
-  /**
-   * What DSH's `viewRequest` means for this view: the conversation component
-   * receives `{ view, focus }` plus `completeViewRequest`, and a view that
-   * ignores its own request leaves the switch pending. Only our own id counts.
-   */
-  function nativeViewRequestAction(viewRequest) {
-    if (viewRequest === null || typeof viewRequest !== 'object') return null;
-    if (viewRequest.view !== TAB_TYPE && viewRequest.view !== 'excalidraw') return null;
-    return { follow: true };
-  }
-
-  /** Apply a view request to the scene state (separated so it is testable). */
-  function settleViewRequest(viewRequest, actions) {
-    if (nativeViewRequestAction(viewRequest) === null) return false;
-    if (typeof actions?.unpin === 'function') actions.unpin();
-    if (typeof actions?.completeViewRequest === 'function') actions.completeViewRequest();
-    return true;
-  }
-
-  function NativeDesignView({ sessionId, viewRequest, completeViewRequest }) {
-    const lastViewRequestRef = useRef(null);
-    const ctx = nativeCtx;
-    const api = useMemo(() => createApi(ctx), [ctx]);
-    const t = useMemo(() => createTranslate(ctx), [ctx]);
-    const scope = useMemo(() => ({ sessionId }), [sessionId]);
-    const tab = useScene(api, scope, true, hostPollMs);
-    const rendered = useMemo(() => renderSafely(tab.scene), [tab.scene]);
-    const [exportError, setExportError] = useState(null);
-    // An agent refresh asks the UI to show the scene it just wrote: follow the
-    // newest one and settle the request so DSH's view switch completes.
-    useEffect(() => {
-      if (viewRequest === lastViewRequestRef.current) return;
-      if (viewRequest === null || viewRequest === undefined) return;
-      lastViewRequestRef.current = viewRequest;
-      settleViewRequest(viewRequest, { unpin: tab.unpin, completeViewRequest });
-    }, [viewRequest, tab, completeViewRequest]);
-    const failed = tab.error !== null && tab.error !== undefined;
-    const subtitle = tab.status === 'ready' && tab.scene !== null
-      ? `${tab.slug ?? 'architecture'} · ${tab.scene.elements.length} ${t('elements')}`
-      : tab.status === 'empty' ? t('noScene') : tab.status === 'error' ? t('error') : t('loading');
-    const doExport = async (kind) => {
-      if (rendered === null || rendered.svg === '') return;
-      setExportError(null);
-      try {
-        const artifacts = await exportArtifacts(ctx, tab.scene, rendered);
-        if (kind === 'svg') await downloadSvg(tab.slug ?? 'excalidraw-scene', artifacts.svg);
-        else await downloadPng(tab.slug ?? 'excalidraw-scene', artifacts.png);
-      } catch (error) {
-        setExportError(String(error?.message ?? error));
-      }
-    };
-    return h('div', { className: 'dsh-xcal dsh-xcal-native' },
-      h('div', { className: 'dsh-xcal-head' },
-        h('div', { className: 'dsh-xcal-titles' },
-          h('div', { className: 'dsh-xcal-title' }, t('title')),
-          h('div', { className: 'dsh-xcal-sub' }, subtitle)),
-        h('div', { className: 'dsh-xcal-tools' },
-          h('span', { className: 'dsh-xcal-grow' }),
-          h('button', {
-            type: 'button', className: 'dsh-xcal-btn', title: t('exportSvgTitle'),
-            disabled: rendered === null || rendered.svg === '',
-            onClick: () => doExport('svg'),
-          }, t('exportSvg')),
-          h('button', {
-            type: 'button', className: 'dsh-xcal-btn',
-            disabled: rendered === null || rendered.svg === '',
-            onClick: () => doExport('png'),
-          }, t('exportPng')))),
-      h(SceneCanvas, { rendered, scene: tab.scene, t, error: tab.error, status: tab.status }),
-      h('div', { className: 'dsh-xcal-foot' },
-        h('span', { className: `dsh-xcal-dot${failed || exportError !== null ? ' error' : ''}` }),
-        h('span', { title: tab.error ?? exportError ?? '' }, failed
-          ? `${tab.error !== null && tab.error !== undefined ? t('error') : t('exportFailed')}: ${String(tab.error ?? exportError ?? '').slice(0, 80)}`
-          : t('readonly'))));
-  }
-
-  /**
-   * Register the Excalidraw web fonts the plugin ships (CONTRACT §6). The files
-   * are served by the host half from the package itself, so no third-party
-   * request is made while rendering a scene.
-   */
-  function injectFontFaces(ctx) {
-    if (typeof document === 'undefined' || typeof document.head?.appendChild !== 'function') {
-      return () => {}
+    function fontUrl(ctx, font) {
+      const relative = `excalidraw/fonts/${encodeURIComponent(font.file)}${font.version ? `?v=${font.version}` : ""}`;
+      return String(resolveHostUrl(ctx, relative));
     }
-    // Idempotent: a second apply (hot reload, two mount points) reuses the rules
-    // already in the document instead of stacking another <style>.
-    const existing = typeof document.head.querySelector === 'function'
-      ? document.head.querySelector('[data-dsh-excalidraw="fonts"]')
-      : null;
-    if (existing !== null) return () => {}
-    const rules = FONTS.map((font) => fontFaceRule(ctx, font)).filter((rule) => rule !== '')
-    if (rules.length === 0) return () => {}
-    const element = document.createElement('style')
-    element.setAttribute('data-dsh-excalidraw', 'fonts')
-    element.textContent = rules.join('\n')
-    document.head.appendChild(element)
-    // User-supplied fonts (config.extraFontsDir) arrive asynchronously; a failed
-    // fetch must never affect the bundled faces already applied.
-    fetchExtraFonts(ctx, element).catch(() => {})
-    return () => { element.remove?.() }
-  }
-
-  /** Append `@font-face` rules for the fonts the user supplied (Excalifont). */
-  async function fetchExtraFonts(ctx, element) {
-    // Only a real page has a navigator; a non-browser host (tests, SSR) must not
-    // open a network probe for optional fonts.
-    if (typeof navigator === 'undefined' || typeof navigator.userAgent !== 'string') return;
-    // Optional fonts must never hold the page open: bound the probe and always
-    // clear its timer (a lingering timeout keeps a test process alive).
-    const controller = typeof AbortController === 'function' ? new AbortController() : null
-    const timer = controller === null ? null : setTimeout(() => controller.abort(), 4000)
-    let listed
-    try {
-      listed = await fetch(String(resolveHostUrl(ctx, 'excalidraw/api/fonts')), {
-        credentials: 'same-origin',
-        ...(controller === null ? {} : { signal: controller.signal }),
-      })
-    } finally {
-      if (timer !== null) clearTimeout(timer)
+    function fontFaceRule(ctx, font) {
+      const url = fontUrl(ctx, font);
+      if (url === "")
+        return "";
+      const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
+      return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"};font-display:swap${range}}`;
     }
-    if (!listed.ok) return
-    const body = await listed.json()
-    const extra = Array.isArray(body?.extra) ? body.extra : []
-    const rules = extra.map((font) => {
-      if (typeof font?.family !== 'string' || typeof font?.url !== 'string') return ''
-      const url = String(resolveHostUrl(ctx, font.url.replace(/^\/+/, '')))
-      const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : ''
-      return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");`
-        + `font-weight:${font.weight ?? 400};font-style:${font.style ?? 'normal'};font-display:swap${range}}`
-    }).filter((rule) => rule !== '')
-    if (rules.length === 0) return
-    element.textContent = `${element.textContent}\n${rules.join('\n')}`
-  }
-
-
-  function ensureStyles() {
-    if (typeof document === 'undefined') return () => {};
-    if (document.getElementById(STYLE_ID) !== null) return () => {};
-    const style = document.createElement('style');
-    style.id = STYLE_ID;
-    style.textContent = CSS;
-    document.head.appendChild(style);
-    return () => {
-      if (style.parentNode !== null) style.parentNode.removeChild(style);
-    };
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* export                                                              */
-  /* ------------------------------------------------------------------ */
-
-  function downloadBlob(filename, blob) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.rel = 'noopener';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-  }
-
-  /** Save the rendered SVG as a file; the tab keeps no server-side state. */
-  /** Which shipped family a scene `fontFamily` key maps to (0 = none shipped). */
-  const SHIPPED_FAMILY = Object.freeze({
-    // Family 5 falls through to Virgil in the renderer stack (Excalifont is not
-    // redistributable), so its exports need Virgil embedded too.
-    1: 'Virgil',
-    5: 'Virgil',
-    7: 'Lilita One',
-    8: 'Comic Shanns',
-  });
-  /** Families 2/3/4/6 render with system fonts: nothing to embed. */
-  const SYSTEM_FAMILY_KEYS = new Set([2, 3, 4, 6]);
-
-  /** Base64 of an ArrayBuffer, chunked so a 56 KB font cannot blow the stack. */
-  function base64Of(buffer) {
-    const bytes = new Uint8Array(buffer);
-    let binary = '';
-    for (let index = 0; index < bytes.length; index += 0x8000) {
-      binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+    let nativeCtx = null;
+    function nativeViewRequestAction(viewRequest) {
+      if (viewRequest === null || typeof viewRequest !== "object")
+        return null;
+      if (viewRequest.view !== TAB_TYPE && viewRequest.view !== "excalidraw")
+        return null;
+      return { follow: true };
     }
-    return btoa(binary);
-  }
-
-  /**
-   * The `@font-face` rules an export needs, with the font bytes embedded.
-   *
-   * A downloaded SVG (and the `<img>` the PNG path rasterises) is a separate
-   * document: the page's `@font-face` rules do not apply inside it, so the bytes
-   * have to travel with the file. Only the families the scene actually uses are
-   * embedded.
-   */
-  // Fetched font bytes, kept for the page's lifetime: a second export must not
-  // re-download ~135 KB of woff2.
-  const fontBytes = new Map();
-  /** The renderer's fallback family key when an element's fontFamily is unusable. */
-  const DEFAULT_FAMILY_KEY = 5;
-
-  /** Parse a CSS `unicode-range` list into `[lo, hi]` pairs. */
-  function parseUnicodeRange(value) {
-    if (typeof value !== 'string' || value === '') return null;
-    const ranges = [];
-    for (const part of value.split(',')) {
-      const match = /^\s*U\+([0-9a-f]+)(?:-([0-9a-f]+))?\s*$/i.exec(part);
-      if (match === null) continue;
-      const lo = Number.parseInt(match[1], 16);
-      const hi = match[2] === undefined ? lo : Number.parseInt(match[2], 16);
-      if (Number.isFinite(lo) && Number.isFinite(hi)) ranges.push([lo, hi]);
+    function settleViewRequest(viewRequest, actions) {
+      if (nativeViewRequestAction(viewRequest) === null)
+        return false;
+      if (typeof actions?.unpin === "function")
+        actions.unpin();
+      if (typeof actions?.completeViewRequest === "function")
+        actions.completeViewRequest();
+      return true;
     }
-    return ranges.length === 0 ? null : ranges;
-  }
-
-  /** Whether any character of `text` falls inside the given range list. */
-  function matchesUnicodeRange(range, text) {
-    const ranges = parseUnicodeRange(range);
-    if (ranges === null) return true;
-    for (const character of text) {
-      const code = character.codePointAt(0);
-      if (ranges.some(([lo, hi]) => code >= lo && code <= hi)) return true;
-    }
-    return false;
-  }
-
-  /** Every shipped family and character a scene actually draws text with. */
-  function fontCharacters(scene) {
-    const families = new Set();
-    let characters = '';
-    const add = (rawKey, text) => {
-      const key = Number(rawKey ?? DEFAULT_FAMILY_KEY);
-      if (SYSTEM_FAMILY_KEYS.has(key)) return;
-      const family = SHIPPED_FAMILY[key] ?? SHIPPED_FAMILY[DEFAULT_FAMILY_KEY];
-      if (family === undefined) return;
-      families.add(family);
-      characters += String(text ?? '');
-    };
-    for (const element of scene?.elements ?? []) {
-      if (element === null || typeof element !== 'object' || element.isDeleted === true) continue;
-      if (element.type === 'text') add(element.fontFamily, element.text);
-      else if (element.type === 'frame' && typeof element.name === 'string' && element.name !== '') {
-        add(DEFAULT_FAMILY_KEY, element.name);
-      }
-    }
-    return { families, characters };
-  }
-
-  /** The extra fonts the host lists (cached for the page's lifetime). */
-  let extraFontList = null;
-  async function extraFontEntries(ctx) {
-    if (extraFontList !== null) return extraFontList;
-    try {
-      const response = await fetch(String(resolveHostUrl(ctx, 'excalidraw/api/fonts')), { credentials: 'same-origin' });
-      if (!response.ok) return [];
-      const body = await response.json();
-      extraFontList = Array.isArray(body?.extra) ? body.extra : [];
-    } catch {
-      return [];
-    }
-    return extraFontList;
-  }
-
-  /** Every family name in the renderer stack of a used font key. */
-  function stackNamesOf(scene) {
-    const names = new Set();
-    for (const element of scene?.elements ?? []) {
-      if (element === null || typeof element !== 'object' || element.isDeleted === true) continue;
-      let key;
-      if (element.type === 'text') key = element.fontFamily ?? DEFAULT_FAMILY_KEY;
-      else if (element.type === 'frame' && typeof element.name === 'string' && element.name !== '') key = DEFAULT_FAMILY_KEY;
-      else continue;
-      const stack = typeof fontStackOf === 'function' ? fontStackOf(key) : '';
-      for (const name of String(stack).split(',')) {
-        const clean = name.trim().replace(/^['"]|['"]$/g, '');
-        if (clean !== '') names.add(clean);
-      }
-    }
-    return names;
-  }
-
-  /** Embed a user-supplied font's bytes for an export (round 17). */
-  async function embedExtraFonts(ctx, scene, embedded, rules) {
-    const names = stackNamesOf(scene);
-    if (names.size === 0) return;
-    const entries = await extraFontEntries(ctx);
-    for (const entry of entries) {
-      if (typeof entry?.family !== 'string' || typeof entry?.url !== 'string') continue;
-      if (!names.has(entry.family) || embedded.has(entry.family)) continue;
-      try {
-        const response = await fetch(String(resolveHostUrl(ctx, entry.url.replace(/^\/+/, ''))), { credentials: 'same-origin' });
-        if (!response.ok) continue;
-        const data = base64Of(await response.arrayBuffer());
-        const range = entry.unicodeRange ? `;unicode-range:${entry.unicodeRange}` : '';
-        rules.push(`@font-face{font-family:'${entry.family}';src:url(data:font/woff2;base64,${data}) format("woff2");`
-          + `font-weight:${entry.weight ?? 400};font-style:${entry.style ?? 'normal'}${range}}`);
-        embedded.add(entry.family);
-      } catch {
-        /* a missing user font never blocks the export */
-      }
-    }
-  }
-
-  /** The embedded font rules for a scene, plus the families they cover. */
-  async function exportFonts(ctx, scene) {
-    const { families: used, characters } = fontCharacters(scene);
-    if (used.size === 0) return { css: '', families: [] };
-    const embedded = new Set();
-    const rules = [];
-    for (const font of FONTS) {
-      if (!used.has(font.family)) continue;
-      // Skip subsets whose unicode range shares no character with the scene.
-      if (font.unicodeRange && !matchesUnicodeRange(font.unicodeRange, characters)) continue;
-      try {
-        let data = fontBytes.get(font.file);
-        if (data === undefined) {
-          const response = await fetch(fontUrl(ctx, font));
-          if (!response.ok) continue;
-          data = base64Of(await response.arrayBuffer());
-          fontBytes.set(font.file, data);
+    function NativeDesignView({ sessionId, viewRequest, completeViewRequest }) {
+      const lastViewRequestRef = useRef(null);
+      const ctx = nativeCtx;
+      const api = useMemo(() => createApi(ctx), [ctx]);
+      const t = useMemo(() => createTranslate(ctx), [ctx]);
+      const scope = useMemo(() => ({ sessionId }), [sessionId]);
+      const tab = useScene(api, scope, true, hostPollMs);
+      const rendered = useMemo(() => renderSafely(tab.scene), [tab.scene]);
+      const [exportError, setExportError] = useState(null);
+      useEffect(() => {
+        if (viewRequest === lastViewRequestRef.current)
+          return;
+        if (viewRequest === null || viewRequest === void 0)
+          return;
+        lastViewRequestRef.current = viewRequest;
+        settleViewRequest(viewRequest, { unpin: tab.unpin, completeViewRequest });
+      }, [viewRequest, tab, completeViewRequest]);
+      const failed = tab.error !== null && tab.error !== void 0;
+      const subtitle = tab.status === "ready" && tab.scene !== null ? `${tab.slug ?? "architecture"} \xB7 ${tab.scene.elements.length} ${t("elements")}` : tab.status === "empty" ? t("noScene") : tab.status === "error" ? t("error") : t("loading");
+      const doExport = async (kind) => {
+        if (rendered === null || rendered.svg === "")
+          return;
+        setExportError(null);
+        try {
+          const artifacts = await exportArtifacts(ctx, tab.scene, rendered);
+          if (kind === "svg")
+            await downloadSvg(tab.slug ?? "excalidraw-scene", artifacts.svg);
+          else
+            await downloadPng(tab.slug ?? "excalidraw-scene", artifacts.png);
+        } catch (error) {
+          setExportError(String(error?.message ?? error));
         }
-        const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : '';
-        rules.push(`@font-face{font-family:'${font.family}';src:url(data:font/woff2;base64,${data}) format("woff2");`
-          + `font-weight:${font.weight ?? 400};font-style:${font.style ?? 'normal'}${range}}`);
-        embedded.add(font.family);
-      } catch {
-        /* one missing font must not block the export */
+      };
+      return h(
+        "div",
+        { className: "dsh-xcal dsh-xcal-native" },
+        h(
+          "div",
+          { className: "dsh-xcal-head" },
+          h(
+            "div",
+            { className: "dsh-xcal-titles" },
+            h("div", { className: "dsh-xcal-title" }, t("title")),
+            h("div", { className: "dsh-xcal-sub" }, subtitle)
+          ),
+          h(
+            "div",
+            { className: "dsh-xcal-tools" },
+            h("span", { className: "dsh-xcal-grow" }),
+            h("button", {
+              type: "button",
+              className: "dsh-xcal-btn",
+              title: t("exportSvgTitle"),
+              disabled: rendered === null || rendered.svg === "",
+              onClick: () => doExport("svg")
+            }, t("exportSvg")),
+            h("button", {
+              type: "button",
+              className: "dsh-xcal-btn",
+              disabled: rendered === null || rendered.svg === "",
+              onClick: () => doExport("png")
+            }, t("exportPng"))
+          )
+        ),
+        h(SceneCanvas, { rendered, scene: tab.scene, t, error: tab.error, status: tab.status }),
+        h(
+          "div",
+          { className: "dsh-xcal-foot" },
+          h("span", { className: `dsh-xcal-dot${failed || exportError !== null ? " error" : ""}` }),
+          h("span", { title: tab.error ?? exportError ?? "" }, failed ? `${tab.error !== null && tab.error !== void 0 ? t("error") : t("exportFailed")}: ${String(tab.error ?? exportError ?? "").slice(0, 80)}` : t("readonly"))
+        )
+      );
+    }
+    function injectFontFaces(ctx) {
+      if (typeof document === "undefined" || typeof document.head?.appendChild !== "function") {
+        return () => {
+        };
       }
+      const existing = typeof document.head.querySelector === "function" ? document.head.querySelector('[data-dsh-excalidraw="fonts"]') : null;
+      if (existing !== null)
+        return () => {
+        };
+      const rules = FONTS.map((font) => fontFaceRule(ctx, font)).filter((rule) => rule !== "");
+      if (rules.length === 0)
+        return () => {
+        };
+      const element = document.createElement("style");
+      element.setAttribute("data-dsh-excalidraw", "fonts");
+      element.textContent = rules.join("\n");
+      document.head.appendChild(element);
+      fetchExtraFonts(ctx, element).catch(() => {
+      });
+      return () => {
+        element.remove?.();
+      };
     }
-    await embedExtraFonts(ctx, scene, embedded, rules);
-    return { css: rules.join('\n'), families: [...embedded] };
-  }
-
-  /** Backwards-compatible convenience: just the CSS for a scene's fonts. */
-  async function embeddedFontCss(ctx, scene) {
-    return (await exportFonts(ctx, scene)).css;
-  }
-
-  /** Human-readable provenance/licence notice for the embedded families. */
-  function fontNotice(families) {
-    const names = Array.isArray(families) ? families : [];
-    if (names.length === 0) return '';
-    const licences = names.map((family) => {
-      if (family === 'Comic Shanns') return 'Comic Shanns (MIT, Copyright (c) 2018 Shannon Miwa and contributors)';
-      if (family === 'Virgil') return 'Virgil (SIL OFL 1.1)';
-      if (family === 'Lilita One') return 'Lilita One (SIL OFL 1.1, Copyright (c) 2011 Juan Montoreano)';
-      return family;
-    });
-    return `Rendered by dsh-excalidraw. Embedded fonts: ${licences.join('; ')}. `
-      + 'Licence texts ship with the plugin (fonts/ directory).';
-  }
-
-  /** The index of the `>` that closes the root `<svg …>` tag, or -1. */
-  function rootTagEnd(svg) {
-    if (typeof svg !== 'string') return -1;
-    const start = svg.indexOf('<svg');
-    if (start < 0) return -1;
-    let quote = null;
-    for (let index = start + 4; index < svg.length; index += 1) {
-      const character = svg[index];
-      if (quote !== null) {
-        if (character === quote) quote = null;
-        continue;
-      }
-      if (character === '"' || character === "'") {
-        quote = character;
-        continue;
-      }
-      if (character === '>') return index;
-    }
-    return -1;
-  }
-
-  /** Insert markup right inside the root `<svg>` element (no prolog, no self-closing root). */
-  function injectIntoRoot(svg, inner) {
-    const end = rootTagEnd(svg);
-    if (end < 0 || svg[end - 1] === '/') return svg;
-    return svg.slice(0, end + 1) + inner + svg.slice(end + 1);
-  }
-
-  /** Insert a `<metadata>` notice right inside the root, after the styles. */
-  function withMetadata(svg, notice) {
-    if (typeof notice !== 'string' || notice === '') return svg;
-    const escaped = notice.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    return injectIntoRoot(svg, `<metadata>${escaped}</metadata>`);
-  }
-
-  /** Insert a `<style>` with the given rules right inside the `<svg>` element. */
-  function withStyle(svg, css) {
-    if (typeof css !== 'string' || css === '') return svg;
-    const safe = css.replace(/\]\]>/g, ']]]]><![CDATA[>');
-    return injectIntoRoot(svg, `<style type="text/css"><![CDATA[${safe}]]></style>`);
-  }
-
-  /** Provenance + licence notice carried by every self-contained export. */
-  const EXPORT_NOTICE = 'Rendered by dsh-excalidraw. Embedded fonts: Comic Shanns (MIT), '
-    + 'Virgil and Lilita One (SIL OFL 1.1); see the plugin\'s fonts/README.md.';
-
-  /** The self-contained SVG an export writes (fonts embedded + notice). */
-  async function exportSvg(ctx, scene, svg) {
-    const { css, families } = await exportFonts(ctx, scene);
-    const styled = withStyle(svg, css);
-    return withMetadata(styled, fontNotice(families));
-  }
-
-  /** The input `downloadPng` rasterises: the SAME self-contained SVG. */
-  function pngInput(rendered, selfContained) {
-    return { ...rendered, svg: selfContained };
-  }
-
-  /**
-   * Everything an export of this scene needs: the self-contained SVG and the
-   * rasteriser input. One helper, so the PNG path cannot silently keep using the
-   * bare SVG.
-   */
-  async function exportArtifacts(ctx, scene, rendered) {
-    const svg = await exportSvg(ctx, scene, rendered.svg);
-    return { svg, png: pngInput(rendered, svg) };
-  }
-
-  async function downloadSvg(filename, svg) {
-    downloadBlob(`${filename}.svg`, new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
-  }
-
-  /**
-   * Rasterise the SVG through an <img> and one canvas — no rasteriser ships
-   * with the plugin, and this stays inside the browser's own codecs.
-   */
-  async function downloadPng(filename, rendered) {
-    const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rendered.svg)}`;
-    const image = new Image();
-    await new Promise((resolve, reject) => {
-      image.onload = () => resolve();
-      image.onerror = () => reject(new Error('the SVG could not be rasterised'));
-      image.src = svgUrl;
-    });
-    const longest = Math.max(rendered.width, 1, rendered.height);
-    // Never let the lower clamp break the cap: a 200 000-unit scene must still
-    // come out at most MAX_PNG_DIMENSION pixels on its long side.
-    const scale = Math.min(2, Math.max(MIN_PNG_SCALE, MAX_PNG_DIMENSION / longest));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(rendered.width * scale));
-    canvas.height = Math.max(1, Math.round(rendered.height * scale));
-    const context = canvas.getContext('2d');
-    if (context === null) throw new Error('no 2d context');
-    context.fillStyle = '#ffffff';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise((resolve, reject) => {
-      canvas.toBlob((value) => (value === null ? reject(new Error('the PNG could not be encoded')) : resolve(value)), 'image/png');
-    });
-    downloadBlob(`${filename}.png`, blob);
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* canvas                                                              */
-  /* ------------------------------------------------------------------ */
-
-  /** Render one scene, turning a renderer crash into an error state. */
-  function renderSafely(scene) {
-    if (scene === null || scene === undefined) return null;
-    try {
-      // A scene that carries its own canvas colour keeps it here too: light
-      // strokes drawn on a dark canvas would otherwise disappear against the
-      // default white backing.
-      const stored = scene.appState !== null && typeof scene.appState === 'object' ? scene.appState.viewBackgroundColor : undefined;
-      const background = typeof stored === 'string' && stored.trim() !== '' ? stored : true;
-      return renderScene(scene.elements, { padding: 24, background, files: scene.files });
-    } catch (error) {
-      return { svg: '', width: 0, height: 0, error: String(error?.message ?? error) };
-    }
-  }
-
-  /**
-   * Render one scene into a pan/zoom surface.
-   * `svg` is produced by the pure renderer; this component only positions it.
-   */
-  /* ------------------------------------------------------------------ */
-  /* viewport: pan, zoom, preview and selection (no editing)             */
-  /* ------------------------------------------------------------------ */
-
-  const FIT_MARGIN = 0.94;
-  const USER_MIN_SCALE = 0.02;
-  const USER_MAX_SCALE = 16;
-  const ZOOM_STEP = 1.12;
-  const PAN_STEP = 40;
-  const DRAG_THRESHOLD = 3;
-  const HIT_SLOP = 6;
-
-  /** One zoom factor from a wheel delta (honours line/page delta modes). */
-  function wheelZoomFactor(deltaY, deltaMode = 0) {
-    const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? 400 : 1;
-    const amount = Math.max(-50, Math.min(50, (Number(deltaY) || 0) / unit));
-    return Math.pow(ZOOM_STEP, -amount / 50 * 2.5);
-  }
-
-  /**
-   * What a wheel/trackpad gesture means, the way Excalidraw reads it:
-   * ctrl/meta (a pinch also reports ctrl) zooms, shift scrolls horizontally,
-   * everything else scrolls the canvas.
-   */
-  function wheelIntent(event) {
-    if (event?.ctrlKey === true || event?.metaKey === true) return 'zoom';
-    if (event?.shiftKey === true) return 'pan-x';
-    return 'pan';
-  }
-
-  /** Zoom around one host-relative point, keeping the scene point under it. */
-  function zoomAt(view, point, factor, limits = {}) {
-    const min = limits.min ?? USER_MIN_SCALE;
-    const max = limits.max ?? USER_MAX_SCALE;
-    const scale = Math.min(max, Math.max(min, view.scale * factor));
-    const applied = scale / view.scale;
-    return {
-      scale,
-      x: point.x - (point.x - view.x) * applied,
-      y: point.y - (point.y - view.y) * applied,
-    };
-  }
-
-  function panBy(view, dx, dy) {
-    return { scale: view.scale, x: view.x + dx, y: view.y + dy };
-  }
-
-  /** Host-relative screen point -> scene coordinates (the box is centred). */
-  function screenToScene(view, rendered, point) {
-    return {
-      x: (point.x - view.x) / view.scale + rendered.width / 2,
-      y: (point.y - view.y) / view.scale + rendered.height / 2,
-    };
-  }
-
-  /** Scene coordinates -> host-relative screen point. */
-  function sceneToScreen(view, rendered, point) {
-    return {
-      x: (point.x - rendered.width / 2) * view.scale + view.x,
-      y: (point.y - rendered.height / 2) * view.scale + view.y,
-    };
-  }
-
-  /** Union of the selected geometries' (rotated) scene bounds, or null. */
-  function selectionBounds(geometries, ids) {
-    if (!Array.isArray(geometries) || !Array.isArray(ids) || ids.length === 0) return null;
-    const wanted = new Set(ids);
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    let any = false;
-    for (const geometry of geometries) {
-      if (!wanted.has(geometry.id)) continue;
-      const box = geometry.box;
-      const angle = geometry.angle ?? 0;
-      const cos = Math.abs(Math.cos(angle));
-      const sin = Math.abs(Math.sin(angle));
-      const halfW = (box.width * cos + box.height * sin) / 2;
-      const halfH = (box.width * sin + box.height * cos) / 2;
-      const cx = box.x + box.width / 2;
-      const cy = box.y + box.height / 2;
-      any = true;
-      minX = Math.min(minX, cx - halfW);
-      minY = Math.min(minY, cy - halfH);
-      maxX = Math.max(maxX, cx + halfW);
-      maxY = Math.max(maxY, cy + halfH);
-    }
-    return any ? { minX, minY, maxX, maxY } : null;
-  }
-
-  /** The selection rectangle in scene coordinates, normalised. */
-  function marqueeRect(sceneA, sceneB) {
-    return {
-      minX: Math.min(sceneA.x, sceneB.x),
-      minY: Math.min(sceneA.y, sceneB.y),
-      maxX: Math.max(sceneA.x, sceneB.x),
-      maxY: Math.max(sceneA.y, sceneB.y),
-    };
-  }
-
-  /** Scene bounds -> the on-screen box (kept axis-aligned, rotated in CSS). */
-  function geometryScreenBox(view, rendered, geometry) {
-    const box = geometry.box;
-    const angle = geometry.angle ?? 0;
-    const width = Math.abs(box.width) * view.scale;
-    const height = Math.abs(box.height) * view.scale;
-    const centre = sceneToScreen(view, rendered, {
-      x: box.x + box.width / 2,
-      y: box.y + box.height / 2,
-    });
-    return {
-      left: centre.x - width / 2,
-      top: centre.y - height / 2,
-      width,
-      height,
-      rotate: angle,
-    };
-  }
-
-  function fitScaleFor(rendered, width, height) {
-    if (rendered === null || rendered.width <= 0 || rendered.height <= 0) return 1;
-    if (width < 8 || height < 8) return 1;
-    const raw = Math.min(width / rendered.width, height / rendered.height) * FIT_MARGIN;
-    return Math.min(MAX_SCALE, Math.max(MIN_SCALE, raw));
-  }
-
-  /**
-   * Render one scene on a pan/zoom surface.
-   *
-   * This is a *viewer*: drag pans, ctrl/meta + wheel (or a pinch) zooms at the
-   * cursor, shift-drag marquees, click selects, double-click fits. Nothing here
-   * mutates the scene — selection never leaves the plugin.
-   */
-  function SceneCanvas({ rendered, scene, t, error, status = 'ready', onDoubleClick }) {
-    const hostRef = useRef(null);
-    const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
-    const [hostSize, setHostSize] = useState({ w: 0, h: 0 });
-    const [dragging, setDragging] = useState(false);
-    const [selection, setSelection] = useState([]);
-    const [marquee, setMarquee] = useState(null);
-    const dragRef = useRef(null);
-    const pointersRef = useRef(new Map());
-    const pinchRef = useRef(null);
-    const sizeRef = useRef({ w: 0, h: 0, fitScale: 1 });
-    const viewRef = useRef(view);
-    const fitRef = useRef(null);
-    const renderedRef = useRef(rendered);
-    const failed = (error !== undefined && error !== null) || status === 'error';
-    viewRef.current = view;
-    renderedRef.current = rendered;
-
-    const geometries = useMemo(() => {
-      if (scene === null || scene === undefined) return [];
+    async function fetchExtraFonts(ctx, element) {
+      if (typeof navigator === "undefined" || typeof navigator.userAgent !== "string")
+        return;
+      const controller = typeof AbortController === "function" ? new AbortController() : null;
+      const timer = controller === null ? null : setTimeout(() => controller.abort(), 4e3);
+      let listed;
       try {
-        return elementGeometries(scene.elements);
+        listed = await fetch(String(resolveHostUrl(ctx, "excalidraw/api/fonts")), {
+          credentials: "same-origin",
+          ...controller === null ? {} : { signal: controller.signal }
+        });
+      } finally {
+        if (timer !== null)
+          clearTimeout(timer);
+      }
+      if (!listed.ok)
+        return;
+      const body = await listed.json();
+      const extra = Array.isArray(body?.extra) ? body.extra : [];
+      const rules = extra.map((font) => {
+        if (typeof font?.family !== "string" || typeof font?.url !== "string")
+          return "";
+        const url = String(resolveHostUrl(ctx, font.url.replace(/^\/+/, "")));
+        const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
+        return `@font-face{font-family:'${font.family}';src:url("${url}") format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"};font-display:swap${range}}`;
+      }).filter((rule) => rule !== "");
+      if (rules.length === 0)
+        return;
+      element.textContent = `${element.textContent}
+${rules.join("\n")}`;
+    }
+    function ensureStyles() {
+      if (typeof document === "undefined")
+        return () => {
+        };
+      if (document.getElementById(STYLE_ID) !== null)
+        return () => {
+        };
+      const style = document.createElement("style");
+      style.id = STYLE_ID;
+      style.textContent = CSS;
+      document.head.appendChild(style);
+      return () => {
+        if (style.parentNode !== null)
+          style.parentNode.removeChild(style);
+      };
+    }
+    function downloadBlob(filename, blob) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.rel = "noopener";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4e3);
+    }
+    const SHIPPED_FAMILY = Object.freeze({
+      // Family 5 falls through to Virgil in the renderer stack (Excalifont is not
+      // redistributable), so its exports need Virgil embedded too.
+      1: "Virgil",
+      5: "Virgil",
+      7: "Lilita One",
+      8: "Comic Shanns"
+    });
+    const SYSTEM_FAMILY_KEYS = /* @__PURE__ */ new Set([2, 3, 4, 6]);
+    function base64Of(buffer) {
+      const bytes = new Uint8Array(buffer);
+      let binary = "";
+      for (let index = 0; index < bytes.length; index += 32768) {
+        binary += String.fromCharCode(...bytes.subarray(index, index + 32768));
+      }
+      return btoa(binary);
+    }
+    const fontBytes = /* @__PURE__ */ new Map();
+    const DEFAULT_FAMILY_KEY = 5;
+    function parseUnicodeRange(value) {
+      if (typeof value !== "string" || value === "")
+        return null;
+      const ranges = [];
+      for (const part of value.split(",")) {
+        const match = /^\s*U\+([0-9a-f]+)(?:-([0-9a-f]+))?\s*$/i.exec(part);
+        if (match === null)
+          continue;
+        const lo = Number.parseInt(match[1], 16);
+        const hi = match[2] === void 0 ? lo : Number.parseInt(match[2], 16);
+        if (Number.isFinite(lo) && Number.isFinite(hi))
+          ranges.push([lo, hi]);
+      }
+      return ranges.length === 0 ? null : ranges;
+    }
+    function matchesUnicodeRange(range, text) {
+      const ranges = parseUnicodeRange(range);
+      if (ranges === null)
+        return true;
+      for (const character of text) {
+        const code = character.codePointAt(0);
+        if (ranges.some(([lo, hi]) => code >= lo && code <= hi))
+          return true;
+      }
+      return false;
+    }
+    function fontCharacters(scene) {
+      const families = /* @__PURE__ */ new Set();
+      let characters = "";
+      const add = (rawKey, text) => {
+        const key = Number(rawKey ?? DEFAULT_FAMILY_KEY);
+        if (SYSTEM_FAMILY_KEYS.has(key))
+          return;
+        const family = SHIPPED_FAMILY[key] ?? SHIPPED_FAMILY[DEFAULT_FAMILY_KEY];
+        if (family === void 0)
+          return;
+        families.add(family);
+        characters += String(text ?? "");
+      };
+      for (const element of scene?.elements ?? []) {
+        if (element === null || typeof element !== "object" || element.isDeleted === true)
+          continue;
+        if (element.type === "text")
+          add(element.fontFamily, element.text);
+        else if (element.type === "frame" && typeof element.name === "string" && element.name !== "") {
+          add(DEFAULT_FAMILY_KEY, element.name);
+        }
+      }
+      return { families, characters };
+    }
+    let extraFontList = null;
+    async function extraFontEntries(ctx) {
+      if (extraFontList !== null)
+        return extraFontList;
+      try {
+        const response = await fetch(String(resolveHostUrl(ctx, "excalidraw/api/fonts")), { credentials: "same-origin" });
+        if (!response.ok)
+          return [];
+        const body = await response.json();
+        extraFontList = Array.isArray(body?.extra) ? body.extra : [];
       } catch {
         return [];
       }
-    }, [scene]);
-    const geometriesRef = useRef(geometries);
-    geometriesRef.current = geometries;
-    const selectionRef = useRef(selection);
-    selectionRef.current = selection;
-
-    // A new scene invalidates the old selection indexes.
-    const sceneKey = rendered === null ? 'none' : `${rendered.width}:${rendered.height}:${rendered.svg.length}`;
-    useEffect(() => {
-      setSelection([]);
-      setMarquee(null);
-    }, [sceneKey]);
-
-    const fit = useCallback(() => {
-      const host = hostRef.current;
-      if (host === null) return;
-      const box = host.getBoundingClientRect();
-      if (box.width < 8 || box.height < 8) return;
-      const scale = fitScaleFor(renderedRef.current, box.width, box.height);
-      sizeRef.current = { w: box.width, h: box.height, fitScale: scale };
-      setHostSize({ w: box.width, h: box.height });
-      setView({ scale, x: 0, y: 0 });
-    }, []);
-
-    useEffect(() => {
-      fit();
-    }, [fit, rendered]);
-
-    fitRef.current = fit;
-    const mounted = rendered !== null;
-
-    // The surface is resizable (sidebar drag, window resize): re-fit only while
-    // the reader has not shaped the view by hand.
-    useEffect(() => {
-      const host = hostRef.current;
-      if (host === null || typeof ResizeObserver === 'undefined') return undefined;
-      let pending = null;
-      const observer = new ResizeObserver(() => {
-        if (pending !== null) clearTimeout(pending);
-        pending = setTimeout(() => {
-          pending = null;
-          const box = host.getBoundingClientRect();
-          sizeRef.current = { w: box.width, h: box.height, fitScale: sizeRef.current.fitScale };
-          setHostSize({ w: box.width, h: box.height });
-          const rest = viewRef.current;
-          const fitted = rest.x === 0 && rest.y === 0
-            && Math.abs(rest.scale - sizeRef.current.fitScale) < 1e-6;
-          if (fitted) fitRef.current?.();
-        }, 60);
-      });
-      observer.observe(host);
-      return () => {
-        if (pending !== null) clearTimeout(pending);
-        observer.disconnect();
-      };
-    }, [mounted]);
-
-    // Wheel / trackpad: pan is the default, ctrl/meta (pinch) zooms at the cursor.
-    useEffect(() => {
-      const host = hostRef.current;
-      if (host === null) return undefined;
-      const onWheel = (event) => {
-        if (renderedRef.current === null) return;
-        event.preventDefault();
-        const rect = host.getBoundingClientRect();
-        const point = {
-          x: event.clientX - (rect.left + rect.width / 2),
-          y: event.clientY - (rect.top + rect.height / 2),
-        };
-        const intent = wheelIntent(event);
-        if (intent === 'zoom') {
-          const factor = wheelZoomFactor(event.deltaY, event.deltaMode);
-          setView((current) => zoomAt(current, point, factor));
-          return;
+      return extraFontList;
+    }
+    function stackNamesOf(scene) {
+      const names = /* @__PURE__ */ new Set();
+      for (const element of scene?.elements ?? []) {
+        if (element === null || typeof element !== "object" || element.isDeleted === true)
+          continue;
+        let key;
+        if (element.type === "text")
+          key = element.fontFamily ?? DEFAULT_FAMILY_KEY;
+        else if (element.type === "frame" && typeof element.name === "string" && element.name !== "")
+          key = DEFAULT_FAMILY_KEY;
+        else
+          continue;
+        const stack = typeof fontStackOf === "function" ? fontStackOf(key) : "";
+        for (const name of String(stack).split(",")) {
+          const clean = name.trim().replace(/^['"]|['"]$/g, "");
+          if (clean !== "")
+            names.add(clean);
         }
-        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1;
-        const dx = intent === 'pan-x' ? -(event.deltaY || event.deltaX) * unit : -(event.deltaX || 0) * unit;
-        const dy = intent === 'pan-x' ? 0 : -(event.deltaY || 0) * unit;
-        setView((current) => panBy(current, dx, dy));
-      };
-      host.addEventListener('wheel', onWheel, { passive: false });
-      return () => host.removeEventListener('wheel', onWheel);
-    }, [mounted]);
-
-    /** Host-relative point of a pointer/mouse event. */
-    const pointOf = useCallback((event) => {
-      const host = hostRef.current;
-      if (host === null) return { x: 0, y: 0 };
-      const rect = host.getBoundingClientRect();
-      return { x: event.clientX - (rect.left + rect.width / 2), y: event.clientY - (rect.top + rect.height / 2) };
-    }, []);
-
-    const selectAt = useCallback((scenePoint, additive) => {
-      const hit = hitTestGeometry(geometriesRef.current, scenePoint, HIT_SLOP);
-      const ids = selectionRef.current;
-      if (hit === null) {
-        if (!additive) setSelection([]);
+      }
+      return names;
+    }
+    async function embedExtraFonts(ctx, scene, embedded, rules) {
+      const names = stackNamesOf(scene);
+      if (names.size === 0)
         return;
+      const entries = await extraFontEntries(ctx);
+      for (const entry of entries) {
+        if (typeof entry?.family !== "string" || typeof entry?.url !== "string")
+          continue;
+        if (!names.has(entry.family) || embedded.has(entry.family))
+          continue;
+        try {
+          const response = await fetch(String(resolveHostUrl(ctx, entry.url.replace(/^\/+/, ""))), { credentials: "same-origin" });
+          if (!response.ok)
+            continue;
+          const data = base64Of(await response.arrayBuffer());
+          const range = entry.unicodeRange ? `;unicode-range:${entry.unicodeRange}` : "";
+          rules.push(`@font-face{font-family:'${entry.family}';src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:${entry.weight ?? 400};font-style:${entry.style ?? "normal"}${range}}`);
+          embedded.add(entry.family);
+        } catch {
+        }
       }
-      const key = hit.id;
-      if (!additive) {
-        setSelection([key]);
-        return;
+    }
+    async function exportFonts(ctx, scene) {
+      const { families: used, characters } = fontCharacters(scene);
+      if (used.size === 0)
+        return { css: "", families: [] };
+      const embedded = /* @__PURE__ */ new Set();
+      const rules = [];
+      for (const font of FONTS) {
+        if (!used.has(font.family))
+          continue;
+        if (font.unicodeRange && !matchesUnicodeRange(font.unicodeRange, characters))
+          continue;
+        try {
+          let data = fontBytes.get(font.file);
+          if (data === void 0) {
+            const response = await fetch(fontUrl(ctx, font));
+            if (!response.ok)
+              continue;
+            data = base64Of(await response.arrayBuffer());
+            fontBytes.set(font.file, data);
+          }
+          const range = font.unicodeRange ? `;unicode-range:${font.unicodeRange}` : "";
+          rules.push(`@font-face{font-family:'${font.family}';src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:${font.weight ?? 400};font-style:${font.style ?? "normal"}${range}}`);
+          embedded.add(font.family);
+        } catch {
+        }
       }
-      setSelection(ids.includes(key) ? ids.filter((id) => id !== key) : [...ids, key]);
-    }, []);
-
-    const onPointerDown = useCallback((event) => {
-      if (renderedRef.current === null) return;
-      // Buttons inside the canvas (zoom controls) keep their own behaviour.
-      if (event.target !== event.currentTarget && event.target?.dataset?.noPan === 'true') return;
-      pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      if (pointersRef.current.size === 2) {
-        const [a, b] = [...pointersRef.current.values()];
-        pinchRef.current = {
-          distance: Math.hypot(a.x - b.x, a.y - b.y) || 1,
-          mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
-          view,
-        };
-        dragRef.current = null;
-        setDragging(false);
-        return;
-      }
-      if (event.button !== 0 && event.button !== 1) return;
-      if (event.button === 1) event.preventDefault();
-      // Keyboard shortcuts apply to the canvas the reader just touched.
-      event.currentTarget.focus?.({ preventScroll: true });
-      const marqueeMode = event.button === 0 && event.shiftKey === true;
-      dragRef.current = {
-        mode: marqueeMode ? 'marquee' : 'pan',
-        button: event.button,
-        startClient: { x: event.clientX, y: event.clientY },
-        startView: view,
-        startPoint: pointOf(event),
-        moved: false,
-      };
-      if (!marqueeMode) setDragging(true);
-      event.currentTarget.setPointerCapture?.(event.pointerId);
-    }, [pointOf, view]);
-
-    const onPointerMove = useCallback((event) => {
-      const pointers = pointersRef.current;
-      if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      // Two fingers: pinch zoom + pan, anchored at the midpoint.
-      const pinch = pinchRef.current;
-      if (pinch !== null && pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        const distance = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-        const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-        const host = hostRef.current;
-        if (host === null) return;
-        const rect = host.getBoundingClientRect();
-        const anchor = { x: mid.x - (rect.left + rect.width / 2), y: mid.y - (rect.top + rect.height / 2) };
-        const previous = { x: pinch.mid.x - (rect.left + rect.width / 2), y: pinch.mid.y - (rect.top + rect.height / 2) };
-        const zoomed = zoomAt(pinch.view, previous, distance / pinch.distance);
-        setView(panBy(zoomed, anchor.x - previous.x, anchor.y - previous.y));
-        return;
-      }
-      const drag = dragRef.current;
-      if (drag === null) return;
-      const dx = event.clientX - drag.startClient.x;
-      const dy = event.clientY - drag.startClient.y;
-      if (!drag.moved && Math.hypot(dx, dy) >= DRAG_THRESHOLD) drag.moved = true;
-      if (!drag.moved) return;
-      if (drag.mode === 'pan') {
-        setView(panBy(drag.startView, dx, dy));
-      } else {
-        setMarquee({ a: drag.startPoint, b: pointOf(event) });
-      }
-    }, [pointOf]);
-
-    const endPointer = useCallback((event) => {
-      pointersRef.current.delete(event.pointerId);
-      if (pointersRef.current.size < 2) pinchRef.current = null;
-      const drag = dragRef.current;
-      dragRef.current = null;
-      if (drag === null) return;
-      setDragging(false);
-      if (!drag.moved && drag.button === 0) {
-        selectAt(screenToScene(drag.startView, renderedRef.current, drag.startPoint), event.shiftKey === true);
-        setMarquee(null);
-        return;
-      }
-      if (drag.mode === 'marquee' && drag.moved) {
-        const current = screenToScene(viewRef.current, renderedRef.current, pointOf(event));
-        const rect = marqueeRect(drag.startPoint, current);
-        const picked = elementsInRect(geometriesRef.current, rect);
-        setSelection((ids) => {
-          const merged = new Set(event.shiftKey === true ? ids : []);
-          for (const geometry of picked) merged.add(geometry.id);
-          return [...merged];
-        });
-      }
-      setMarquee(null);
-    }, [pointOf, selectAt]);
-
-    const handleDoubleClick = useCallback((event) => {
-      const point = screenToScene(viewRef.current, renderedRef.current, pointOf(event));
-      const hit = hitTestGeometry(geometriesRef.current, point, HIT_SLOP);
-      if (hit === null) {
-        fit();
-        onDoubleClick?.();
-        return;
-      }
-      // Double-click an element: frame it (read-only "zoom to element").
-      const host = hostRef.current;
-      if (host === null) return;
-      const rect = host.getBoundingClientRect();
-      const geometry = geometriesRef.current.find((candidate) => candidate.id === hit.id);
-      if (geometry === undefined) return;
-      const width = Math.max(Math.abs(geometry.box.width), 24);
-      const height = Math.max(Math.abs(geometry.box.height), 24);
-      const scale = Math.min(USER_MAX_SCALE, Math.max(USER_MIN_SCALE,
-        Math.min(rect.width / width, rect.height / height) * 0.8));
-      const centre = sceneToScreen({ scale, x: 0, y: 0 }, renderedRef.current, {
-        x: geometry.box.x + geometry.box.width / 2,
-        y: geometry.box.y + geometry.box.height / 2,
+      await embedExtraFonts(ctx, scene, embedded, rules);
+      return { css: rules.join("\n"), families: [...embedded] };
+    }
+    async function embeddedFontCss(ctx, scene) {
+      return (await exportFonts(ctx, scene)).css;
+    }
+    function fontNotice(families) {
+      const names = Array.isArray(families) ? families : [];
+      if (names.length === 0)
+        return "";
+      const licences = names.map((family) => {
+        if (family === "Comic Shanns")
+          return "Comic Shanns (MIT, Copyright (c) 2018 Shannon Miwa and contributors)";
+        if (family === "Virgil")
+          return "Virgil (SIL OFL 1.1)";
+        if (family === "Lilita One")
+          return "Lilita One (SIL OFL 1.1, Copyright (c) 2011 Juan Montoreano)";
+        return family;
       });
-      setView({ scale, x: -centre.x, y: -centre.y });
-      setSelection([hit.id]);
-    }, [fit, onDoubleClick, pointOf]);
-
-    /** Frame the current selection (Shift+2), like Excalidraw/Figma. */
-    const zoomToSelection = useCallback(() => {
-      const host = hostRef.current;
-      const bounds = selectionBounds(geometriesRef.current, selectionRef.current);
-      if (host === null || bounds === null) return;
-      const rect = host.getBoundingClientRect();
-      const width = Math.max(bounds.maxX - bounds.minX, 24);
-      const height = Math.max(bounds.maxY - bounds.minY, 24);
-      const scale = Math.min(USER_MAX_SCALE, Math.max(USER_MIN_SCALE,
-        Math.min(rect.width / width, rect.height / height) * 0.8));
-      const centre = sceneToScreen({ scale, x: 0, y: 0 }, renderedRef.current, {
-        x: (bounds.minX + bounds.maxX) / 2,
-        y: (bounds.minY + bounds.maxY) / 2,
-      });
-      setView({ scale, x: -centre.x, y: -centre.y });
-    }, []);
-
-    const onKeyDown = useCallback((event) => {
-      const key = event.key;
-      const host = hostRef.current;
-      if (host === null) return;
-      const rect = host.getBoundingClientRect();
-      const centre = { x: 0, y: 0 };
-      if ((event.ctrlKey || event.metaKey) && (key === 'a' || key === 'A')) {
-        event.preventDefault();
-        setSelection(geometriesRef.current.map((geometry) => geometry.id));
-        return;
+      return `Rendered by dsh-excalidraw. Embedded fonts: ${licences.join("; ")}. Licence texts ship with the plugin (fonts/ directory).`;
+    }
+    function rootTagEnd(svg) {
+      if (typeof svg !== "string")
+        return -1;
+      const start = svg.indexOf("<svg");
+      if (start < 0)
+        return -1;
+      let quote = null;
+      for (let index = start + 4; index < svg.length; index += 1) {
+        const character = svg[index];
+        if (quote !== null) {
+          if (character === quote)
+            quote = null;
+          continue;
+        }
+        if (character === '"' || character === "'") {
+          quote = character;
+          continue;
+        }
+        if (character === ">")
+          return index;
       }
-      if (key === 'Escape') {
+      return -1;
+    }
+    function injectIntoRoot(svg, inner) {
+      const end = rootTagEnd(svg);
+      if (end < 0 || svg[end - 1] === "/")
+        return svg;
+      return svg.slice(0, end + 1) + inner + svg.slice(end + 1);
+    }
+    function withMetadata(svg, notice) {
+      if (typeof notice !== "string" || notice === "")
+        return svg;
+      const escaped = notice.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return injectIntoRoot(svg, `<metadata>${escaped}</metadata>`);
+    }
+    function withStyle(svg, css) {
+      if (typeof css !== "string" || css === "")
+        return svg;
+      const safe = css.replace(/\]\]>/g, "]]]]><![CDATA[>");
+      return injectIntoRoot(svg, `<style type="text/css"><![CDATA[${safe}]]></style>`);
+    }
+    const EXPORT_NOTICE = "Rendered by dsh-excalidraw. Embedded fonts: Comic Shanns (MIT), Virgil and Lilita One (SIL OFL 1.1); see the plugin's fonts/README.md.";
+    async function exportSvg(ctx, scene, svg) {
+      const { css, families } = await exportFonts(ctx, scene);
+      const styled = withStyle(svg, css);
+      return withMetadata(styled, fontNotice(families));
+    }
+    function pngInput(rendered, selfContained) {
+      return { ...rendered, svg: selfContained };
+    }
+    async function exportArtifacts(ctx, scene, rendered) {
+      const svg = await exportSvg(ctx, scene, rendered.svg);
+      return { svg, png: pngInput(rendered, svg) };
+    }
+    async function downloadSvg(filename, svg) {
+      downloadBlob(`${filename}.svg`, new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+    }
+    async function downloadPng(filename, rendered) {
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(rendered.svg)}`;
+      const image = new Image();
+      await new Promise((resolve, reject) => {
+        image.onload = () => resolve();
+        image.onerror = () => reject(new Error("the SVG could not be rasterised"));
+        image.src = svgUrl;
+      });
+      const longest = Math.max(rendered.width, 1, rendered.height);
+      const scale = Math.min(2, Math.max(MIN_PNG_SCALE, MAX_PNG_DIMENSION / longest));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(rendered.width * scale));
+      canvas.height = Math.max(1, Math.round(rendered.height * scale));
+      const context = canvas.getContext("2d");
+      if (context === null)
+        throw new Error("no 2d context");
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob((value) => value === null ? reject(new Error("the PNG could not be encoded")) : resolve(value), "image/png");
+      });
+      downloadBlob(`${filename}.png`, blob);
+    }
+    function renderSafely(scene) {
+      if (scene === null || scene === void 0)
+        return null;
+      try {
+        const stored = scene.appState !== null && typeof scene.appState === "object" ? scene.appState.viewBackgroundColor : void 0;
+        const background = typeof stored === "string" && stored.trim() !== "" ? stored : true;
+        return renderScene(scene.elements, { padding: 24, background, files: scene.files });
+      } catch (error) {
+        return { svg: "", width: 0, height: 0, error: String(error?.message ?? error) };
+      }
+    }
+    const FIT_MARGIN = 0.94;
+    const USER_MIN_SCALE = 0.02;
+    const USER_MAX_SCALE = 16;
+    const ZOOM_STEP = 1.12;
+    const PAN_STEP = 40;
+    const DRAG_THRESHOLD = 3;
+    const HIT_SLOP = 6;
+    function wheelZoomFactor(deltaY, deltaMode = 0) {
+      const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? 400 : 1;
+      const amount = Math.max(-50, Math.min(50, (Number(deltaY) || 0) / unit));
+      return Math.pow(ZOOM_STEP, -amount / 50 * 2.5);
+    }
+    function wheelIntent(event) {
+      if (event?.ctrlKey === true || event?.metaKey === true)
+        return "zoom";
+      if (event?.shiftKey === true)
+        return "pan-x";
+      return "pan";
+    }
+    function zoomAt(view, point, factor, limits = {}) {
+      const min = limits.min ?? USER_MIN_SCALE;
+      const max = limits.max ?? USER_MAX_SCALE;
+      const scale = Math.min(max, Math.max(min, view.scale * factor));
+      const applied = scale / view.scale;
+      return {
+        scale,
+        x: point.x - (point.x - view.x) * applied,
+        y: point.y - (point.y - view.y) * applied
+      };
+    }
+    function panBy(view, dx, dy) {
+      return { scale: view.scale, x: view.x + dx, y: view.y + dy };
+    }
+    function screenToScene(view, rendered, point) {
+      return {
+        x: (point.x - view.x) / view.scale + rendered.width / 2,
+        y: (point.y - view.y) / view.scale + rendered.height / 2
+      };
+    }
+    function sceneToScreen(view, rendered, point) {
+      return {
+        x: (point.x - rendered.width / 2) * view.scale + view.x,
+        y: (point.y - rendered.height / 2) * view.scale + view.y
+      };
+    }
+    function selectionBounds(geometries, ids) {
+      if (!Array.isArray(geometries) || !Array.isArray(ids) || ids.length === 0)
+        return null;
+      const wanted = new Set(ids);
+      let minX = Infinity;
+      let minY = Infinity;
+      let maxX = -Infinity;
+      let maxY = -Infinity;
+      let any = false;
+      for (const geometry of geometries) {
+        if (!wanted.has(geometry.id))
+          continue;
+        const box = geometry.box;
+        const angle = geometry.angle ?? 0;
+        const cos = Math.abs(Math.cos(angle));
+        const sin = Math.abs(Math.sin(angle));
+        const halfW = (box.width * cos + box.height * sin) / 2;
+        const halfH = (box.width * sin + box.height * cos) / 2;
+        const cx = box.x + box.width / 2;
+        const cy = box.y + box.height / 2;
+        any = true;
+        minX = Math.min(minX, cx - halfW);
+        minY = Math.min(minY, cy - halfH);
+        maxX = Math.max(maxX, cx + halfW);
+        maxY = Math.max(maxY, cy + halfH);
+      }
+      return any ? { minX, minY, maxX, maxY } : null;
+    }
+    function marqueeRect(sceneA, sceneB) {
+      return {
+        minX: Math.min(sceneA.x, sceneB.x),
+        minY: Math.min(sceneA.y, sceneB.y),
+        maxX: Math.max(sceneA.x, sceneB.x),
+        maxY: Math.max(sceneA.y, sceneB.y)
+      };
+    }
+    function geometryScreenBox(view, rendered, geometry) {
+      const box = geometry.box;
+      const angle = geometry.angle ?? 0;
+      const width = Math.abs(box.width) * view.scale;
+      const height = Math.abs(box.height) * view.scale;
+      const centre = sceneToScreen(view, rendered, {
+        x: box.x + box.width / 2,
+        y: box.y + box.height / 2
+      });
+      return {
+        left: centre.x - width / 2,
+        top: centre.y - height / 2,
+        width,
+        height,
+        rotate: angle
+      };
+    }
+    function fitScaleFor(rendered, width, height) {
+      if (rendered === null || rendered.width <= 0 || rendered.height <= 0)
+        return 1;
+      if (width < 8 || height < 8)
+        return 1;
+      const raw = Math.min(width / rendered.width, height / rendered.height) * FIT_MARGIN;
+      return Math.min(MAX_SCALE, Math.max(MIN_SCALE, raw));
+    }
+    function SceneCanvas({ rendered, scene, t, error, status = "ready", onDoubleClick }) {
+      const hostRef = useRef(null);
+      const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
+      const [hostSize, setHostSize] = useState({ w: 0, h: 0 });
+      const [dragging, setDragging] = useState(false);
+      const [selection, setSelection] = useState([]);
+      const [marquee, setMarquee] = useState(null);
+      const dragRef = useRef(null);
+      const pointersRef = useRef(/* @__PURE__ */ new Map());
+      const pinchRef = useRef(null);
+      const sizeRef = useRef({ w: 0, h: 0, fitScale: 1 });
+      const viewRef = useRef(view);
+      const fitRef = useRef(null);
+      const renderedRef = useRef(rendered);
+      const failed = error !== void 0 && error !== null || status === "error";
+      viewRef.current = view;
+      renderedRef.current = rendered;
+      const geometries = useMemo(() => {
+        if (scene === null || scene === void 0)
+          return [];
+        try {
+          return elementGeometries(scene.elements);
+        } catch {
+          return [];
+        }
+      }, [scene]);
+      const geometriesRef = useRef(geometries);
+      geometriesRef.current = geometries;
+      const selectionRef = useRef(selection);
+      selectionRef.current = selection;
+      const sceneKey = rendered === null ? "none" : `${rendered.width}:${rendered.height}:${rendered.svg.length}`;
+      useEffect(() => {
         setSelection([]);
         setMarquee(null);
-        return;
-      }
-      if (key === '+' || key === '=') {
-        event.preventDefault();
-        setView((current) => zoomAt(current, centre, ZOOM_STEP));
-        return;
-      }
-      if (key === '-' || key === '_') {
-        event.preventDefault();
-        setView((current) => zoomAt(current, centre, 1 / ZOOM_STEP));
-        return;
-      }
-      if (key === '0') {
-        event.preventDefault();
-        setView((current) => zoomAt(current, centre, 1 / current.scale));
-        return;
-      }
-      if ((key === '1' && event.shiftKey) || key === 'Home') {
-        event.preventDefault();
+      }, [sceneKey]);
+      const fit = useCallback(() => {
+        const host = hostRef.current;
+        if (host === null)
+          return;
+        const box = host.getBoundingClientRect();
+        if (box.width < 8 || box.height < 8)
+          return;
+        const scale = fitScaleFor(renderedRef.current, box.width, box.height);
+        sizeRef.current = { w: box.width, h: box.height, fitScale: scale };
+        setHostSize({ w: box.width, h: box.height });
+        setView({ scale, x: 0, y: 0 });
+      }, []);
+      useEffect(() => {
         fit();
-        return;
-      }
-      if (key === '2' && event.shiftKey) {
-        event.preventDefault();
-        zoomToSelection();
-        return;
-      }
-      const step = key === 'ArrowLeft' ? [-PAN_STEP, 0] : key === 'ArrowRight' ? [PAN_STEP, 0]
-        : key === 'ArrowUp' ? [0, -PAN_STEP] : key === 'ArrowDown' ? [0, PAN_STEP] : null;
-      if (step !== null) {
-        event.preventDefault();
-        setView((current) => panBy(current, step[0], step[1]));
-      }
-    }, [fit, zoomToSelection]);
-
-    const zoomTo = useCallback((factor) => setView((current) => zoomAt(current, { x: 0, y: 0 }, factor)), []);
-    const zoomTo100 = useCallback(() => setView((current) => zoomAt(current, { x: 0, y: 0 }, 1 / current.scale)), []);
-
-    const selectionBoxes = useMemo(() => {
-      if (selection.length === 0) return [];
-      const wanted = new Set(selection);
-      const screenView = view;
-      return geometries
-        .filter((geometry) => wanted.has(geometry.id))
-        .map((geometry) => ({ id: geometry.id, box: geometryScreenBox(screenView, rendered, geometry) }));
-    }, [geometries, rendered, selection, view]);
-
-    const marqueeBox = marquee === null ? null : (() => {
-      const a = sceneToScreen(view, rendered, marquee.a);
-      const b = sceneToScreen(view, rendered, marquee.b);
-      return { left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y) };
-    })();
-
-    if (rendered === null) {
-      const note = () => {
-        if (error !== undefined && error !== null) return `${t('error')} — ${error}`;
-        if (status === 'loading') return t('loading');
-        if (status === 'error') return t('error');
-        return `${t('empty')} ${t('emptyHint')}`;
-      };
-      return h('div', { className: 'dsh-xcal-canvas' },
-        h('div', { className: `dsh-xcal-note${failed ? ' dsh-xcal-note-error' : ''}` }, note()));
-    }
-    if (rendered.svg === '') {
-      return h('div', { className: 'dsh-xcal-canvas' },
-        h('div', { className: 'dsh-xcal-note dsh-xcal-note-error' }, rendered.error ?? t('empty')));
-    }
-
-    const zoomLabel = `${Math.round(view.scale * 100)}%`;
-    return h('div', {
-      className: `dsh-xcal-canvas${dragging ? ' dragging' : ''}`,
-      ref: hostRef,
-      tabIndex: 0,
-      role: 'application',
-      'aria-label': t('canvasHint'),
-      onPointerDown,
-      onPointerMove,
-      onPointerUp: endPointer,
-      onPointerCancel: endPointer,
-      onDoubleClick: handleDoubleClick,
-      onKeyDown,
-    },
-    h('div', { className: 'dsh-xcal-viewport' },
-      h('div', {
-        style: {
-          width: rendered.width,
-          height: rendered.height,
-          marginLeft: -rendered.width / 2,
-          marginTop: -rendered.height / 2,
-          transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
-        },
-        dangerouslySetInnerHTML: { __html: rendered.svg },
-      }),),
-    ...selectionBoxes.map((entry) => h('div', {
-      key: `sel-${entry.id}`,
-      className: 'dsh-xcal-sel',
-      style: {
-        left: entry.box.left,
-        top: entry.box.top,
-        width: entry.box.width,
-        height: entry.box.height,
-        transform: entry.box.rotate === 0 ? undefined : `rotate(${entry.box.rotate}rad)`,
-      },
-    })),
-    marqueeBox === null ? null : h('div', {
-      className: 'dsh-xcal-marquee',
-      style: { left: marqueeBox.left, top: marqueeBox.top, width: marqueeBox.width, height: marqueeBox.height },
-    }),
-    h('div', { className: 'dsh-xcal-hint' },
-      selection.length > 0 ? `${selection.length} ${t('selected')}` : t('canvasHint')),
-    h('div', { className: 'dsh-xcal-zoom' },
-      h('button', { type: 'button', className: 'dsh-xcal-zbtn', title: t('zoomOut'), 'aria-label': t('zoomOut'), 'data-no-pan': 'true', onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: () => zoomTo(1 / ZOOM_STEP) }, '−'),
-      h('button', { type: 'button', className: 'dsh-xcal-zbtn', title: t('resetZoom'), 'data-no-pan': 'true', onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: zoomTo100 }, zoomLabel),
-      h('button', { type: 'button', className: 'dsh-xcal-zbtn', title: t('zoomIn'), 'aria-label': t('zoomIn'), 'data-no-pan': 'true', onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: () => zoomTo(ZOOM_STEP) }, '+'),
-      h('button', { type: 'button', className: 'dsh-xcal-zbtn', title: t('fitToScreen'), 'aria-label': t('fitToScreen'), 'data-no-pan': 'true', onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: fit }, '⤢')));
-  }
-
-  /* data hook                                                           */
-  /* ------------------------------------------------------------------ */
-
-  function useScene(api, scope, visible, intervalMs) {
-    const [state, setState] = useState({
-      status: 'idle', scene: null, slug: undefined, items: [], revision: undefined,
-      updatedAt: undefined, error: null, refreshing: false, etag: undefined, at: null,
-    });
-    const etagRef = useRef(undefined);
-    const revEtagRef = useRef(undefined);
-    // Each load takes a ticket; only the newest one may apply its result. A
-    // late poll answer must not overwrite a scene the reader just picked.
-    const seqRef = useRef(0);
-    // The ETag belongs to one workspace: reusing it after a session switch can
-    // 304 a DIFFERENT scene into this tab.
-    const etagSessionRef = useRef(undefined);
-    const aliveRef = useRef(true);
-    // True once the reader picked a scene themselves: a later agent refresh must
-    // not yank them elsewhere. Cleared by a session switch or by following.
-    const pinnedRef = useRef(false);
-    const stateRef = useRef(state);
-    useEffect(() => { stateRef.current = state; }, [state]);
-
-    useEffect(() => {
-      aliveRef.current = true;
-      return () => { aliveRef.current = false; };
-    }, []);
-
-    const sessionId = scope?.sessionId;
-
-    const load = useCallback(async (slug, { silent = false } = {}) => {
-      if (sessionId === undefined) {
-        setState((current) => ({ ...current, status: 'error', error: 'no-session' }));
-        return;
-      }
-      if (etagSessionRef.current !== sessionId) {
-        etagSessionRef.current = sessionId;
-        pinnedRef.current = false;
-        etagRef.current = undefined;
-        setState((current) => ({ ...current, scene: null, slug: undefined, items: [], revision: undefined, updatedAt: undefined, error: null }));
-      }
-      if (!silent) setState((current) => ({ ...current, status: current.scene === null ? 'loading' : current.status }));
-      const seq = seqRef.current + 1;
-      seqRef.current = seq;
-      const current_ = () => seq === seqRef.current && aliveRef.current;
-      try {
-        const listed = await api.scenes({ sessionId });
-        const items = listed.payload?.items ?? [];
-        const wanted = pickSceneSlug(items, slug);
-        if (!current_()) return;
-        const loaded = await api.scene({ sessionId, slug: wanted }, etagRef.current);
-        if (!current_()) return;
-        if (loaded.notModified === true) {
-          setState((current) => ({ ...current, status: 'ready', error: null, at: new Date() }));
-          return;
-        }
-        const scene = parseScene(loaded.payload?.scene ?? loaded.payload);
-        if (scene === null) throw Object.assign(new Error('scene document is not an Excalidraw scene'), { code: 'bad-scene' });
-        etagRef.current = loaded.etag;
-        const meta = items.find((entry) => entry.slug === wanted);
-        if (meta === undefined) pinnedRef.current = false;
-        if (!current_()) return;
-        setState((current) => ({
-          ...current,
-          status: 'ready',
-          scene,
-          slug: wanted,
-          items,
-          revision: Number(listed.payload?.revision ?? current.revision ?? 0),
-          updatedAt: meta?.updatedAt,
-          sceneId: meta?.sceneId,
-          error: null,
-          at: new Date(),
-        }));
-      } catch (error) {
-        if (!aliveRef.current) return;
-        if (error?.code === 'no-scene' || error?.status === 400 && /no-scene/.test(String(error?.code ?? ''))) {
-          // The pinned scene is gone: unpin BEFORE any await/return so the tab
-          // follows whatever exists next instead of wedging on a dead slug.
-          pinnedRef.current = false;
-          etagRef.current = undefined;
-          setState((current) => ({ ...current, status: 'empty', scene: null, slug: undefined, items: [], error: null }));
-          return;
-        }
-        // Keep the last good scene, but say so: a failure must be visible.
-        setState((current) => ({ ...current, status: current.scene === null ? 'error' : 'ready', error: error?.message ?? String(error) }));
-      }
-    }, [api, sessionId]);
-
-    useEffect(() => {
-      if (sessionId === undefined) return undefined;
-      load(undefined);
-      return undefined;
-    }, [load, sessionId]);
-
-    useEffect(() => {
-      if (sessionId === undefined || visible !== true) return undefined;
-      let cancelled = false;
-      let inFlight = false;
-      const period = Math.min(POLL_CEIL, Math.max(POLL_FLOOR, Number(intervalMs) || 1500));
-      const timer = setInterval(async () => {
-        // A slow request must not stack new polls behind it.
-        if (cancelled || inFlight || (typeof document !== 'undefined' && document.visibilityState !== 'visible')) return;
-        inFlight = true;
-        try {
-          const rev = await api.rev({ sessionId }, revEtagRef.current);
-          if (cancelled) return;
-          const asked = Number(rev.payload?.pollMs);
-          if (Number.isFinite(asked) && asked >= POLL_FLOOR && asked <= POLL_CEIL && asked !== hostPollMs) {
-            hostPollMs = asked;
-            setState((current) => ({ ...current }));
-          }
-          if (rev.notModified === true) return;
-          revEtagRef.current = rev.etag;
-          const next = Number(rev.payload?.revision ?? 0);
-          const current = stateRef.current;
-          if (current.revision !== undefined && next === Number(current.revision)) {
-            // An unchanged revision is not enough if the last scene load failed:
-            // retry it, or the view stays on a stale picture forever.
-            if (current.error !== null && current.error !== undefined) await load(followTarget(pinnedRef.current, current.slug), { silent: true });
+      }, [fit, rendered]);
+      fitRef.current = fit;
+      const mounted = rendered !== null;
+      useEffect(() => {
+        const host = hostRef.current;
+        if (host === null || typeof ResizeObserver === "undefined")
+          return void 0;
+        let pending = null;
+        const observer = new ResizeObserver(() => {
+          if (pending !== null)
+            clearTimeout(pending);
+          pending = setTimeout(() => {
+            pending = null;
+            const box = host.getBoundingClientRect();
+            sizeRef.current = { w: box.width, h: box.height, fitScale: sizeRef.current.fitScale };
+            setHostSize({ w: box.width, h: box.height });
+            const rest = viewRef.current;
+            const fitted = rest.x === 0 && rest.y === 0 && Math.abs(rest.scale - sizeRef.current.fitScale) < 1e-6;
+            if (fitted)
+              fitRef.current?.();
+          }, 60);
+        });
+        observer.observe(host);
+        return () => {
+          if (pending !== null)
+            clearTimeout(pending);
+          observer.disconnect();
+        };
+      }, [mounted]);
+      useEffect(() => {
+        const host = hostRef.current;
+        if (host === null)
+          return void 0;
+        const onWheel = (event) => {
+          if (renderedRef.current === null)
+            return;
+          event.preventDefault();
+          const rect = host.getBoundingClientRect();
+          const point = {
+            x: event.clientX - (rect.left + rect.width / 2),
+            y: event.clientY - (rect.top + rect.height / 2)
+          };
+          const intent = wheelIntent(event);
+          if (intent === "zoom") {
+            const factor = wheelZoomFactor(event.deltaY, event.deltaMode);
+            setView((current) => zoomAt(current, point, factor));
             return;
           }
-          etagRef.current = undefined;
-          // Not pinned: follow the scene that was just refreshed instead of
-          // re-fetching whichever one this tab happened to show.
-          await load(followTarget(pinnedRef.current, current.slug), { silent: true });
-        } catch (error) {
-          // A failed poll keeps the last good scene but says so, and it keeps
-          // retrying the scene load instead of consuming the revision silently.
-          if (!aliveRef.current) return;
-          setState((current) => ({ ...current, error: error?.message ?? String(error) }));
-        } finally {
-          inFlight = false;
-        }
-      }, period);
-      return () => { cancelled = true; clearInterval(timer); };
-    }, [api, sessionId, visible, intervalMs, load]);
-
-    const refresh = useCallback(async (slug) => {
-      setState((current) => ({ ...current, refreshing: true, error: null }));
-      try {
-        // Only the slug: the host resolves the scene id this slug currently
-        // holds, so a stale id in this tab can never overwrite a newer scene.
-        const result = await api.refresh({ sessionId, slug });
-        const payload = result.payload ?? {};
-        if (payload.ok === false) throw Object.assign(new Error(payload.message ?? 'refresh failed'), { code: payload.error });
-        etagRef.current = undefined;
-        await load(payload.slug ?? slug, { silent: true });
-      } catch (error) {
-        if (aliveRef.current) setState((current) => ({ ...current, error: error?.message ?? String(error) }));
-      } finally {
-        if (aliveRef.current) setState((current) => ({ ...current, refreshing: false }));
-      }
-    }, [api, sessionId, load]);
-
-    const pick = useCallback((slug) => {
-      pinnedRef.current = true;
-      return load(slug);
-    }, [load]);
-
-    /** Drop the pin and follow the newest scene again. */
-    const unpin = useCallback(() => {
-      pinnedRef.current = false;
-      return load(undefined);
-    }, [load]);
-
-    return { ...state, refresh, load, pick, unpin };
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* the tab                                                             */
-  /* ------------------------------------------------------------------ */
-
-  function DesignTab({ ctx, store, scope, visible }) {
-    const api = useMemo(() => createApi(ctx), [ctx]);
-    const t = useMemo(() => createTranslate(ctx), [ctx]);
-    // The two settings the descriptor declares are real: they live in the
-    // sidebar's own prefs document under `pluginSettings[id]`.
-    // The host owns the poll interval (config.pollIntervalMs) and the auto-open
-    // decision (config.autoOpen); both reach the client through /rev and focus.
-    const tab = useScene(api, scope, visible, hostPollMs);
-    const rendered = useMemo(() => renderSafely(tab.scene), [tab.scene]);
-    const [exportError, setExportError] = useState(null);
-    const [exporting, setExporting] = useState(false);
-    const canExport = rendered !== null && rendered.svg !== '' && !exporting;
-    const fileName = tab.slug ?? 'excalidraw-scene';
-
-    const doExport = useCallback(async (kind) => {
-      if (!canExport) return;
-      setExportError(null);
-      setExporting(true);
-      try {
-        // Both formats go through the self-contained SVG: a downloaded file (and
-        // the <img> the PNG path draws) is a separate document where the page's
-        // @font-face rules do not apply, so the fonts have to be embedded.
-        const artifacts = await exportArtifacts(ctx, tab.scene, rendered);
-        if (kind === 'svg') await downloadSvg(fileName, artifacts.svg);
-        else await downloadPng(fileName, artifacts.png);
-      } catch (error) {
-        setExportError(String(error?.message ?? error));
-      } finally {
-        setExporting(false);
-      }
-    }, [canExport, ctx, fileName, rendered, tab.scene]);
-
-    const subtitle = tab.status === 'ready' && tab.scene !== null
-      ? `${tab.slug ?? 'architecture'} · ${tab.scene.elements.length} ${t('elements')}`
-      : tab.status === 'empty' ? t('noScene')
-        : tab.status === 'error' ? t('error') : t('loading');
-
-    const failed = tab.status === 'error' || (tab.error !== null && tab.error !== undefined) || exportError !== null;
-    return h('div', { className: 'dsh-xcal' },
-      h('div', { className: 'dsh-xcal-head' },
-        h('div', { className: 'dsh-xcal-titles' },
-          h('div', { className: 'dsh-xcal-title' }, t('title')),
-          h('div', { className: 'dsh-xcal-sub' }, subtitle)),
-        tab.revision === undefined ? null : h('span', { className: 'dsh-xcal-rev' }, `rev ${tab.revision}`)),
-      h('div', { className: 'dsh-xcal-tools' },
-        h('button', {
-          type: 'button',
-          className: 'dsh-xcal-btn dsh-xcal-btn-primary',
-          title: tab.status === 'empty' ? t('emptyHint') : t('refreshTitle'),
-          disabled: tab.refreshing || tab.status === 'empty',
-          onClick: () => tab.refresh(tab.slug),
-        }, t('refresh')),
-        tab.items.length > 1
-          ? h('select', {
-            className: 'dsh-xcal-select',
-            value: tab.slug ?? '',
-            onChange: (event) => {
-              tab.pick(event.target.value);
-            },
-          }, tab.items.map((entry) => h('option', { key: entry.slug, value: entry.slug }, entry.name ?? entry.slug)))
-          : null,
-        tab.status === 'empty'
-          ? h('button', {
-            type: 'button', className: 'dsh-xcal-btn', title: t('emptyHint'),
-            onClick: () => tab.unpin(),
-          }, t('follow'))
-          : null,
-        h('span', { className: 'dsh-xcal-grow' }),
-        h('button', {
-          type: 'button', className: 'dsh-xcal-btn', title: t('exportSvgTitle'),
-          disabled: !canExport, onClick: () => doExport('svg'),
-        }, t('exportSvg')),
-        h('button', {
-          type: 'button', className: 'dsh-xcal-btn', title: t('exportPngTitle'),
-          disabled: !canExport, onClick: () => doExport('png'),
-        }, t('exportPng')),
-        h('span', { className: 'dsh-xcal-rev' }, t('readonly'))),
-      h(SceneCanvas, { rendered, scene: tab.scene, t, error: tab.error, status: tab.status }),
-      h('div', { className: 'dsh-xcal-foot' },
-        h('span', { className: `dsh-xcal-dot${failed ? ' error' : ''}` }),
-        h('span', { title: tab.error ?? exportError ?? '' }, tab.status === 'empty'
-          ? t('noScene')
-          : failed
-          ? `${tab.error !== null && tab.error !== undefined ? t('error') : t('exportFailed')}: ${String(tab.error ?? exportError ?? '').slice(0, 60)}`
-          : tab.updatedAt !== undefined
-            ? `${t('updated')} ${formatClock(tab.updatedAt)}`
-            : tab.status === 'ready' ? `${tab.scene?.elements.length ?? 0} ${t('elements')}` : t('loading'))));
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* the file viewer                                                     */
-  /* ------------------------------------------------------------------ */
-
-  function FileScene({ ctx, content, path, title }) {
-    const t = useMemo(() => createTranslate(ctx), [ctx]);
-    const scene = useMemo(() => parseScene(content ?? ''), [content]);
-    const rendered = useMemo(() => renderSafely(scene), [scene]);
-    const label = title ?? path?.split('/').pop() ?? 'scene';
-    const [viewerError, setViewerError] = useState(null);
-    const stem = (path?.split('/').pop() ?? 'scene').replace(/\.excalidraw(\.json)?$/i, '');
-    return h('div', { className: 'dsh-xcal' },
-      h('div', { className: 'dsh-xcal-head' },
-        h('div', { className: 'dsh-xcal-titles' },
-          h('div', { className: 'dsh-xcal-title' }, label),
-          h('div', { className: 'dsh-xcal-sub' }, scene === null ? t('error') : `${scene.elements.length} ${t('elements')}`))),
-      h('div', { className: 'dsh-xcal-tools' },
-        h('span', { className: 'dsh-xcal-grow' }),
-        h('button', {
-          type: 'button', className: 'dsh-xcal-btn', title: t('exportSvgTitle'),
-          disabled: rendered === null || rendered.svg === '',
-          onClick: async () => {
-            setViewerError(null);
-            try {
-              const artifacts = await exportArtifacts(ctx, scene, rendered);
-              await downloadSvg(stem, artifacts.svg);
-            } catch (error) {
-              setViewerError(String(error?.message ?? error));
-            }
-          },
-        }, t('exportSvg'))),
-      h(SceneCanvas, {
-        rendered,
-        scene,
-        t,
-        error: viewerError,
-        status: scene === null ? 'error' : 'ready',
-      }),
-      h('div', { className: 'dsh-xcal-foot' },
-        h('span', { className: `dsh-xcal-dot${viewerError !== null ? ' error' : ''}` }),
-        h('span', { title: viewerError ?? '' }, viewerError === null ? t('readonly') : `${t('exportFailed')}: ${viewerError.slice(0, 60)}`)));
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* wiring                                                              */
-  /* ------------------------------------------------------------------ */
-
-  const ICON = h('svg', {
-    viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none',
-    stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', 'aria-hidden': true,
-  },
-  h('rect', { x: 2.5, y: 4.5, width: 7, height: 5, rx: 1.4 }),
-  h('rect', { x: 14.5, y: 14.5, width: 7, height: 5, rx: 1.4 }),
-  h('path', { d: 'M9.5 7h2.8a2 2 0 0 1 2 2v5.6' }),
-  h('path', { d: 'M13.4 12.9l1 1.6 1.6-1' }));
-
-  function iconOf(size) {
-    return h('svg', {
-      viewBox: '0 0 24 24', width: size ?? 16, height: size ?? 16, fill: 'none',
-      stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', 'aria-hidden': true,
-    },
-    h('rect', { x: 2.5, y: 4.5, width: 7, height: 5, rx: 1.4 }),
-    h('rect', { x: 14.5, y: 14.5, width: 7, height: 5, rx: 1.4 }),
-    h('path', { d: 'M9.5 7h2.8a2 2 0 0 1 2 2v5.6' }),
-    h('path', { d: 'M13.4 12.9l1 1.6 1.6-1' }));
-  }
-
-  /** Poll the workspace's scene pointer and open the tab when a refresh lands. */
-  /**
-   * DSH's `uiConversation.binding(session).activate(id)` only knows registered
-   * *target builders* (chat, trajectory, tool history); a slot view id such as
-   * `excalidraw` is not one of them, and the call silently does nothing. The
-   * visible tab is driven by the Chat target's own store, which a plugin cannot
-   * write, so on a stock DSH the Excalidraw view opens by clicking its tab. With
-   * better-sidebar `openTab` does auto-open. Returns true only when such a
-   * target genuinely exists, so a future DSH can light this path up again.
-   */
-  function activateNativeView(ctx, sessionId) {
-    if (typeof sessionId !== 'string' || sessionId === '') return false;
-    try {
-      const conversation = typeof ctx.get === 'function' ? ctx.get('uiConversation') : undefined;
-      const known = conversation?.views?.get?.(TAB_TYPE);
-      if (known === undefined) return false;
-      const binding = conversation.binding?.(sessionId);
-      if (typeof binding?.activate !== 'function') return false;
-      binding.activate(TAB_TYPE);
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  /**
-   * Poll the durable focus pointer. `mode: 'tab'` opens the better-sidebar tab;
-   * `mode: 'native'` activates the conversation view (stock DSH). Exactly one
-   * watcher is installed per profile, so a refresh never opens two surfaces.
-   */
-  function watchFocus(ctx, service, t, options = {}) {
-    if (typeof document === 'undefined' || typeof window === 'undefined') return () => {};
-    let handled = Symbol('none');
-    let timer = null;
-    let stopped = false;
-    const api = createApi(ctx);
-    const tick = async () => {
-      if (stopped) return;
-      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
-      try {
-        const response = await api.focus();
-        const focus = response.payload?.focus;
-        if (focus === undefined || focus === null || focus.sessionId === undefined) return;
-
-        if (handled === focus.at) return;
-        let opened = false;
-        try {
-          if (service !== undefined && typeof service.openTab === 'function') {
-            service.openTab({ type: TAB_TYPE, title: t('title') }, { sessionId: focus.sessionId });
-            opened = true;
-          } else if (options.mode === 'native') {
-            // Stock DSH: activate the registered conversation view instead.
-            opened = activateNativeView(ctx, focus.sessionId);
-          }
-        } catch {
-          opened = false;
-        }
-        // Consume the pointer only when a surface opened: a transient failure
-        // must not swallow the one auto-open this refresh produced.
-        if (opened) handled = focus.at;
-      } catch {
-        /* the watcher must never throw into the host */
-      }
-    };
-    let visibilityListener = null;
-    const kick = () => {
-      tick();
-      if (timer === null) timer = setInterval(tick, FOCUS_POLL);
-    };
-    if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
-      visibilityListener = () => {
-        if (document.visibilityState === 'visible') {
-          document.removeEventListener('visibilitychange', visibilityListener);
-          visibilityListener = null;
-          kick();
-        }
-      };
-      document.addEventListener('visibilitychange', visibilityListener);
-    } else {
-      kick();
-    }
-    return () => {
-      stopped = true;
-      if (timer !== null) clearInterval(timer);
-      timer = null;
-      if (visibilityListener !== null) document.removeEventListener('visibilitychange', visibilityListener);
-    };
-  }
-
-  return {
-    inject: [],
-    /** Test seam: pure helpers, exercised from Node with a stubbed loader. */
-    __test: {
-      parseScene, formatClock, createApi, createTranslate, pickSceneSlug, followTarget, renderSafely,
-      withStyle, withMetadata, injectIntoRoot, rootTagEnd, base64Of, embeddedFontCss, exportFonts, fontCharacters,
-      fetchExtraFonts, activateNativeView, nativeViewRequestAction, settleViewRequest,
-      wheelZoomFactor, wheelIntent, zoomAt, panBy, screenToScene, sceneToScreen,
-      marqueeRect, fitScaleFor, geometryScreenBox, selectionBounds,
-      fontNotice, exportArtifacts, injectFontFaces, fontFaceRule, pngInput,
-      matchesUnicodeRange, parseUnicodeRange,
-      DICT, LITERAL_FALLBACK, TAB_TYPE, LOCALE_NS,
-    },
-    apply(ctx) {
-      nativeCtx = ctx;
-      const disposeStyles = ensureStyles();
-      ctx.effect(() => disposeStyles, 'dsh-excalidraw: styles');
-      if (pluginTranslate === null) pluginTranslate = createTranslate(ctx);
-      const disposeFonts = injectFontFaces(ctx);
-      ctx.effect(() => disposeFonts, 'dsh-excalidraw: font faces');
-
-      // ── native DSH slot (no better-sidebar needed) ─────────────────────
-      // `slots` is DSH's own UI registry (the reference plugin uses the same
-      // service for its conversation tabs). Read it with ctx.get: a profile that
-      // does not serve it must still get the better-sidebar tab below.
-      const registerNativeView = () => {
-        const slots = typeof ctx.get === 'function' ? ctx.get('slots') : undefined;
-        if (slots === undefined || typeof slots.inject !== 'function' || typeof slots.register !== 'function') return null;
-        return slots.inject('conversation.view', () => slots.register({
-          name: 'conversation.view',
-          id: 'excalidraw',
-          order: 42,
-          // The UI calls this later, outside apply: resolve it through the
-          // module-level translate seat, never a callback-local binding.
-          label: () => (pluginTranslate !== null ? pluginTranslate('title') : 'Excalidraw'),
-          inject: (sessionId) => ({ sessionId }),
-        }, NativeDesignView)) ?? null;
-      };
-      let nativeDispose = null;
-      let disposed = false;
-      ctx.effect(() => () => { disposed = true; }, 'dsh-excalidraw: native view lifetime');
-      try {
-        nativeDispose = registerNativeView();
-      } catch (error) {
-        ctx.logger?.warn?.(`dsh-excalidraw: native conversation view not registered: ${error?.message ?? error}`);
-      }
-      // The slots service may arrive after this plugin in a lazy profile: retry
-      // once shortly after, in a browser only, without holding the page open.
-      if (nativeDispose === null && typeof navigator !== 'undefined') {
-        const timer = setTimeout(() => {
-          if (disposed) return;
-          try {
-            nativeDispose = registerNativeView();
-            if (typeof nativeDispose === 'function' && !disposed) {
-              ctx.effect(() => nativeDispose, 'dsh-excalidraw: native conversation view (late)');
-              nativeDispose = null;
-            }
-          } catch {
-            /* the better-sidebar path already covers the feature */
-          }
-        }, 1500);
-        ctx.effect(() => () => clearTimeout(timer), 'dsh-excalidraw: native view retry');
-      }
-      if (typeof nativeDispose === 'function') {
-        ctx.effect(() => nativeDispose, 'dsh-excalidraw: native conversation view');
-      }
-
-      // The watcher runs in every profile: with better-sidebar it opens the tab,
-      // without it it activates the conversation view (round 16 — it used to be
-      // registered only inside the better-sidebar callback and thus never ran).
-      const sidebarService = typeof ctx.get === 'function' ? ctx.get('betterSidebar') : undefined;
-      if (sidebarService === undefined) {
-        // No better-sidebar: the conversation view is the only surface, so its
-        // watcher is installed here (it used to be unreachable in this profile).
-        ctx.effect(
-          () => watchFocus(ctx, undefined, pluginTranslate ?? createTranslate(ctx), { mode: 'native' }),
-          'dsh-excalidraw: focus watcher (native)',
-        );
-      }
-
-      ctx.inject(['betterSidebar'], (bctx) => {
-        const service = bctx.betterSidebar;
-        if (service === undefined) {
-          bctx.logger?.warn?.('dsh-excalidraw: dsh-better-sidebar is not mounted, so the Excalidraw tab cannot register');
+          const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1;
+          const dx = intent === "pan-x" ? -(event.deltaY || event.deltaX) * unit : -(event.deltaX || 0) * unit;
+          const dy = intent === "pan-x" ? 0 : -(event.deltaY || 0) * unit;
+          setView((current) => panBy(current, dx, dy));
+        };
+        host.addEventListener("wheel", onWheel, { passive: false });
+        return () => host.removeEventListener("wheel", onWheel);
+      }, [mounted]);
+      const pointOf = useCallback((event) => {
+        const host = hostRef.current;
+        if (host === null)
+          return { x: 0, y: 0 };
+        const rect = host.getBoundingClientRect();
+        return { x: event.clientX - (rect.left + rect.width / 2), y: event.clientY - (rect.top + rect.height / 2) };
+      }, []);
+      const selectAt = useCallback((scenePoint, additive) => {
+        const hit = hitTestGeometry(geometriesRef.current, scenePoint, HIT_SLOP);
+        const ids = selectionRef.current;
+        if (hit === null) {
+          if (!additive)
+            setSelection([]);
           return;
         }
-        const t = pluginTranslate ?? createTranslate(bctx);
-
-        bctx.effect(() => service.registerTab({
-          id: TAB_TYPE,
-          title: () => t('title'),
-          description: () => t('description'),
-          icon: iconOf,
-          order: 42,
-          single: true,
-          component: (props) => h(DesignTab, { ...props, key: props.scope?.sessionId ?? 'none' }),
-        }), 'dsh-excalidraw: Excalidraw tab');
-
-        bctx.effect(() => service.registerFileViewer({
-          id: 'excalidraw:file',
-          title: () => t('title'),
-          description: () => t('readonly'),
-          icon: iconOf,
-          exts: ['excalidraw'],
-          priority: 10,
-          fetchStrategy: 'fsRead',
-          detect: (path, head) => {
-            if (/\.excalidraw\.json$/i.test(path)) return true;
-            if (head === undefined || head === null) return false;
-            const text = typeof head === 'string' ? head : new TextDecoder().decode(head);
-            return /"type"\s*:\s*"excalidraw"/.test(text);
-          },
-          component: (props) => h(FileScene, { ctx: props.ctx, content: props.content, path: props.path, title: props.title }),
-        }), 'dsh-excalidraw: file viewer');
-
-        bctx.effect(() => service.registerFileIcon({
-          id: 'excalidraw:icon',
-          exts: ['excalidraw'],
-          icon: () => iconOf(14),
-        }), 'dsh-excalidraw: file icon');
-
-        bctx.effect(() => watchFocus(bctx, service, t, { mode: 'tab' }), 'dsh-excalidraw: focus watcher');
+        const key = hit.id;
+        if (!additive) {
+          setSelection([key]);
+          return;
+        }
+        setSelection(ids.includes(key) ? ids.filter((id) => id !== key) : [...ids, key]);
+      }, []);
+      const onPointerDown = useCallback((event) => {
+        if (renderedRef.current === null)
+          return;
+        if (event.target !== event.currentTarget && event.target?.dataset?.noPan === "true")
+          return;
+        pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pointersRef.current.size === 2) {
+          const [a, b] = [...pointersRef.current.values()];
+          pinchRef.current = {
+            distance: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+            mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+            view
+          };
+          dragRef.current = null;
+          setDragging(false);
+          return;
+        }
+        if (event.button !== 0 && event.button !== 1)
+          return;
+        if (event.button === 1)
+          event.preventDefault();
+        event.currentTarget.focus?.({ preventScroll: true });
+        const marqueeMode = event.button === 0 && event.shiftKey === true;
+        dragRef.current = {
+          mode: marqueeMode ? "marquee" : "pan",
+          button: event.button,
+          startClient: { x: event.clientX, y: event.clientY },
+          startView: view,
+          startPoint: pointOf(event),
+          moved: false
+        };
+        if (!marqueeMode)
+          setDragging(true);
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+      }, [pointOf, view]);
+      const onPointerMove = useCallback((event) => {
+        const pointers = pointersRef.current;
+        if (pointers.has(event.pointerId))
+          pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        const pinch = pinchRef.current;
+        if (pinch !== null && pointers.size === 2) {
+          const [a, b] = [...pointers.values()];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          const host = hostRef.current;
+          if (host === null)
+            return;
+          const rect = host.getBoundingClientRect();
+          const anchor = { x: mid.x - (rect.left + rect.width / 2), y: mid.y - (rect.top + rect.height / 2) };
+          const previous = { x: pinch.mid.x - (rect.left + rect.width / 2), y: pinch.mid.y - (rect.top + rect.height / 2) };
+          const zoomed = zoomAt(pinch.view, previous, distance / pinch.distance);
+          setView(panBy(zoomed, anchor.x - previous.x, anchor.y - previous.y));
+          return;
+        }
+        const drag = dragRef.current;
+        if (drag === null)
+          return;
+        const dx = event.clientX - drag.startClient.x;
+        const dy = event.clientY - drag.startClient.y;
+        if (!drag.moved && Math.hypot(dx, dy) >= DRAG_THRESHOLD)
+          drag.moved = true;
+        if (!drag.moved)
+          return;
+        if (drag.mode === "pan") {
+          setView(panBy(drag.startView, dx, dy));
+        } else {
+          setMarquee({ a: drag.startPoint, b: pointOf(event) });
+        }
+      }, [pointOf]);
+      const endPointer = useCallback((event) => {
+        pointersRef.current.delete(event.pointerId);
+        if (pointersRef.current.size < 2)
+          pinchRef.current = null;
+        const drag = dragRef.current;
+        dragRef.current = null;
+        if (drag === null)
+          return;
+        setDragging(false);
+        if (!drag.moved && drag.button === 0) {
+          selectAt(screenToScene(drag.startView, renderedRef.current, drag.startPoint), event.shiftKey === true);
+          setMarquee(null);
+          return;
+        }
+        if (drag.mode === "marquee" && drag.moved) {
+          const current = screenToScene(viewRef.current, renderedRef.current, pointOf(event));
+          const rect = marqueeRect(drag.startPoint, current);
+          const picked = elementsInRect(geometriesRef.current, rect);
+          setSelection((ids) => {
+            const merged = new Set(event.shiftKey === true ? ids : []);
+            for (const geometry of picked)
+              merged.add(geometry.id);
+            return [...merged];
+          });
+        }
+        setMarquee(null);
+      }, [pointOf, selectAt]);
+      const handleDoubleClick = useCallback((event) => {
+        const point = screenToScene(viewRef.current, renderedRef.current, pointOf(event));
+        const hit = hitTestGeometry(geometriesRef.current, point, HIT_SLOP);
+        if (hit === null) {
+          fit();
+          onDoubleClick?.();
+          return;
+        }
+        const host = hostRef.current;
+        if (host === null)
+          return;
+        const rect = host.getBoundingClientRect();
+        const geometry = geometriesRef.current.find((candidate) => candidate.id === hit.id);
+        if (geometry === void 0)
+          return;
+        const width = Math.max(Math.abs(geometry.box.width), 24);
+        const height = Math.max(Math.abs(geometry.box.height), 24);
+        const scale = Math.min(USER_MAX_SCALE, Math.max(
+          USER_MIN_SCALE,
+          Math.min(rect.width / width, rect.height / height) * 0.8
+        ));
+        const centre = sceneToScreen({ scale, x: 0, y: 0 }, renderedRef.current, {
+          x: geometry.box.x + geometry.box.width / 2,
+          y: geometry.box.y + geometry.box.height / 2
+        });
+        setView({ scale, x: -centre.x, y: -centre.y });
+        setSelection([hit.id]);
+      }, [fit, onDoubleClick, pointOf]);
+      const zoomToSelection = useCallback(() => {
+        const host = hostRef.current;
+        const bounds = selectionBounds(geometriesRef.current, selectionRef.current);
+        if (host === null || bounds === null)
+          return;
+        const rect = host.getBoundingClientRect();
+        const width = Math.max(bounds.maxX - bounds.minX, 24);
+        const height = Math.max(bounds.maxY - bounds.minY, 24);
+        const scale = Math.min(USER_MAX_SCALE, Math.max(
+          USER_MIN_SCALE,
+          Math.min(rect.width / width, rect.height / height) * 0.8
+        ));
+        const centre = sceneToScreen({ scale, x: 0, y: 0 }, renderedRef.current, {
+          x: (bounds.minX + bounds.maxX) / 2,
+          y: (bounds.minY + bounds.maxY) / 2
+        });
+        setView({ scale, x: -centre.x, y: -centre.y });
+      }, []);
+      const onKeyDown = useCallback((event) => {
+        const key = event.key;
+        const host = hostRef.current;
+        if (host === null)
+          return;
+        const rect = host.getBoundingClientRect();
+        const centre = { x: 0, y: 0 };
+        if ((event.ctrlKey || event.metaKey) && (key === "a" || key === "A")) {
+          event.preventDefault();
+          setSelection(geometriesRef.current.map((geometry) => geometry.id));
+          return;
+        }
+        if (key === "Escape") {
+          setSelection([]);
+          setMarquee(null);
+          return;
+        }
+        if (key === "+" || key === "=") {
+          event.preventDefault();
+          setView((current) => zoomAt(current, centre, ZOOM_STEP));
+          return;
+        }
+        if (key === "-" || key === "_") {
+          event.preventDefault();
+          setView((current) => zoomAt(current, centre, 1 / ZOOM_STEP));
+          return;
+        }
+        if (key === "0") {
+          event.preventDefault();
+          setView((current) => zoomAt(current, centre, 1 / current.scale));
+          return;
+        }
+        if (key === "1" && event.shiftKey || key === "Home") {
+          event.preventDefault();
+          fit();
+          return;
+        }
+        if (key === "2" && event.shiftKey) {
+          event.preventDefault();
+          zoomToSelection();
+          return;
+        }
+        const step = key === "ArrowLeft" ? [-PAN_STEP, 0] : key === "ArrowRight" ? [PAN_STEP, 0] : key === "ArrowUp" ? [0, -PAN_STEP] : key === "ArrowDown" ? [0, PAN_STEP] : null;
+        if (step !== null) {
+          event.preventDefault();
+          setView((current) => panBy(current, step[0], step[1]));
+        }
+      }, [fit, zoomToSelection]);
+      const zoomTo = useCallback((factor) => setView((current) => zoomAt(current, { x: 0, y: 0 }, factor)), []);
+      const zoomTo100 = useCallback(() => setView((current) => zoomAt(current, { x: 0, y: 0 }, 1 / current.scale)), []);
+      const selectionBoxes = useMemo(() => {
+        if (selection.length === 0)
+          return [];
+        const wanted = new Set(selection);
+        const screenView = view;
+        return geometries.filter((geometry) => wanted.has(geometry.id)).map((geometry) => ({ id: geometry.id, box: geometryScreenBox(screenView, rendered, geometry) }));
+      }, [geometries, rendered, selection, view]);
+      const marqueeBox = marquee === null ? null : (() => {
+        const a = sceneToScreen(view, rendered, marquee.a);
+        const b = sceneToScreen(view, rendered, marquee.b);
+        return { left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), width: Math.abs(a.x - b.x), height: Math.abs(a.y - b.y) };
+      })();
+      if (rendered === null) {
+        const note = () => {
+          if (error !== void 0 && error !== null)
+            return `${t("error")} \u2014 ${error}`;
+          if (status === "loading")
+            return t("loading");
+          if (status === "error")
+            return t("error");
+          return `${t("empty")} ${t("emptyHint")}`;
+        };
+        return h(
+          "div",
+          { className: "dsh-xcal-canvas" },
+          h("div", { className: `dsh-xcal-note${failed ? " dsh-xcal-note-error" : ""}` }, note())
+        );
+      }
+      if (rendered.svg === "") {
+        return h(
+          "div",
+          { className: "dsh-xcal-canvas" },
+          h("div", { className: "dsh-xcal-note dsh-xcal-note-error" }, rendered.error ?? t("empty"))
+        );
+      }
+      const zoomLabel = `${Math.round(view.scale * 100)}%`;
+      return h(
+        "div",
+        {
+          className: `dsh-xcal-canvas${dragging ? " dragging" : ""}`,
+          ref: hostRef,
+          tabIndex: 0,
+          role: "application",
+          "aria-label": t("canvasHint"),
+          onPointerDown,
+          onPointerMove,
+          onPointerUp: endPointer,
+          onPointerCancel: endPointer,
+          onDoubleClick: handleDoubleClick,
+          onKeyDown
+        },
+        h(
+          "div",
+          { className: "dsh-xcal-viewport" },
+          h("div", {
+            style: {
+              width: rendered.width,
+              height: rendered.height,
+              marginLeft: -rendered.width / 2,
+              marginTop: -rendered.height / 2,
+              transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`
+            },
+            dangerouslySetInnerHTML: { __html: rendered.svg }
+          })
+        ),
+        ...selectionBoxes.map((entry) => h("div", {
+          key: `sel-${entry.id}`,
+          className: "dsh-xcal-sel",
+          style: {
+            left: entry.box.left,
+            top: entry.box.top,
+            width: entry.box.width,
+            height: entry.box.height,
+            transform: entry.box.rotate === 0 ? void 0 : `rotate(${entry.box.rotate}rad)`
+          }
+        })),
+        marqueeBox === null ? null : h("div", {
+          className: "dsh-xcal-marquee",
+          style: { left: marqueeBox.left, top: marqueeBox.top, width: marqueeBox.width, height: marqueeBox.height }
+        }),
+        h(
+          "div",
+          { className: "dsh-xcal-hint" },
+          selection.length > 0 ? `${selection.length} ${t("selected")}` : t("canvasHint")
+        ),
+        h(
+          "div",
+          { className: "dsh-xcal-zoom" },
+          h("button", { type: "button", className: "dsh-xcal-zbtn", title: t("zoomOut"), "aria-label": t("zoomOut"), "data-no-pan": "true", onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: () => zoomTo(1 / ZOOM_STEP) }, "\u2212"),
+          h("button", { type: "button", className: "dsh-xcal-zbtn", title: t("resetZoom"), "data-no-pan": "true", onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: zoomTo100 }, zoomLabel),
+          h("button", { type: "button", className: "dsh-xcal-zbtn", title: t("zoomIn"), "aria-label": t("zoomIn"), "data-no-pan": "true", onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: () => zoomTo(ZOOM_STEP) }, "+"),
+          h("button", { type: "button", className: "dsh-xcal-zbtn", title: t("fitToScreen"), "aria-label": t("fitToScreen"), "data-no-pan": "true", onMouseDown: (e) => e.stopPropagation(), onPointerDown: (e) => e.stopPropagation(), onClick: fit }, "\u2922")
+        )
+      );
+    }
+    function useScene(api, scope, visible, intervalMs) {
+      const [state, setState] = useState({
+        status: "idle",
+        scene: null,
+        slug: void 0,
+        items: [],
+        revision: void 0,
+        updatedAt: void 0,
+        error: null,
+        refreshing: false,
+        etag: void 0,
+        at: null
       });
-    },
-  };
-}
-
-    const base = createPlugin(React);
-    const editor = createEditorPlugin(React, { css: __editorCss, load: __loadEditorModule });
-    instance = {
-      inject: ['slots', 'locale', 'sidebarRightTabs'],
-      __test: Object.assign({}, base.__test, { editor: editor.__test }),
-      apply(ctx) {
-        base.apply(ctx);
-        editor.apply(ctx);
+      const etagRef = useRef(void 0);
+      const revEtagRef = useRef(void 0);
+      const seqRef = useRef(0);
+      const etagSessionRef = useRef(void 0);
+      const aliveRef = useRef(true);
+      const pinnedRef = useRef(false);
+      const stateRef = useRef(state);
+      useEffect(() => {
+        stateRef.current = state;
+      }, [state]);
+      useEffect(() => {
+        aliveRef.current = true;
+        return () => {
+          aliveRef.current = false;
+        };
+      }, []);
+      const sessionId = scope?.sessionId;
+      const load = useCallback(async (slug, { silent = false } = {}) => {
+        if (sessionId === void 0) {
+          setState((current) => ({ ...current, status: "error", error: "no-session" }));
+          return;
+        }
+        if (etagSessionRef.current !== sessionId) {
+          etagSessionRef.current = sessionId;
+          pinnedRef.current = false;
+          etagRef.current = void 0;
+          setState((current) => ({ ...current, scene: null, slug: void 0, items: [], revision: void 0, updatedAt: void 0, error: null }));
+        }
+        if (!silent)
+          setState((current) => ({ ...current, status: current.scene === null ? "loading" : current.status }));
+        const seq = seqRef.current + 1;
+        seqRef.current = seq;
+        const current_ = () => seq === seqRef.current && aliveRef.current;
+        try {
+          const listed = await api.scenes({ sessionId });
+          const items = listed.payload?.items ?? [];
+          const wanted = pickSceneSlug(items, slug);
+          if (!current_())
+            return;
+          const loaded = await api.scene({ sessionId, slug: wanted }, etagRef.current);
+          if (!current_())
+            return;
+          if (loaded.notModified === true) {
+            setState((current) => ({ ...current, status: "ready", error: null, at: /* @__PURE__ */ new Date() }));
+            return;
+          }
+          const scene = parseScene(loaded.payload?.scene ?? loaded.payload);
+          if (scene === null)
+            throw Object.assign(new Error("scene document is not an Excalidraw scene"), { code: "bad-scene" });
+          etagRef.current = loaded.etag;
+          const meta = items.find((entry) => entry.slug === wanted);
+          if (meta === void 0)
+            pinnedRef.current = false;
+          if (!current_())
+            return;
+          setState((current) => ({
+            ...current,
+            status: "ready",
+            scene,
+            slug: wanted,
+            items,
+            revision: Number(listed.payload?.revision ?? current.revision ?? 0),
+            updatedAt: meta?.updatedAt,
+            sceneId: meta?.sceneId,
+            error: null,
+            at: /* @__PURE__ */ new Date()
+          }));
+        } catch (error) {
+          if (!aliveRef.current)
+            return;
+          if (error?.code === "no-scene" || error?.status === 400 && /no-scene/.test(String(error?.code ?? ""))) {
+            pinnedRef.current = false;
+            etagRef.current = void 0;
+            setState((current) => ({ ...current, status: "empty", scene: null, slug: void 0, items: [], error: null }));
+            return;
+          }
+          setState((current) => ({ ...current, status: current.scene === null ? "error" : "ready", error: error?.message ?? String(error) }));
+        }
+      }, [api, sessionId]);
+      useEffect(() => {
+        if (sessionId === void 0)
+          return void 0;
+        load(void 0);
+        return void 0;
+      }, [load, sessionId]);
+      useEffect(() => {
+        if (sessionId === void 0 || visible !== true)
+          return void 0;
+        let cancelled = false;
+        let inFlight = false;
+        const period = Math.min(POLL_CEIL, Math.max(POLL_FLOOR, Number(intervalMs) || 1500));
+        const timer = setInterval(async () => {
+          if (cancelled || inFlight || typeof document !== "undefined" && document.visibilityState !== "visible")
+            return;
+          inFlight = true;
+          try {
+            const rev = await api.rev({ sessionId }, revEtagRef.current);
+            if (cancelled)
+              return;
+            const asked = Number(rev.payload?.pollMs);
+            if (Number.isFinite(asked) && asked >= POLL_FLOOR && asked <= POLL_CEIL && asked !== hostPollMs) {
+              hostPollMs = asked;
+              setState((current2) => ({ ...current2 }));
+            }
+            if (rev.notModified === true)
+              return;
+            revEtagRef.current = rev.etag;
+            const next = Number(rev.payload?.revision ?? 0);
+            const current = stateRef.current;
+            if (current.revision !== void 0 && next === Number(current.revision)) {
+              if (current.error !== null && current.error !== void 0)
+                await load(followTarget(pinnedRef.current, current.slug), { silent: true });
+              return;
+            }
+            etagRef.current = void 0;
+            await load(followTarget(pinnedRef.current, current.slug), { silent: true });
+          } catch (error) {
+            if (!aliveRef.current)
+              return;
+            setState((current) => ({ ...current, error: error?.message ?? String(error) }));
+          } finally {
+            inFlight = false;
+          }
+        }, period);
+        return () => {
+          cancelled = true;
+          clearInterval(timer);
+        };
+      }, [api, sessionId, visible, intervalMs, load]);
+      const refresh = useCallback(async (slug) => {
+        setState((current) => ({ ...current, refreshing: true, error: null }));
+        try {
+          const result = await api.refresh({ sessionId, slug });
+          const payload = result.payload ?? {};
+          if (payload.ok === false)
+            throw Object.assign(new Error(payload.message ?? "refresh failed"), { code: payload.error });
+          etagRef.current = void 0;
+          await load(payload.slug ?? slug, { silent: true });
+        } catch (error) {
+          if (aliveRef.current)
+            setState((current) => ({ ...current, error: error?.message ?? String(error) }));
+        } finally {
+          if (aliveRef.current)
+            setState((current) => ({ ...current, refreshing: false }));
+        }
+      }, [api, sessionId, load]);
+      const pick = useCallback((slug) => {
+        pinnedRef.current = true;
+        return load(slug);
+      }, [load]);
+      const unpin = useCallback(() => {
+        pinnedRef.current = false;
+        return load(void 0);
+      }, [load]);
+      return { ...state, refresh, load, pick, unpin };
+    }
+    function DesignTab({ ctx, store, scope, visible }) {
+      const api = useMemo(() => createApi(ctx), [ctx]);
+      const t = useMemo(() => createTranslate(ctx), [ctx]);
+      const tab = useScene(api, scope, visible, hostPollMs);
+      const rendered = useMemo(() => renderSafely(tab.scene), [tab.scene]);
+      const [exportError, setExportError] = useState(null);
+      const [exporting, setExporting] = useState(false);
+      const canExport = rendered !== null && rendered.svg !== "" && !exporting;
+      const fileName = tab.slug ?? "excalidraw-scene";
+      const doExport = useCallback(async (kind) => {
+        if (!canExport)
+          return;
+        setExportError(null);
+        setExporting(true);
+        try {
+          const artifacts = await exportArtifacts(ctx, tab.scene, rendered);
+          if (kind === "svg")
+            await downloadSvg(fileName, artifacts.svg);
+          else
+            await downloadPng(fileName, artifacts.png);
+        } catch (error) {
+          setExportError(String(error?.message ?? error));
+        } finally {
+          setExporting(false);
+        }
+      }, [canExport, ctx, fileName, rendered, tab.scene]);
+      const subtitle = tab.status === "ready" && tab.scene !== null ? `${tab.slug ?? "architecture"} \xB7 ${tab.scene.elements.length} ${t("elements")}` : tab.status === "empty" ? t("noScene") : tab.status === "error" ? t("error") : t("loading");
+      const failed = tab.status === "error" || tab.error !== null && tab.error !== void 0 || exportError !== null;
+      return h(
+        "div",
+        { className: "dsh-xcal" },
+        h(
+          "div",
+          { className: "dsh-xcal-head" },
+          h(
+            "div",
+            { className: "dsh-xcal-titles" },
+            h("div", { className: "dsh-xcal-title" }, t("title")),
+            h("div", { className: "dsh-xcal-sub" }, subtitle)
+          ),
+          tab.revision === void 0 ? null : h("span", { className: "dsh-xcal-rev" }, `rev ${tab.revision}`)
+        ),
+        h(
+          "div",
+          { className: "dsh-xcal-tools" },
+          h("button", {
+            type: "button",
+            className: "dsh-xcal-btn dsh-xcal-btn-primary",
+            title: tab.status === "empty" ? t("emptyHint") : t("refreshTitle"),
+            disabled: tab.refreshing || tab.status === "empty",
+            onClick: () => tab.refresh(tab.slug)
+          }, t("refresh")),
+          tab.items.length > 1 ? h("select", {
+            className: "dsh-xcal-select",
+            value: tab.slug ?? "",
+            onChange: (event) => {
+              tab.pick(event.target.value);
+            }
+          }, tab.items.map((entry) => h("option", { key: entry.slug, value: entry.slug }, entry.name ?? entry.slug))) : null,
+          tab.status === "empty" ? h("button", {
+            type: "button",
+            className: "dsh-xcal-btn",
+            title: t("emptyHint"),
+            onClick: () => tab.unpin()
+          }, t("follow")) : null,
+          h("span", { className: "dsh-xcal-grow" }),
+          h("button", {
+            type: "button",
+            className: "dsh-xcal-btn",
+            title: t("exportSvgTitle"),
+            disabled: !canExport,
+            onClick: () => doExport("svg")
+          }, t("exportSvg")),
+          h("button", {
+            type: "button",
+            className: "dsh-xcal-btn",
+            title: t("exportPngTitle"),
+            disabled: !canExport,
+            onClick: () => doExport("png")
+          }, t("exportPng")),
+          h("span", { className: "dsh-xcal-rev" }, t("readonly"))
+        ),
+        h(SceneCanvas, { rendered, scene: tab.scene, t, error: tab.error, status: tab.status }),
+        h(
+          "div",
+          { className: "dsh-xcal-foot" },
+          h("span", { className: `dsh-xcal-dot${failed ? " error" : ""}` }),
+          h("span", { title: tab.error ?? exportError ?? "" }, tab.status === "empty" ? t("noScene") : failed ? `${tab.error !== null && tab.error !== void 0 ? t("error") : t("exportFailed")}: ${String(tab.error ?? exportError ?? "").slice(0, 60)}` : tab.updatedAt !== void 0 ? `${t("updated")} ${formatClock(tab.updatedAt)}` : tab.status === "ready" ? `${tab.scene?.elements.length ?? 0} ${t("elements")}` : t("loading"))
+        )
+      );
+    }
+    function FileScene({ ctx, content, path, title }) {
+      const t = useMemo(() => createTranslate(ctx), [ctx]);
+      const scene = useMemo(() => parseScene(content ?? ""), [content]);
+      const rendered = useMemo(() => renderSafely(scene), [scene]);
+      const label = title ?? path?.split("/").pop() ?? "scene";
+      const [viewerError, setViewerError] = useState(null);
+      const stem = (path?.split("/").pop() ?? "scene").replace(/\.excalidraw(\.json)?$/i, "");
+      return h(
+        "div",
+        { className: "dsh-xcal" },
+        h(
+          "div",
+          { className: "dsh-xcal-head" },
+          h(
+            "div",
+            { className: "dsh-xcal-titles" },
+            h("div", { className: "dsh-xcal-title" }, label),
+            h("div", { className: "dsh-xcal-sub" }, scene === null ? t("error") : `${scene.elements.length} ${t("elements")}`)
+          )
+        ),
+        h(
+          "div",
+          { className: "dsh-xcal-tools" },
+          h("span", { className: "dsh-xcal-grow" }),
+          h("button", {
+            type: "button",
+            className: "dsh-xcal-btn",
+            title: t("exportSvgTitle"),
+            disabled: rendered === null || rendered.svg === "",
+            onClick: async () => {
+              setViewerError(null);
+              try {
+                const artifacts = await exportArtifacts(ctx, scene, rendered);
+                await downloadSvg(stem, artifacts.svg);
+              } catch (error) {
+                setViewerError(String(error?.message ?? error));
+              }
+            }
+          }, t("exportSvg"))
+        ),
+        h(SceneCanvas, {
+          rendered,
+          scene,
+          t,
+          error: viewerError,
+          status: scene === null ? "error" : "ready"
+        }),
+        h(
+          "div",
+          { className: "dsh-xcal-foot" },
+          h("span", { className: `dsh-xcal-dot${viewerError !== null ? " error" : ""}` }),
+          h("span", { title: viewerError ?? "" }, viewerError === null ? t("readonly") : `${t("exportFailed")}: ${viewerError.slice(0, 60)}`)
+        )
+      );
+    }
+    const ICON = h(
+      "svg",
+      {
+        viewBox: "0 0 24 24",
+        width: 16,
+        height: 16,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.6,
+        strokeLinecap: "round",
+        "aria-hidden": true
       },
+      h("rect", { x: 2.5, y: 4.5, width: 7, height: 5, rx: 1.4 }),
+      h("rect", { x: 14.5, y: 14.5, width: 7, height: 5, rx: 1.4 }),
+      h("path", { d: "M9.5 7h2.8a2 2 0 0 1 2 2v5.6" }),
+      h("path", { d: "M13.4 12.9l1 1.6 1.6-1" })
+    );
+    function iconOf(size) {
+      return h(
+        "svg",
+        {
+          viewBox: "0 0 24 24",
+          width: size ?? 16,
+          height: size ?? 16,
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.6,
+          strokeLinecap: "round",
+          "aria-hidden": true
+        },
+        h("rect", { x: 2.5, y: 4.5, width: 7, height: 5, rx: 1.4 }),
+        h("rect", { x: 14.5, y: 14.5, width: 7, height: 5, rx: 1.4 }),
+        h("path", { d: "M9.5 7h2.8a2 2 0 0 1 2 2v5.6" }),
+        h("path", { d: "M13.4 12.9l1 1.6 1.6-1" })
+      );
+    }
+    function activateNativeView(ctx, sessionId) {
+      if (typeof sessionId !== "string" || sessionId === "")
+        return false;
+      try {
+        const conversation = typeof ctx.get === "function" ? ctx.get("uiConversation") : void 0;
+        const known = conversation?.views?.get?.(TAB_TYPE);
+        if (known === void 0)
+          return false;
+        const binding = conversation.binding?.(sessionId);
+        if (typeof binding?.activate !== "function")
+          return false;
+        binding.activate(TAB_TYPE);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    function watchFocus(ctx, service, t, options = {}) {
+      if (typeof document === "undefined" || typeof window === "undefined")
+        return () => {
+        };
+      let handled = Symbol("none");
+      let timer = null;
+      let stopped = false;
+      const api = createApi(ctx);
+      const tick = async () => {
+        if (stopped)
+          return;
+        if (typeof document !== "undefined" && document.visibilityState !== "visible")
+          return;
+        try {
+          const response = await api.focus();
+          const focus = response.payload?.focus;
+          if (focus === void 0 || focus === null || focus.sessionId === void 0)
+            return;
+          if (handled === focus.at)
+            return;
+          let opened = false;
+          try {
+            if (service !== void 0 && typeof service.openTab === "function") {
+              service.openTab({ type: TAB_TYPE, title: t("title") }, { sessionId: focus.sessionId });
+              opened = true;
+            } else if (options.mode === "native") {
+              opened = activateNativeView(ctx, focus.sessionId);
+            }
+          } catch {
+            opened = false;
+          }
+          if (opened)
+            handled = focus.at;
+        } catch {
+        }
+      };
+      let visibilityListener = null;
+      const kick = () => {
+        tick();
+        if (timer === null)
+          timer = setInterval(tick, FOCUS_POLL);
+      };
+      if (typeof document !== "undefined" && document.visibilityState !== "visible") {
+        visibilityListener = () => {
+          if (document.visibilityState === "visible") {
+            document.removeEventListener("visibilitychange", visibilityListener);
+            visibilityListener = null;
+            kick();
+          }
+        };
+        document.addEventListener("visibilitychange", visibilityListener);
+      } else {
+        kick();
+      }
+      return () => {
+        stopped = true;
+        if (timer !== null)
+          clearInterval(timer);
+        timer = null;
+        if (visibilityListener !== null)
+          document.removeEventListener("visibilitychange", visibilityListener);
+      };
+    }
+    return {
+      inject: [],
+      /** Test seam: pure helpers, exercised from Node with a stubbed loader. */
+      __test: {
+        parseScene,
+        formatClock,
+        createApi,
+        createTranslate,
+        pickSceneSlug,
+        followTarget,
+        renderSafely,
+        withStyle,
+        withMetadata,
+        injectIntoRoot,
+        rootTagEnd,
+        base64Of,
+        embeddedFontCss,
+        exportFonts,
+        fontCharacters,
+        fetchExtraFonts,
+        activateNativeView,
+        nativeViewRequestAction,
+        settleViewRequest,
+        wheelZoomFactor,
+        wheelIntent,
+        zoomAt,
+        panBy,
+        screenToScene,
+        sceneToScreen,
+        marqueeRect,
+        fitScaleFor,
+        geometryScreenBox,
+        selectionBounds,
+        fontNotice,
+        exportArtifacts,
+        injectFontFaces,
+        fontFaceRule,
+        pngInput,
+        matchesUnicodeRange,
+        parseUnicodeRange,
+        DICT: DICT2,
+        LITERAL_FALLBACK,
+        TAB_TYPE,
+        LOCALE_NS
+      },
+      apply(ctx) {
+        nativeCtx = ctx;
+        const disposeStyles = ensureStyles();
+        ctx.effect(() => disposeStyles, "dsh-excalidraw: styles");
+        if (pluginTranslate === null)
+          pluginTranslate = createTranslate(ctx);
+        const disposeFonts = injectFontFaces(ctx);
+        ctx.effect(() => disposeFonts, "dsh-excalidraw: font faces");
+        const registerNativeView = () => {
+          const slots = typeof ctx.get === "function" ? ctx.get("slots") : void 0;
+          if (slots === void 0 || typeof slots.inject !== "function" || typeof slots.register !== "function")
+            return null;
+          return slots.inject("conversation.view", () => slots.register({
+            name: "conversation.view",
+            id: "excalidraw",
+            order: 42,
+            // The UI calls this later, outside apply: resolve it through the
+            // module-level translate seat, never a callback-local binding.
+            label: () => pluginTranslate !== null ? pluginTranslate("title") : "Excalidraw",
+            inject: (sessionId) => ({ sessionId })
+          }, NativeDesignView)) ?? null;
+        };
+        let nativeDispose = null;
+        let disposed = false;
+        ctx.effect(() => () => {
+          disposed = true;
+        }, "dsh-excalidraw: native view lifetime");
+        try {
+          nativeDispose = registerNativeView();
+        } catch (error) {
+          ctx.logger?.warn?.(`dsh-excalidraw: native conversation view not registered: ${error?.message ?? error}`);
+        }
+        if (nativeDispose === null && typeof navigator !== "undefined") {
+          const timer = setTimeout(() => {
+            if (disposed)
+              return;
+            try {
+              nativeDispose = registerNativeView();
+              if (typeof nativeDispose === "function" && !disposed) {
+                ctx.effect(() => nativeDispose, "dsh-excalidraw: native conversation view (late)");
+                nativeDispose = null;
+              }
+            } catch {
+            }
+          }, 1500);
+          ctx.effect(() => () => clearTimeout(timer), "dsh-excalidraw: native view retry");
+        }
+        if (typeof nativeDispose === "function") {
+          ctx.effect(() => nativeDispose, "dsh-excalidraw: native conversation view");
+        }
+        const sidebarService = typeof ctx.get === "function" ? ctx.get("betterSidebar") : void 0;
+        if (sidebarService === void 0) {
+          ctx.effect(
+            () => watchFocus(ctx, void 0, pluginTranslate ?? createTranslate(ctx), { mode: "native" }),
+            "dsh-excalidraw: focus watcher (native)"
+          );
+        }
+        ctx.inject(["betterSidebar"], (bctx) => {
+          const service = bctx.betterSidebar;
+          if (service === void 0) {
+            bctx.logger?.warn?.("dsh-excalidraw: dsh-better-sidebar is not mounted, so the Excalidraw tab cannot register");
+            return;
+          }
+          const t = pluginTranslate ?? createTranslate(bctx);
+          bctx.effect(() => service.registerTab({
+            id: TAB_TYPE,
+            title: () => t("title"),
+            description: () => t("description"),
+            icon: iconOf,
+            order: 42,
+            single: true,
+            component: (props) => h(DesignTab, { ...props, key: props.scope?.sessionId ?? "none" })
+          }), "dsh-excalidraw: Excalidraw tab");
+          bctx.effect(() => service.registerFileViewer({
+            id: "excalidraw:file",
+            title: () => t("title"),
+            description: () => t("readonly"),
+            icon: iconOf,
+            exts: ["excalidraw"],
+            priority: 10,
+            fetchStrategy: "fsRead",
+            detect: (path, head) => {
+              if (/\.excalidraw\.json$/i.test(path))
+                return true;
+              if (head === void 0 || head === null)
+                return false;
+              const text = typeof head === "string" ? head : new TextDecoder().decode(head);
+              return /"type"\s*:\s*"excalidraw"/.test(text);
+            },
+            component: (props) => h(FileScene, { ctx: props.ctx, content: props.content, path: props.path, title: props.title })
+          }), "dsh-excalidraw: file viewer");
+          bctx.effect(() => service.registerFileIcon({
+            id: "excalidraw:icon",
+            exts: ["excalidraw"],
+            icon: () => iconOf(14)
+          }), "dsh-excalidraw: file icon");
+          bctx.effect(() => watchFocus(bctx, service, t, { mode: "tab" }), "dsh-excalidraw: focus watcher");
+        });
+      }
     };
+  }
+
+  // src/editor/api.mjs
+  function createEditorApi(baseUrl) {
+    const base = typeof baseUrl === "string" && baseUrl.trim() || "/excalidraw/api";
+    const reporting = typeof window !== "undefined" && typeof window.document === "object";
+    const apiUrl = (path, params) => {
+      const search = new URLSearchParams();
+      for (const [key, value] of Object.entries(params ?? {})) {
+        if (value === void 0 || value === null || value === "")
+          continue;
+        search.set(key, String(value));
+      }
+      const query = search.toString();
+      return `${base}${path}${query === "" ? "" : `?${query}`}`;
+    };
+    async function requestJson(url, init, onResponse) {
+      const response = await fetch(url, { ...init, signal: AbortSignal.timeout(1e4) });
+      if (response.ok === true) {
+        onResponse?.(response);
+        return response.json();
+      }
+      let message, code;
+      try {
+        const body = await response.json();
+        code = body?.error;
+        if (typeof body?.message === "string")
+          message = body.message.trim();
+      } catch {
+      }
+      throw Object.assign(new Error(message || `HTTP ${response.status}`), { code, status: response.status });
+    }
+    function getJson(path, params, onResponse) {
+      return requestJson(apiUrl(path, params), { headers: { accept: "application/json" } }, onResponse);
+    }
+    async function postJson(path, payload) {
+      return requestJson(apiUrl(path), {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+    }
+    function sendReport(stage, detail, sessionId) {
+      if (reporting !== true)
+        return;
+      try {
+        const body = JSON.stringify({
+          sessionId,
+          stage,
+          detail: typeof detail === "string" ? detail : JSON.stringify(detail ?? null)
+        });
+        fetch(`${base}/diagnostic`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body
+        }).catch(() => {
+        });
+      } catch {
+      }
+    }
+    return { getJson, postJson, sendReport };
+  }
+
+  // src/editor/use-editor-scene.mjs
+  function slugify(name, fallback) {
+    const ascii = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
+    return ascii !== "" ? ascii : fallback;
+  }
+  function emptyDocument(slug) {
+    return { elements: [], appState: {}, files: {}, slug, baseVersion: "missing" };
+  }
+  function createUseEditorScene(React, { getJson, postJson }) {
+    const { useEffect, useRef, useState } = React;
+    return function useEditorScene({ initialSlug, sessionId, library, t }) {
+      const [body, setBody] = useState(null);
+      const [scenes, setScenes] = useState([]);
+      const [status, setStatus] = useState("idle");
+      const [problem, setProblem] = useState("");
+      const [conflict, setConflict] = useState(false);
+      const [busy, setBusy] = useState(false);
+      const apiRef = useRef(null);
+      const state = useRef({
+        slug: initialSlug,
+        revision: 0,
+        baseVersion: "missing",
+        saved: null,
+        observed: null,
+        dirty: false,
+        saving: null,
+        timer: null,
+        busy: false,
+        conflict: false,
+        ready: false,
+        disposed: false,
+        deleting: false,
+        generation: 0,
+        listRequest: 0,
+        afterDelete: false,
+        pollFailed: false
+      }).current;
+      function versionOf(elements) {
+        const version = library?.getSceneVersion?.(elements);
+        if (!Number.isFinite(version))
+          return JSON.stringify(elements);
+        return `${version}:${library.hashElementsVersion?.(elements) ?? 0}`;
+      }
+      function fail(key, error) {
+        setStatus(key === "save.failed" ? "failed" : "error");
+        setProblem(`${t(key)}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+      function cancelTimer() {
+        if (state.timer !== null)
+          clearTimeout(state.timer);
+        state.timer = null;
+      }
+      function pauseForConflict() {
+        cancelTimer();
+        state.conflict = true;
+        setConflict(true);
+      }
+      async function loadScene(slug) {
+        let baseVersion;
+        const raw = await getJson("/scene", { session: sessionId, slug }, (response) => {
+          baseVersion = response.headers.get("x-scene-version");
+        });
+        const document2 = Array.isArray(raw) ? { elements: raw } : raw;
+        if (!Array.isArray(document2?.elements))
+          throw new Error("Invalid Excalidraw document");
+        if (!baseVersion)
+          throw new Error("Missing scene version");
+        return {
+          slug,
+          baseVersion,
+          elements: document2.elements,
+          appState: document2.appState ?? {},
+          files: document2.files ?? {}
+        };
+      }
+      async function listScenes() {
+        const id = ++state.listRequest;
+        const listed = await getJson("/scenes", { session: sessionId });
+        if (!Array.isArray(listed?.items))
+          throw new Error("Invalid scene list");
+        if (id === state.listRequest && !state.disposed)
+          setScenes(listed.items);
+        return listed;
+      }
+      function refreshList() {
+        listScenes().catch(() => {
+        });
+      }
+      function selectDocument(next, update = false) {
+        cancelTimer();
+        state.generation++;
+        const version = versionOf(next.elements);
+        if (update && apiRef.current) {
+          state.applying = true;
+          try {
+            const files = Object.values(next.files);
+            if (files.length)
+              apiRef.current.addFiles?.(files);
+            apiRef.current.updateScene({ elements: next.elements, captureUpdate: "NEVER" });
+          } finally {
+            state.applying = false;
+          }
+        }
+        Object.assign(state, {
+          slug: next.slug,
+          baseVersion: next.baseVersion,
+          ready: true,
+          afterDelete: false,
+          saved: version,
+          observed: version,
+          dirty: false,
+          conflict: false,
+          pollFailed: false
+        });
+        setBody(next);
+        setConflict(false);
+        setProblem("");
+        setStatus("saved");
+      }
+      async function initialDocument() {
+        const listed = await listScenes().catch(() => null);
+        try {
+          const next = await loadScene(initialSlug);
+          return { next, revision: listed?.revision ?? 0 };
+        } catch (error) {
+          if (error.code !== "no-scene" || !listed || listed.items.some((item) => item.slug === initialSlug))
+            throw error;
+          return { next: emptyDocument(initialSlug), revision: listed.revision };
+        }
+      }
+      useEffect(() => {
+        let stopped = false;
+        state.disposed = false;
+        initialDocument().then(({ next, revision }) => {
+          if (stopped)
+            return;
+          state.revision = revision;
+          selectDocument(next);
+        }).catch((error) => {
+          if (!stopped)
+            fail("load.failed", error);
+        });
+        return () => {
+          stopped = true;
+          state.disposed = true;
+          cancelTimer();
+          if (state.dirty)
+            flush();
+        };
+      }, []);
+      useEffect(() => {
+        if (body === null || sessionId === void 0)
+          return;
+        postJson("/active", { session: sessionId, slug: body.slug, name: body.slug }).catch(() => {
+        });
+      }, [body?.slug, sessionId]);
+      async function writeDocument(slug, name, scene, baseVersion) {
+        const written = await postJson("/save", {
+          session: sessionId,
+          slug,
+          name,
+          source: "editor",
+          baseVersion,
+          scene
+        });
+        if (written?.ok !== true || typeof written.version !== "string" || !written.version || !Number.isFinite(written.revision) || written.slug !== void 0 && written.slug !== slug) {
+          throw new Error("Invalid save response");
+        }
+        return written;
+      }
+      async function saveOnce() {
+        const api = apiRef.current;
+        if (!api || !library)
+          return false;
+        try {
+          const elements = api.getSceneElements();
+          const version = versionOf(elements);
+          if (version !== state.saved) {
+            setStatus("saving");
+            const scene = JSON.parse(library.serializeAsJSON(elements, api.getAppState(), api.getFiles(), "local"));
+            const written = await writeDocument(state.slug, state.slug, scene, state.baseVersion);
+            state.saved = version;
+            state.baseVersion = written.version;
+            state.revision = written.revision;
+            if (!state.disposed)
+              refreshList();
+          }
+          state.dirty = versionOf(api.getSceneElements()) !== state.saved;
+          setStatus(state.dirty ? "dirty" : "saved");
+          setProblem("");
+          return true;
+        } catch (error) {
+          if (error.code === "conflict")
+            pauseForConflict();
+          fail("save.failed", error);
+          return false;
+        }
+      }
+      async function flush() {
+        cancelTimer();
+        while (state.dirty || state.saving) {
+          if (state.conflict)
+            return false;
+          state.saving ??= saveOnce().finally(() => {
+            state.saving = null;
+          });
+          if (!await state.saving)
+            return false;
+          cancelTimer();
+        }
+        return true;
+      }
+      function onChange(elements) {
+        if (state.applying || state.disposed || state.deleting || state.afterDelete)
+          return;
+        if (body && body.slug !== state.slug)
+          return;
+        const version = versionOf(apiRef.current?.getSceneElements() ?? elements);
+        if (version === state.observed)
+          return;
+        state.observed = version;
+        state.generation++;
+        state.dirty = true;
+        if (state.conflict)
+          return;
+        setStatus("dirty");
+        cancelTimer();
+        state.timer = setTimeout(flush, 700);
+      }
+      async function transition(action, kind = "load") {
+        const reload = kind === "reload";
+        if (state.busy || state.disposed || !state.ready && !reload)
+          return false;
+        state.busy = true;
+        state.generation++;
+        setBusy(true);
+        try {
+          if (!reload && !await flush())
+            return false;
+          if (reload && state.saving && !await state.saving)
+            return false;
+          if (state.disposed)
+            return false;
+          const generation = state.generation;
+          const next = await action();
+          if (state.disposed || generation !== state.generation)
+            return false;
+          selectDocument(next, reload && !state.afterDelete && next.slug === state.slug);
+          return true;
+        } catch (error) {
+          if (error.code === "conflict" && kind === "delete")
+            pauseForConflict();
+          const key = kind === "delete" && !state.afterDelete ? "delete.failed" : kind === "create" ? "save.failed" : "load.failed";
+          fail(key, error);
+          return false;
+        } finally {
+          state.busy = false;
+          setBusy(false);
+        }
+      }
+      function switchTo(next) {
+        if (next === state.slug)
+          return;
+        return transition(() => loadScene(next));
+      }
+      function createScene(draft) {
+        const name = draft.trim();
+        if (!name)
+          return false;
+        return transition(async () => {
+          const slug = slugify(name, "diagram");
+          const written = await writeDocument(slug, name, {
+            type: "excalidraw",
+            version: 2,
+            source: "dsh-excalidraw",
+            elements: [],
+            appState: {},
+            files: {}
+          }, "missing");
+          refreshList();
+          return { ...emptyDocument(written.slug ?? slug), baseVersion: written.version };
+        }, "create");
+      }
+      async function remainingDocument() {
+        const { items } = await listScenes();
+        return items.length ? loadScene(items[0].slug) : emptyDocument("architecture");
+      }
+      function removeScene() {
+        return transition(async () => {
+          state.deleting = true;
+          try {
+            const removed = await postJson("/delete", { session: sessionId, slug: state.slug, baseVersion: state.baseVersion });
+            if (removed?.ok !== true)
+              throw new Error("Invalid delete response");
+          } finally {
+            state.deleting = false;
+          }
+          state.afterDelete = true;
+          state.ready = false;
+          cancelTimer();
+          state.dirty = false;
+          apiRef.current = null;
+          setBody(null);
+          return remainingDocument();
+        }, "delete");
+      }
+      function onReload() {
+        return transition(async () => {
+          if (state.afterDelete)
+            return remainingDocument();
+          if (!state.ready)
+            return (await initialDocument()).next;
+          try {
+            return await loadScene(state.slug);
+          } catch (error) {
+            if (error.code === "no-scene" && state.conflict)
+              return remainingDocument();
+            throw error;
+          }
+        }, "reload");
+      }
+      useEffect(() => {
+        let stopped = false;
+        let interval = 1500;
+        let timer;
+        async function tick() {
+          const generation = state.generation;
+          const stale = () => stopped || generation !== state.generation || state.busy || !state.ready;
+          try {
+            if (stale() || state.conflict || typeof document !== "undefined" && document.visibilityState !== "visible")
+              return;
+            const snapshot = await getJson("/rev", { session: sessionId });
+            if (snapshot.pollMs > 0)
+              interval = snapshot.pollMs;
+            const revision = snapshot.revision;
+            if (stale() || !Number.isFinite(revision) || revision === state.revision || state.dirty || state.saving)
+              return;
+            let next;
+            try {
+              next = await loadScene(state.slug);
+            } catch (error) {
+              if (error.code !== "no-scene" || state.baseVersion !== "missing")
+                throw error;
+            }
+            if (stale() || state.dirty || state.saving)
+              return;
+            if (next && next.baseVersion !== state.baseVersion)
+              selectDocument(next, true);
+            else if (state.pollFailed) {
+              state.pollFailed = false;
+              setProblem("");
+              setStatus("saved");
+            }
+            state.revision = revision;
+            refreshList();
+          } catch (error) {
+            if (!stale() && !state.dirty) {
+              state.pollFailed = true;
+              if (error.code === "no-scene")
+                pauseForConflict();
+              fail("load.failed", error);
+            }
+          } finally {
+            if (!stopped)
+              timer = setTimeout(tick, interval);
+          }
+        }
+        timer = setTimeout(tick, interval);
+        return () => {
+          stopped = true;
+          clearTimeout(timer);
+        };
+      }, []);
+      return {
+        apiRef,
+        body,
+        slug: body?.slug ?? initialSlug,
+        scenes,
+        status,
+        problem,
+        conflict,
+        busy,
+        onChange,
+        switchTo,
+        createScene,
+        removeScene,
+        onReload
+      };
+    };
+  }
+
+  // src/editor/plugin.mjs
+  var EDITOR_TAB_ID = "dsh-excalidraw/editor";
+  var EDITOR_KIND = "excalidraw";
+  var EDITOR_NS = "dshExcalidrawEditor";
+  var EDITOR_ASSET_BASE = "/excalidraw/editor-assets/";
+  var EDITOR_LANGUAGES = Object.freeze([
+    { id: "auto", key: "lang.auto", shortKey: "lang.auto.short" },
+    { id: "zh-CN", label: "\u7B80\u4F53\u4E2D\u6587", short: "\u4E2D\u6587" },
+    { id: "en", label: "English", short: "EN" }
+  ]);
+  var LANGUAGE_STORAGE_KEY = "dsh.excalidraw.editor-language";
+  var LOCALE_FAMILIES = Object.freeze([
+    ["zh-TW", ["zh-tw", "zh-hk", "zh-hant"]],
+    ["zh-CN", ["zh"]],
+    ["ja-JP", ["ja"]],
+    ["ko-KR", ["ko"]],
+    ["de-DE", ["de"]],
+    ["fr-FR", ["fr"]],
+    ["es-ES", ["es"]],
+    ["ru-RU", ["ru"]],
+    ["pt-BR", ["pt"]],
+    ["it-IT", ["it"]],
+    ["nl-NL", ["nl"]],
+    ["pl-PL", ["pl"]],
+    ["tr-TR", ["tr"]],
+    ["vi-VN", ["vi"]],
+    ["th-TH", ["th"]]
+  ]);
+  function resolveLanguage(choice, dshLocale) {
+    const picked = typeof choice === "string" ? choice.trim() : "";
+    if (picked !== "" && picked !== "auto")
+      return picked;
+    const id = String(dshLocale ?? "").toLowerCase();
+    for (const [code, prefixes] of LOCALE_FAMILIES) {
+      if (prefixes.some((prefix) => id.startsWith(prefix)))
+        return code;
+    }
+    return "en";
+  }
+  function dictFor(language) {
+    const id = String(language ?? "").toLowerCase();
+    if (id.startsWith("zh"))
+      return DICT.zh;
+    return DICT.en;
+  }
+  function pickLocaleId(snapshot) {
+    if (snapshot === null || typeof snapshot !== "object")
+      return void 0;
+    for (const key of ["id", "locale", "language", "code"]) {
+      const value = snapshot[key];
+      if (typeof value === "string" && value !== "")
+        return value;
+    }
+    return void 0;
+  }
+  function readLanguageChoice() {
+    try {
+      const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+      if (typeof stored === "string" && stored !== "")
+        return stored;
+    } catch {
+    }
+    return "auto";
+  }
+  function writeLanguageChoice(id) {
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, id);
+    } catch {
+    }
+  }
+  var BACKGROUND_STORAGE_KEY = "dsh.excalidraw.editor-background";
+  var BACKGROUND_PRESETS = Object.freeze([
+    { id: "auto", key: "bg.auto" },
+    { id: "white", key: "bg.white", color: "#ffffff" },
+    { id: "paper", key: "bg.paper", color: "#f7f4ed" },
+    { id: "mist", key: "bg.mist", color: "#eef2f7" },
+    { id: "sage", key: "bg.sage", color: "#eef4ec" },
+    { id: "black", key: "bg.black", color: "#000000" },
+    { id: "ink", key: "bg.ink", color: "#111417" },
+    { id: "slate", key: "bg.slate", color: "#1e2430" },
+    { id: "navy", key: "bg.navy", color: "#0d1a2b" }
+  ]);
+  function presetById(id) {
+    const wanted = typeof id === "string" ? id : "";
+    return BACKGROUND_PRESETS.find((preset) => preset.id === wanted) ?? BACKGROUND_PRESETS[0];
+  }
+  function backgroundFor(choice, dark, storedColor) {
+    const preset = presetById(choice);
+    if (preset.color !== void 0)
+      return preset.color;
+    if (typeof storedColor === "string" && storedColor.trim() !== "")
+      return storedColor;
+    return dark === true ? "#121212" : "#ffffff";
+  }
+  function readBackgroundChoice() {
+    try {
+      const stored = localStorage.getItem(BACKGROUND_STORAGE_KEY);
+      if (typeof stored === "string" && presetById(stored).id === stored)
+        return stored;
+    } catch {
+    }
+    return "auto";
+  }
+  function writeBackgroundChoice(id) {
+    try {
+      localStorage.setItem(BACKGROUND_STORAGE_KEY, id);
+    } catch {
+    }
+  }
+  var DICT = {
+    en: {
+      "tab.title": "Excalidraw",
+      "tab.guide": "Draw or edit the diagram here",
+      loading: "Loading scene\u2026",
+      retry: "Retry",
+      empty: "No scene yet.",
+      "new": "New",
+      "new.name": "Scene name",
+      create: "Create",
+      cancel: "Cancel",
+      delete: "Delete",
+      "delete.ask": "Delete this scene?",
+      "delete.failed": "Could not delete the scene",
+      saving: "Saving\u2026",
+      saved: "Saved",
+      dirty: "Unsaved changes",
+      failed: "Save failed",
+      "reload.banner": "This scene changed on disk. Reloading discards unsaved changes.",
+      "reload.action": "Load the new version",
+      "load.failed": "Could not load the scene",
+      "save.failed": "Could not save the scene",
+      "scene.label": "Scene",
+      "editor.unavailable": "The Excalidraw editor could not be loaded.",
+      "lang.label": "Editor language",
+      "lang.auto": "Automatic",
+      "lang.auto.short": "Auto",
+      "bg.label": "Canvas background",
+      "bg.auto": "Follow theme",
+      "bg.white": "White",
+      "bg.paper": "Paper",
+      "bg.mist": "Mist",
+      "bg.sage": "Sage",
+      "bg.black": "Black",
+      "bg.ink": "Ink",
+      "bg.slate": "Slate",
+      "bg.navy": "Navy",
+      "readable.label": "DSH readable",
+      "readable.hint": "Tell the agent about this canvas in its system prompt. Off: the plugin injects no prompt section at all."
+    },
+    zh: {
+      "tab.title": "Excalidraw",
+      "tab.guide": "\u5728\u8FD9\u91CC\u76F4\u63A5\u753B\u56FE\u6216\u4FEE\u6539\u56FE",
+      loading: "\u6B63\u5728\u8F7D\u5165\u573A\u666F\u2026",
+      retry: "\u91CD\u8BD5",
+      empty: "\u8FD8\u6CA1\u6709\u573A\u666F\u3002",
+      "new": "\u65B0\u5EFA",
+      "new.name": "\u573A\u666F\u540D\u79F0",
+      create: "\u521B\u5EFA",
+      cancel: "\u53D6\u6D88",
+      delete: "\u5220\u9664",
+      "delete.ask": "\u5220\u9664\u8FD9\u4E2A\u573A\u666F\uFF1F",
+      "delete.failed": "\u65E0\u6CD5\u5220\u9664\u573A\u666F",
+      saving: "\u4FDD\u5B58\u4E2D\u2026",
+      saved: "\u5DF2\u4FDD\u5B58",
+      dirty: "\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539",
+      failed: "\u4FDD\u5B58\u5931\u8D25",
+      "reload.banner": "\u78C1\u76D8\u4E0A\u7684\u573A\u666F\u5DF2\u66F4\u6539\u3002\u91CD\u65B0\u8F7D\u5165\u4F1A\u4E22\u5F03\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\u3002",
+      "reload.action": "\u8F7D\u5165\u65B0\u7248\u672C",
+      "load.failed": "\u65E0\u6CD5\u8F7D\u5165\u573A\u666F",
+      "save.failed": "\u65E0\u6CD5\u4FDD\u5B58\u573A\u666F",
+      "scene.label": "\u573A\u666F",
+      "editor.unavailable": "Excalidraw \u7F16\u8F91\u5668\u52A0\u8F7D\u5931\u8D25\u3002",
+      "lang.label": "\u7F16\u8F91\u5668\u8BED\u8A00",
+      "lang.auto": "\u8DDF\u968F DSH",
+      "lang.auto.short": "\u81EA\u52A8",
+      "bg.label": "\u753B\u5E03\u80CC\u666F",
+      "bg.auto": "\u8DDF\u968F\u4E3B\u9898",
+      "bg.white": "\u767D\u8272",
+      "bg.paper": "\u7EB8\u5F20",
+      "bg.mist": "\u96FE\u84DD",
+      "bg.sage": "\u6D45\u7EFF",
+      "bg.black": "\u7EAF\u9ED1",
+      "bg.ink": "\u58A8\u9ED1",
+      "bg.slate": "\u77F3\u677F",
+      "bg.navy": "\u6DF1\u6D77",
+      "readable.label": "DSH\u53EF\u8BFB",
+      "readable.hint": "\u8BA9\u667A\u80FD\u4F53\u7684\u7CFB\u7EDF\u63D0\u793A\u8BCD\u77E5\u9053\u8FD9\u5757\u753B\u5E03\u7684\u5B58\u5728\u3002\u5173\u95ED\u540E\u63D2\u4EF6\u4E0D\u518D\u6CE8\u5165\u4EFB\u4F55\u63D0\u793A\u8BCD\u6BB5\u843D\u3002"
+    }
+  };
+  var APP_STATE_KEYS = [
+    "viewBackgroundColor",
+    "gridSize",
+    "gridStep",
+    "gridModeEnabled",
+    "currentItemStrokeColor",
+    "currentItemBackgroundColor",
+    "currentItemFillStyle",
+    "currentItemStrokeWidth",
+    "currentItemStrokeStyle",
+    "currentItemRoughness",
+    "currentItemOpacity",
+    "currentItemFontFamily",
+    "currentItemFontSize",
+    "currentItemTextAlign",
+    "currentItemStrokeSharpness",
+    "currentItemArrowType",
+    "scrollX",
+    "scrollY",
+    "zoom"
+  ];
+  function initialAppState(appState) {
+    const picked = {};
+    if (appState !== null && typeof appState === "object") {
+      for (const key of APP_STATE_KEYS) {
+        if (appState[key] !== void 0)
+          picked[key] = appState[key];
+      }
+    }
+    return picked;
+  }
+  function slugOfTab(tab) {
+    try {
+      const navigation = typeof tab?.navigation?.getSnapshot === "function" ? tab.navigation.getSnapshot() : tab?.navigation;
+      const value = navigation?.params?.slug;
+      return typeof value === "string" && value !== "" ? value : void 0;
+    } catch {
+      return void 0;
+    }
+  }
+  function isDarkTheme(snapshot) {
+    const named = String(snapshot?.theme ?? snapshot?.id ?? snapshot?.mode ?? snapshot?.resolved ?? "").toLowerCase();
+    if (named.includes("dark"))
+      return true;
+    if (named.includes("light"))
+      return false;
+    if (typeof document === "undefined")
+      return false;
+    try {
+      const scheme = String(globalThis.getComputedStyle?.(document.documentElement)?.colorScheme ?? "").toLowerCase();
+      if (scheme.includes("dark"))
+        return true;
+      if (scheme.includes("light"))
+        return false;
+    } catch {
+    }
+    return false;
+  }
+  function styleElement(css) {
+    if (typeof document === "undefined" || typeof css !== "string" || css === "")
+      return () => {
+      };
+    const previous = document.querySelector('style[data-plugin="dsh-excalidraw"][data-plugin-css="editor"]');
+    if (previous !== null && previous.textContent === css)
+      return () => {
+      };
+    const element = document.createElement("style");
+    element.dataset.plugin = "dsh-excalidraw";
+    element.dataset.pluginCss = "editor";
+    element.textContent = css;
+    document.head.appendChild(element);
+    return () => {
+      element.remove();
+    };
+  }
+  function createEditorPlugin(React, options = {}) {
+    const transport = createEditorApi(options.base);
+    const { getJson, postJson, sendReport } = transport;
+    const useEditorScene = createUseEditorScene(React, transport);
+    const css = typeof options.css === "string" ? options.css : "";
+    const load = typeof options.load === "function" ? options.load : () => {
+      throw new Error("no editor loader");
+    };
+    const h = React.createElement;
+    const { useEffect, useMemo, useState } = React;
+    class EditorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { error: null };
+      }
+      static getDerivedStateFromError(error) {
+        return { error };
+      }
+      componentDidCatch(error) {
+        try {
+          console.error("[dsh-excalidraw] the Excalidraw editor crashed while rendering", error);
+        } catch {
+        }
+        try {
+          this.props.onError?.(error);
+        } catch {
+        }
+      }
+      render() {
+        if (this.state.error !== null) {
+          const detail = this.state.error instanceof Error ? this.state.error.message : String(this.state.error);
+          return h("div", { className: "dsh-exc-hint" }, `${this.props.label}: ${detail}`);
+        }
+        return this.props.children;
+      }
+    }
+    function trashIcon() {
+      return h(
+        "svg",
+        {
+          viewBox: "0 0 16 16",
+          width: 14,
+          height: 14,
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.4,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          "aria-hidden": "true",
+          focusable: "false"
+        },
+        h("path", { d: "M2.5 4.5h11" }),
+        h("path", { d: "M6 4.5V3.2h4v1.3" }),
+        h("path", { d: "M3.8 4.5l.7 8.1h7l.7-8.1" }),
+        h("path", { d: "M6.5 7v3.6M9.5 7v3.6" })
+      );
+    }
+    function chevronIcon() {
+      return h("svg", {
+        viewBox: "0 0 10 10",
+        width: 10,
+        height: 10,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.3,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        focusable: "false"
+      }, h("path", { d: "M2.2 3.8 5 6.6l2.8-2.8" }));
+    }
+    function plusIcon() {
+      return h("svg", {
+        viewBox: "0 0 16 16",
+        width: 14,
+        height: 14,
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.5,
+        strokeLinecap: "round",
+        "aria-hidden": "true",
+        focusable: "false"
+      }, h("path", { d: "M8 3v10M3 8h10" }));
+    }
+    function SessionEditor(props) {
+      return h(EditorBody, { ...props, key: props.sessionId });
+    }
+    function EditorBody(props) {
+      useEffect(() => styleElement(css), []);
+      const sessionId = props.sessionId;
+      const report = (stage, detail) => sendReport(stage, detail, sessionId);
+      useEffect(() => {
+        report("mounted", { library: loaded.api !== null, theme: dark ? "dark" : "light" });
+      }, []);
+      const theme = typeof props.useTheme === "function" ? props.useTheme((value) => value) : void 0;
+      const dark = isDarkTheme(theme);
+      const localeSnapshot = typeof props.useLocale === "function" ? props.useLocale((value) => value) : void 0;
+      const [language, setLanguage] = useState(readLanguageChoice);
+      const [background, setBackground] = useState(readBackgroundChoice);
+      const [readable, setReadable] = useState(false);
+      useEffect(() => {
+        let live = true;
+        getJson("/prompt").then((value) => {
+          if (live === true && typeof value?.enabled === "boolean")
+            setReadable(value.enabled);
+        }).catch(() => {
+        });
+        return () => {
+          live = false;
+        };
+      }, []);
+      const dshLocale = pickLocaleId(localeSnapshot) ?? (typeof document !== "undefined" ? document.documentElement?.lang : void 0);
+      const editorLanguage = resolveLanguage(language, dshLocale);
+      const t = (key) => {
+        if (language !== "auto" || typeof props.t !== "function") {
+          const dict = dictFor(editorLanguage);
+          const local = dict[key];
+          if (typeof local === "string")
+            return local;
+        }
+        return typeof props.t === "function" ? props.t(key) : key;
+      };
+      const tab = typeof props.useTabInfo === "function" ? props.useTabInfo().tab : void 0;
+      const initialSlug = useMemo(() => slugOfTab(tab) ?? "architecture", []);
+      const loaded = useMemo(() => {
+        try {
+          return { api: load(), error: null };
+        } catch (error) {
+          try {
+            console.error("[dsh-excalidraw] the Excalidraw bundle failed to initialise", error);
+          } catch {
+          }
+          return { api: null, error };
+        }
+      }, []);
+      const library = loaded.api;
+      const [creating, setCreating] = useState(false);
+      const [confirmingDelete, setConfirmingDelete] = useState(false);
+      const [draft, setDraft] = useState("");
+      const {
+        apiRef,
+        body,
+        slug,
+        scenes,
+        status,
+        problem,
+        conflict,
+        busy,
+        onChange,
+        switchTo,
+        createScene: create,
+        removeScene: remove,
+        onReload
+      } = useEditorScene({ initialSlug, sessionId, library, t });
+      async function createScene() {
+        if (await create(draft)) {
+          setCreating(false);
+          setDraft("");
+        }
+      }
+      function removeScene() {
+        setConfirmingDelete(false);
+        return remove();
+      }
+      const options2 = scenes.map((entry) => h("option", { key: entry.slug, value: entry.slug }, entry.name ?? entry.slug));
+      if (!scenes.some((entry) => entry.slug === slug))
+        options2.push(h("option", { key: slug, value: slug }, slug));
+      const statusText = status === "saving" ? t("saving") : status === "dirty" ? t("dirty") : status === "failed" ? t("failed") : "";
+      const languageOptions = EDITOR_LANGUAGES.map((entry) => h("option", {
+        key: entry.id,
+        value: entry.id,
+        title: typeof entry.label === "string" ? entry.label : t(entry.key)
+      }, typeof entry.short === "string" ? entry.short : t(entry.shortKey)));
+      const field = (className, title, value, onChange2, options3) => h(
+        "span",
+        { className: `dsh-exc-field ${className}`, title },
+        h("select", {
+          className: "dsh-exc-select",
+          disabled: className === "dsh-exc-scene" && (busy || !body),
+          value,
+          "aria-label": title,
+          onChange: onChange2
+        }, options3),
+        h("span", { className: "dsh-exc-chevron", "aria-hidden": "true" }, chevronIcon())
+      );
+      const backgroundOptions = BACKGROUND_PRESETS.filter((preset) => typeof preset.color === "string");
+      const chooseBackground = (next) => {
+        const choice = presetById(next).id;
+        const colour = backgroundFor(choice, dark, body?.appState?.viewBackgroundColor);
+        setBackground(choice);
+        writeBackgroundChoice(choice);
+        const api = apiRef.current;
+        if (api !== null && typeof api.updateScene === "function") {
+          try {
+            api.updateScene({ appState: { viewBackgroundColor: colour } });
+          } catch {
+          }
+        }
+      };
+      const toggleReadable = () => {
+        const next = readable !== true;
+        setReadable(next);
+        postJson("/prompt", { enabled: next }).catch(() => setReadable(!next));
+      };
+      const bar = confirmingDelete ? h(
+        "div",
+        { className: "dsh-exc-bar dsh-exc-confirm", role: "alertdialog", "aria-label": t("delete.ask") },
+        h("span", { className: "dsh-exc-confirm-text" }, `${t("delete.ask")} \u201C${slug}\u201D`),
+        h("button", { type: "button", className: "dsh-exc-text dsh-exc-danger", onClick: removeScene }, t("delete")),
+        h("button", { type: "button", className: "dsh-exc-text dsh-exc-quiet", onClick: () => setConfirmingDelete(false) }, t("cancel"))
+      ) : h(
+        "div",
+        { className: "dsh-exc-bar" },
+        // New scene first: it is the most reached-for action in the tab.
+        creating ? null : h("button", {
+          type: "button",
+          className: "dsh-exc-icon",
+          disabled: busy || !body,
+          onClick: () => setCreating(true),
+          title: t("new"),
+          "aria-label": t("new")
+        }, plusIcon()),
+        creating ? h(
+          "span",
+          { className: "dsh-exc-create" },
+          h("input", {
+            className: "dsh-exc-input",
+            value: draft,
+            placeholder: t("new.name"),
+            "aria-label": t("new.name"),
+            autoFocus: true,
+            onChange: (event) => setDraft(event.target.value),
+            onKeyDown: (event) => {
+              if (event.key === "Enter")
+                createScene();
+              if (event.key === "Escape") {
+                setCreating(false);
+                setDraft("");
+              }
+            }
+          }),
+          h("button", { type: "button", className: "dsh-exc-text", disabled: busy, onClick: createScene }, t("create")),
+          h("button", { type: "button", className: "dsh-exc-text dsh-exc-quiet", onClick: () => {
+            setCreating(false);
+            setDraft("");
+          } }, t("cancel"))
+        ) : field("dsh-exc-scene", t("scene.label"), slug, (event) => {
+          switchTo(event.target.value);
+        }, options2),
+        h("span", { className: "dsh-exc-spacer" }),
+        statusText === "" ? null : h("span", {
+          className: `dsh-exc-status dsh-exc-status-${status}`,
+          role: "status",
+          "aria-live": "polite"
+        }, statusText),
+        // "DSH readable": whether the agent's system prompt is told about this
+        // canvas. Sits in the top-right cluster, next to the language chooser.
+        h(
+          "label",
+          { className: "dsh-exc-switch", title: t("readable.hint") },
+          h("input", {
+            type: "checkbox",
+            className: "dsh-exc-switch-input",
+            checked: readable,
+            onChange: toggleReadable,
+            role: "switch",
+            "aria-label": t("readable.label"),
+            "aria-checked": readable === true ? "true" : "false",
+            "data-testid": "dsh-exc-readable"
+          }),
+          h("span", { className: "dsh-exc-switch-track", "aria-hidden": "true" }),
+          h("span", { className: "dsh-exc-switch-text" }, t("readable.label"))
+        ),
+        field("dsh-exc-lang", t("lang.label"), language, (event) => {
+          const next = event.target.value;
+          setLanguage(next);
+          writeLanguageChoice(next);
+        }, languageOptions),
+        h("button", {
+          type: "button",
+          className: "dsh-exc-icon dsh-exc-icon-danger",
+          disabled: busy || !body,
+          onClick: () => setConfirmingDelete(true),
+          title: t("delete"),
+          "aria-label": t("delete")
+        }, trashIcon())
+      );
+      const banner = conflict ? h(
+        "div",
+        { className: "dsh-exc-banner" },
+        h("span", null, t("reload.banner")),
+        h("button", { type: "button", className: "dsh-exc-button", disabled: busy, onClick: onReload }, t("reload.action"))
+      ) : null;
+      let canvas;
+      if (library === null) {
+        const detail = loaded.error instanceof Error ? loaded.error.message : String(loaded.error ?? "");
+        canvas = h("div", { className: "dsh-exc-hint" }, `${t("editor.unavailable")}${detail === "" ? "" : ` ${detail}`}`);
+      } else if (body === null) {
+        canvas = h("div", { className: "dsh-exc-hint" }, problem && !busy ? h("button", { type: "button", className: "dsh-exc-button", onClick: onReload }, t("retry")) : t("loading"));
+      } else {
+        const menu = typeof library.MainMenu === "function" ? h(
+          library.MainMenu,
+          null,
+          h(library.MainMenu.DefaultItems.Export),
+          h(library.MainMenu.DefaultItems.SaveAsImage),
+          h(library.MainMenu.DefaultItems.SearchMenu),
+          h(library.MainMenu.DefaultItems.Help),
+          h(library.MainMenu.DefaultItems.ClearCanvas),
+          h(library.MainMenu.Separator),
+          h(library.MainMenu.Group, { title: "Excalidraw links" }, h(library.MainMenu.DefaultItems.Socials)),
+          h(library.MainMenu.Separator),
+          h(
+            "div",
+            { className: "dsh-exc-bgmenu" },
+            h("div", { className: "dsh-exc-bgmenu-label" }, t("bg.label")),
+            h(
+              "div",
+              { className: "dsh-exc-swatches", role: "group", "aria-label": t("bg.label") },
+              h("button", {
+                type: "button",
+                key: "auto",
+                className: `dsh-exc-swatch dsh-exc-swatch-auto${background === "auto" ? " is-active" : ""}`,
+                title: t("bg.auto"),
+                "aria-label": t("bg.auto"),
+                "data-testid": "dsh-exc-swatch-auto",
+                onClick: () => chooseBackground("auto")
+              }),
+              backgroundOptions.map((preset) => h("button", {
+                type: "button",
+                key: preset.id,
+                className: `dsh-exc-swatch${background === preset.id ? " is-active" : ""}`,
+                title: `${t(preset.key)} \xB7 ${preset.color}`,
+                "aria-label": t(preset.key),
+                "data-testid": `dsh-exc-swatch-${preset.id}`,
+                style: { backgroundColor: preset.color },
+                onClick: () => chooseBackground(preset.id)
+              }))
+            )
+          )
+        ) : null;
+        canvas = h(
+          "div",
+          { className: "dsh-exc-canvas", inert: busy },
+          h(
+            EditorBoundary,
+            { label: t("editor.unavailable"), onError: (error) => report("render-error", String(error?.message ?? error)) },
+            h(library.Excalidraw, {
+              key: body.slug,
+              initialData: {
+                elements: body.elements,
+                appState: {
+                  ...initialAppState(body.appState),
+                  // The chosen preset wins; `auto` keeps the scene's own colour or
+                  // the theme default, so opening a saved scene looks as it was.
+                  viewBackgroundColor: backgroundFor(background, dark, body.appState?.viewBackgroundColor)
+                },
+                files: body.files,
+                scrollToContent: true
+              },
+              theme: dark ? "dark" : "light",
+              // Excalidraw re-reads this prop on update (componentDidUpdate →
+              // updateLanguage), so switching the toolbar choice re-labels the
+              // canvas in place without remounting the scene.
+              langCode: editorLanguage,
+              excalidrawAPI: (api) => {
+                apiRef.current = api;
+              },
+              onChange,
+              UIOptions: {
+                canvasActions: {
+                  loadScene: false,
+                  saveToActiveFile: false,
+                  export: { saveFileToDisk: true },
+                  saveAsImage: true,
+                  clearCanvas: true,
+                  // The default picker is replaced by ours in the menu tunnel.
+                  changeViewBackgroundColor: false
+                }
+              }
+            }, menu)
+          )
+        );
+      }
+      return h(
+        "div",
+        {
+          className: "dsh-exc-root",
+          // Tells the browser to draw native widgets (notably the open <select>
+          // popup and its scrollbar) in the app's colour scheme.
+          "data-app-theme": dark ? "dark" : "light"
+        },
+        bar,
+        problem === "" ? null : h("div", { className: "dsh-exc-problem", role: "alert" }, problem),
+        banner,
+        canvas
+      );
+    }
+    return {
+      /** Test seam: pure language and background helpers, exercised from Node. */
+      __test: {
+        EDITOR_LANGUAGES,
+        LANGUAGE_STORAGE_KEY,
+        BACKGROUND_PRESETS,
+        BACKGROUND_STORAGE_KEY,
+        backgroundFor,
+        presetById,
+        resolveLanguage,
+        dictFor
+      },
+      apply(ctx) {
+        try {
+          window.EXCALIDRAW_ASSET_PATH = EDITOR_ASSET_BASE;
+        } catch {
+        }
+        const read = (name) => typeof ctx.get === "function" ? ctx.get(name) : ctx[name];
+        const slots = read("slots");
+        const locale = read("locale");
+        const tabTypes = read("sidebarRightTabs");
+        const status = {
+          slots: typeof slots?.register === "function" && typeof slots?.inject === "function",
+          locale: typeof locale?.register === "function" && typeof locale?.bind === "function",
+          tabTypes: typeof tabTypes?.register === "function"
+        };
+        sendReport("apply", status);
+        if (!status.slots || !status.locale || !status.tabTypes) {
+          sendReport("register-skip", status);
+          return;
+        }
+        const fail = (step, error) => {
+          sendReport("register-error", `${step}: ${error?.stack ?? error}`);
+          try {
+            console.error(`[dsh-excalidraw] ${step} registration failed`, error);
+          } catch {
+          }
+        };
+        const dicts = {};
+        for (const [code, entries] of Object.entries(DICT))
+          dicts[code] = entries;
+        try {
+          ctx.effect(() => locale.register(EDITOR_NS, dicts), "dsh-excalidraw: editor dictionaries");
+          status.localeRegistered = true;
+        } catch (error) {
+          fail("locale", error);
+        }
+        const t = locale.bind(EDITOR_NS);
+        const themeService = read("theme");
+        const themeFace = {
+          getSnapshot: () => {
+            try {
+              return themeService?.getTheme?.();
+            } catch {
+              return void 0;
+            }
+          },
+          subscribe: (listener) => {
+            try {
+              return ctx.on?.("theme/change", listener) ?? (() => {
+              });
+            } catch {
+              return () => {
+              };
+            }
+          }
+        };
+        const localeFace = {
+          getSnapshot: () => {
+            try {
+              return locale.getSnapshot?.();
+            } catch {
+              return void 0;
+            }
+          },
+          subscribe: (listener) => {
+            try {
+              return locale.subscribe?.(listener) ?? (() => {
+              });
+            } catch {
+              return () => {
+              };
+            }
+          }
+        };
+        try {
+          ctx.effect(() => slots.inject("sidebar.right.pane.tab", () => slots.register({
+            name: "sidebar.right.pane.tab",
+            key: EDITOR_TAB_ID,
+            locale: EDITOR_NS,
+            inject: (sessionId) => ({ sessionId, hooks: { theme: themeFace, locale: localeFace } })
+          }, SessionEditor)), "dsh-excalidraw: editor tab body");
+          status.body = true;
+        } catch (error) {
+          fail("tab body", error);
+        }
+        try {
+          ctx.effect(() => slots.inject("sidebar.right.pane.tab.title", () => slots.register({
+            name: "sidebar.right.pane.tab.title",
+            key: EDITOR_TAB_ID,
+            locale: EDITOR_NS
+          }, (props) => {
+            const info = typeof props.useTabInfo === "function" ? props.useTabInfo() : void 0;
+            const label = info?.tab?.title ?? t("tab.title");
+            return h("span", { className: "dsh-exc-title" }, label);
+          })), "dsh-excalidraw: editor tab title");
+          status.title = true;
+        } catch (error) {
+          fail("tab title", error);
+        }
+        try {
+          ctx.effect(() => tabTypes.register({
+            id: EDITOR_TAB_ID,
+            kind: EDITOR_KIND,
+            keepMounted: true,
+            title: () => t("tab.title"),
+            guide: [{
+              id: "board",
+              order: 30,
+              title: () => t("tab.title"),
+              description: () => t("tab.guide")
+            }]
+          }), "dsh-excalidraw: editor tab type");
+          status.type = true;
+        } catch (error) {
+          fail("tab type", error);
+        }
+        sendReport("registered", status);
+      }
+    };
+  }
+
+  // src/bundle.mjs
+  function createClient(React, options) {
+    const viewer = createPlugin(React);
+    const editor = createEditorPlugin(React, options);
+    return {
+      inject: ["slots", "locale", "sidebarRightTabs"],
+      __test: { ...viewer.__test, editor: editor.__test },
+      apply(ctx) {
+        viewer.apply(ctx);
+        editor.apply(ctx);
+      }
+    };
+  }
+  return __toCommonJS(bundle_exports);
+})();
+
+    instance = dshClient.createClient(React, { css: __editorCss, load: __loadEditorModule });
     return instance;
   }
   // One factory, one instance, both generations of module id (see MODULE_IDS).
