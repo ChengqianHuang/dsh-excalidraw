@@ -1,42 +1,18 @@
-/**
- * dsh-excalidraw — host half.
- *
- * A cordis plugin that turns an Excalidraw+ MCP scene into a per-workspace
- * scene store plus the wire surface the Design sidebar tab reads:
- *
- *  - `excalidraw_refresh` / `excalidraw_open` model tools (CONTRACT §4);
- *  - `GET  /excalidraw/api/health`
- *  - `GET  /excalidraw/api/scenes`
- *  - `GET  /excalidraw/api/scene`   (ETag + 304)
- *  - `GET  /excalidraw/api/rev`     (ETag + 304, focus pointer)
- *  - `POST /excalidraw/api/refresh`
- *
- * Everything lives in `lib/`; this file only resolves the config, builds the
- * pieces, and registers them through `ctx.effect` so HMR and disable unregister
- * cleanly.
- *
- * The browser half is `./client.js`, built from `src/client.mjs` +
- * `src/renderer.mjs` by `scripts/build-client.mjs`; the two halves share
- * `docs/CONTRACT.md` and nothing else.
- */
-
+// DSH / Cordis entry point. Every registration belongs to the host lifecycle.
 import zImport from '@deepseek-ai/schemastery'
 
 /** DSH's schemastery default export is callable; tolerate a namespace wrapper. */
-const z = typeof zImport === 'function' ? zImport : zImport?.default ?? zImport
+const z = typeof zImport === 'function' ? zImport : (zImport?.default ?? zImport)
 import { createConfigSchema, resolveConfig } from './lib/config.js'
 import { resolveToken } from './lib/token.js'
-import { createStore } from './lib/store.js'
 import { createActiveSceneRegistry } from './lib/active.js'
-import { readFile } from 'node:fs/promises'
-import { homedir } from 'node:os'
-import { join } from 'node:path'
-import { createSessionResolver, sceneRootOf } from './lib/session.js'
 import { createMcpClient } from './lib/mcp.js'
 import { createTools } from './lib/tools.js'
-import { findFont, listExtraFonts, readExtraFont, readFont } from './lib/fonts.js'
-import { EDITOR_ASSET_PATH, createEditorAssetHandler } from './lib/editor-assets.js'
-import { FONT_EXTRA_PATH, FONT_ROUTE_PATH, ROUTE_PATHS, createExtraFontHandler, createFontHandler, createRoutes } from './lib/routes.js'
+import { listExtraFonts } from './lib/fonts.js'
+import { createRoutes } from './lib/routes.js'
+import { createWorkspaces } from './lib/host/workspaces.js'
+import { registerPrompt } from './lib/host/prompt.js'
+import { registerRoutes } from './lib/host/register-routes.js'
 
 /** Plugin identity for cordis rows. */
 export const name = 'dsh-excalidraw'
@@ -52,9 +28,6 @@ export const inject = ['webServer', 'sessions', 'connection', 'tools']
  */
 export const Config = createConfigSchema(z)
 
-/** Bound of the per-workspace store cache (closed LRU-style on overflow). */
-const MAX_STORES = 32
-
 /**
  * Mount the host half.
  *
@@ -65,94 +38,28 @@ export function apply(ctx, config) {
   const resolved = resolveConfig(config)
   const logger = ctx.logger
 
-  // One store per workspace scene directory, created on first use and closed
-  // on teardown (or when the cache overflows).
-  const stores = new Map()
-  const storeFor = (cwd) => {
-    const root = sceneRootOf(cwd, resolved.scenesDir)
-    const cached = stores.get(root)
-    if (cached !== undefined) {
-      // Touch: re-insert so eviction is least-recently-used.
-      stores.delete(root)
-      stores.set(root, cached)
-      return cached
-    }
-    if (stores.size >= MAX_STORES) {
-      const oldest = stores.keys().next()
-      if (oldest.done !== true) {
-        try {
-          stores.get(oldest.value)?.close?.()
-        } catch {
-          // Already closed.
-        }
-        stores.delete(oldest.value)
-      }
-    }
-    const store = createStore({ root, maxSceneBytes: resolved.maxSceneBytes, logger })
-    stores.set(root, store)
-    store.start().catch((error) => {
-      logger?.warn?.(`dsh-excalidraw: the scene directory watch could not start: ${error instanceof Error ? error.message : String(error)}`)
-    })
-    return store
-  }
-
-  const resolveMcpToken = () => resolveToken({ configToken: resolved.mcpToken })
-  /**
-   * Best-effort cwd of a session that is no longer live: DSH persists the
-   * workspace table (sessionIds -> path) under `$DSH_HOME/storages`. Read-only,
-   * cached briefly, and never fatal — a miss just means "no cwd".
-   */
-  let persistedCache = { at: 0, byId: new Map() }
-  async function persistedCwd(sessionId) {
-    const now = Date.now()
-    if (now - persistedCache.at > 5000) {
-      const byId = new Map()
-      try {
-        const home = process.env.DSH_HOME ?? join(homedir(), '.dsh')
-        const file = join(home, 'storages', 'workspace.json')
-        const table = JSON.parse(await readFile(file, 'utf8'))
-        const workspaces = table?.tables?.workspaces ?? {}
-        for (const workspace of Object.values(workspaces)) {
-          const path = workspace?.path
-          if (typeof path !== 'string' || path === '') continue
-          for (const id of Array.isArray(workspace?.sessionIds) ? workspace.sessionIds : []) {
-            if (typeof id === 'string' && id !== '') byId.set(id, path)
-          }
-        }
-      } catch {
-        /* no persisted workspace table: nothing to fall back to */
-      }
-      persistedCache = { at: now, byId }
-    }
-    return persistedCache.byId.get(sessionId)
-  }
-
-  const sessionResolver = createSessionResolver({
-    persistedCwd,
-    getSession: (sessionId) => ctx.sessions.get(sessionId),
-    getWorkingDirectory: () => ctx.get('workingDirectory'),
-    // The real host exposes `sessions.list()` returning `Session[]`; an older
-    // snapshot shape exposed `{ byId }`. Both are supported (P2-2).
-    listSessions: () => {
-      const list = ctx.sessions?.list
-      if (typeof list === 'function') return list.call(ctx.sessions)
-      return list?.getSnapshot?.()
-    },
-  })
-
-  // Which scene each conversation's editor tab is showing, reported by the
-  // browser half and read back by `excalidraw_current` and `/excalidraw/api/active`.
-  const activeScenes = createActiveSceneRegistry()
-
-  const tools = createTools({
+  const workspace = createWorkspaces(ctx, resolved)
+  const shared = {
     config: resolved,
-    resolveSession: sessionResolver.resolve,
-    resolveToken: resolveMcpToken,
-    storeFor,
-    activeScenes,
-    mcpFactory: createMcpClient,
+    resolveToken: () => resolveToken({ configToken: resolved.mcpToken }),
+    activeScenes: createActiveSceneRegistry(),
+    ...workspace,
     logger,
+  }
+  const tools = createTools({ ...shared, mcpFactory: createMcpClient })
+  const routes = createRoutes({
+    ...shared,
+    ...registerPrompt(ctx, resolved),
+    connection: ctx.connection,
+    refresh: tools.refresh,
+    listExtraFonts,
   })
+  registerRoutes(ctx, resolved, routes)
+  // ── Model tools (CONTRACT §4) ──────────────────────────────────────────
+  for (const definition of tools.definitions) {
+    ctx.effect(() => ctx.tools.register(definition), `dsh-excalidraw: tool ${definition.name}`)
+  }
+
   /** URL without credentials or query, for logs and health. */
   const redactUrl = (value) => {
     try {
@@ -166,203 +73,9 @@ export function apply(ctx, config) {
       return ''
     }
   }
-  // ── System-prompt switch ───────────────────────────────────────────────
-  // The section tells the model that a live canvas sits beside the conversation
-  // and how to read it. It used to be unconditional; the editor's "DSH readable"
-  // switch now owns it, and the choice persists in the row's config when the
-  // profile allows a write (a write restarts the row, which re-reads the value).
-  let promptEnabled = resolved.promptSection === true
-  const promptListeners = new Set()
-  const persistPrompt = async (enabled) => {
-    const editor = typeof ctx.get === 'function' ? ctx.get('configEditor') : undefined
-    if (editor === undefined || typeof editor.entries !== 'function' || typeof editor.edit !== 'function') return false
-    let entries = []
-    try {
-      entries = editor.entries() ?? []
-    } catch {
-      return false
-    }
-    const ours = (candidate) => {
-      const id = String(candidate?.id ?? candidate?.options?.id ?? '')
-      const name = String(candidate?.options?.name ?? candidate?.name ?? '')
-      return id === 'excalidraw' || name === 'dsh-excalidraw-plus' || name === 'dsh-excalidraw'
-    }
-    const entry = entries.find(ours)
-    if (entry === undefined) return false
-    await editor.edit(entry, (current) => ({ ...current, promptSection: enabled === true }))
-    return true
-  }
-  const setPromptEnabled = (enabled) => {
-    promptEnabled = enabled === true
-    for (const listener of promptListeners) {
-      try {
-        listener(promptEnabled)
-      } catch {
-        // One listener failing must not keep the switch from applying.
-      }
-    }
-    return persistPrompt(promptEnabled)
-  }
-
-  const routes = createRoutes({
-    config: resolved,
-    connection: ctx.connection,
-    resolveSession: sessionResolver.resolve,
-    resolveToken: resolveMcpToken,
-    refresh: tools.refresh,
-    storeFor,
-    activeScenes,
-    getPromptEnabled: () => promptEnabled,
-    setPromptEnabled,
-    // Every mounted workspace's focus pointer, so auto-open is not limited to
-    // whichever workspace this host resolved last.
-    listExtraFonts,
-    listFocuses: async () => {
-      const found = []
-      for (const store of stores.values()) {
-        try {
-          const snapshot = await store.snapshot()
-          if (snapshot?.focus !== undefined && snapshot.focus !== null) found.push(snapshot.focus)
-        } catch {
-          // A store that cannot answer simply contributes nothing.
-        }
-      }
-      return found
-    },
-    logger,
-  })
-
-  // ── HTTP API (CONTRACT §3) ─────────────────────────────────────────────
-  // Shipped Excalidraw web fonts are served from the package itself (no CDN,
-  // no third-party requests at render time); the client adds the @font-face
-  // rules that point here.
-  /**
-   * Register one route, tolerating an already-mounted path: an aggregating
-   * bundle that mounts this plugin twice must log a warning, not fail the web
-   * boot (a duplicate prefix throws inside the web server).
-   */
-  const registerRoute = (route, label) => ctx.effect(
-    () => {
-      try {
-        return ctx.webServer.register(route)
-      } catch (error) {
-        logger?.warn?.(`dsh-excalidraw: ${label} is already mounted (${error?.message ?? error}); keeping the existing one`)
-        return () => {}
-      }
-    },
-    `dsh-excalidraw: ${label}`,
-  )
-
-  const fontHandler = createFontHandler({ findFont, readFont, connection: ctx.connection, logger })
-  registerRoute({ kind: 'prefix', path: FONT_ROUTE_PATH, handler: fontHandler }, 'font route')
-  // The Excalidraw editor's own fonts, copied into `assets/excalidraw/` by the
-  // build and served under `/excalidraw/editor-assets/`.
-  registerRoute(
-    { kind: 'prefix', path: EDITOR_ASSET_PATH, handler: createEditorAssetHandler({ connection: ctx.connection, logger }) },
-    'editor asset route',
-  )
-  // User-supplied fonts (config.extraFontsDir): the legal way to bring a face the
-  // plugin cannot redistribute, e.g. Excalifont.
-  if (resolved.extraFontsDir !== '') {
-    const extraHandler = createExtraFontHandler({
-      dir: resolved.extraFontsDir,
-      listExtraFonts,
-      readExtraFont,
-      connection: ctx.connection,
-      logger,
-    })
-    registerRoute({ kind: 'prefix', path: FONT_EXTRA_PATH, handler: extraHandler }, 'extra font route')
-  }
-
-  const routeHandlers = {
-    [ROUTE_PATHS.health]: routes.health,
-    [ROUTE_PATHS.focus]: routes.focus,
-    [ROUTE_PATHS.fonts]: routes.fonts,
-    [ROUTE_PATHS.scenes]: routes.scenes,
-    [ROUTE_PATHS.scene]: routes.scene,
-    [ROUTE_PATHS.save]: routes.save,
-    [ROUTE_PATHS.delete]: routes.remove,
-    [ROUTE_PATHS.active]: routes.active,
-    [ROUTE_PATHS.diagnostic]: routes.diagnostic,
-    [ROUTE_PATHS.rev]: routes.rev,
-    [ROUTE_PATHS.refresh]: routes.refresh,
-    [ROUTE_PATHS.prompt]: routes.prompt,
-  }
-  for (const [path, handler] of Object.entries(routeHandlers)) {
-    registerRoute({ kind: 'exact', path, handler }, `route ${path}`)
-  }
-
-  // ── Model tools (CONTRACT §4) ──────────────────────────────────────────
-  for (const definition of tools.definitions) {
-    ctx.effect(
-      () => ctx.tools.register(definition),
-      `dsh-excalidraw: tool ${definition.name}`,
-    )
-  }
-
-  // ── Model context ──────────────────────────────────────────────────────
-  // The editor tab is the only place that knows which scene is on screen, so
-  // the prompt names the tool that asks it, and the tool answers from the
-  // browser report instead of the newest file. The section is switchable: the
-  // toolbar's "DSH readable" toggle registers and unregisters it live.
-  if (typeof ctx.inject === 'function') {
-    ctx.inject(['systemPrompt'], (promptCtx) => {
-      let dispose = null
-      const sync = (enabled) => {
-        if (dispose !== null) {
-          try {
-            dispose()
-          } catch {
-            // The section was already released with the service.
-          }
-          dispose = null
-        }
-        if (enabled !== true) return
-        dispose = promptCtx.effect(() => promptCtx.systemPrompt.section({
-          name: 'dsh-excalidraw:canvas',
-          order: 90,
-          text: 'A live Excalidraw editor sits beside this conversation. It shows one scene at a time and saves every change to '
-            + '`<workspace>/.dsh/excalidraw/<slug>.excalidraw`. When the user asks what you can see on their canvas, which drawing they mean, or '
-            + 'to describe or inspect what they drew, call `excalidraw_current`: it returns the scene the editor is showing right now plus a '
-            + 'compact element summary (types, texts, positions). Do not guess from file timestamps — the newest file is not necessarily the '
-            + 'one on screen.',
-        }), 'dsh-excalidraw: canvas prompt')
-      }
-      sync(promptEnabled)
-      promptListeners.add(sync)
-      promptCtx.effect(() => () => {
-        promptListeners.delete(sync)
-        if (dispose !== null) {
-          try {
-            dispose()
-          } catch {
-            // Already released.
-          }
-          dispose = null
-        }
-      }, 'dsh-excalidraw: canvas prompt switch')
-    })
-  }
-
-  // ── Teardown ───────────────────────────────────────────────────────────
-  ctx.effect(
-    () => () => {
-      for (const store of stores.values()) {
-        try {
-          store.close()
-        } catch {
-          // Nothing left to release.
-        }
-      }
-      stores.clear()
-    },
-    'dsh-excalidraw: scene stores',
-  )
-
   logger?.info?.(
     'dsh-excalidraw: host half mounted (scenes %s, MCP endpoint %s)',
     resolved.scenesDir,
     redactUrl(resolved.mcpUrl),
   )
 }
-
