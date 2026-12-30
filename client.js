@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE — edit the sources under src/ and run `npm run build`.
- * sources-signature: 97788ac2dd17e906
+ * sources-signature: 41da3c326134cc1e
  * Registers the dsh-excalidraw client half into DSH's browser module table.
  */
 (function () {
@@ -3697,7 +3697,12 @@ ${rules.join("\n")}`;
       create: "Create",
       cancel: "Cancel",
       delete: "Delete",
-      "delete.ask": "Delete this scene?",
+      "delete.ask": "Delete this scene? A local history copy will remain.",
+      history: "History",
+      "history.empty": "No earlier versions",
+      "history.changes": "Elements added / changed / removed. Restore replaces the whole scene.",
+      "history.restore": "Restore version",
+      "history.failed": "Could not restore version",
       "delete.failed": "Could not delete the scene",
       saving: "Saving\u2026",
       saved: "Saved",
@@ -3736,7 +3741,12 @@ ${rules.join("\n")}`;
       create: "\u521B\u5EFA",
       cancel: "\u53D6\u6D88",
       delete: "\u5220\u9664",
-      "delete.ask": "\u5220\u9664\u8FD9\u4E2A\u573A\u666F\uFF1F",
+      "delete.ask": "\u5220\u9664\u573A\u666F\uFF1F\u672C\u5730\u5386\u53F2\u4ECD\u4F1A\u4FDD\u7559\u3002",
+      history: "\u5386\u53F2",
+      "history.empty": "\u6682\u65E0\u5386\u53F2\u7248\u672C",
+      "history.changes": "\u65B0\u589E / \u53D8\u66F4 / \u5220\u9664\u7684\u5143\u7D20\u6570\u3002\u6062\u590D\u4F1A\u66FF\u6362\u6574\u5F20\u753B\u5E03\u3002",
+      "history.restore": "\u6062\u590D\u6B64\u7248",
+      "history.failed": "\u6062\u590D\u7248\u672C\u5931\u8D25",
       "delete.failed": "\u65E0\u6CD5\u5220\u9664\u573A\u666F",
       saving: "\u4FDD\u5B58\u4E2D\u2026",
       saved: "\u5DF2\u4FDD\u5B58",
@@ -3784,8 +3794,133 @@ ${rules.join("\n")}`;
     return false;
   }
 
+  // src/core/changes.mjs
+  function visibleElements(elements) {
+    const byId = /* @__PURE__ */ new Map();
+    for (const item of elements) {
+      if (item?.isDeleted)
+        continue;
+      if (!item?.id || byId.has(item.id))
+        return null;
+      byId.set(item.id, item);
+    }
+    return byId;
+  }
+  function compareElements(current, target) {
+    const before = visibleElements(current);
+    const after = visibleElements(target);
+    if (!before || !after)
+      return null;
+    const changes = { added: 0, modified: 0, removed: 0 };
+    for (const [id, item] of after) {
+      if (!before.has(id))
+        changes.added++;
+      else if (JSON.stringify(item) !== JSON.stringify(before.get(id)))
+        changes.modified++;
+    }
+    for (const id of before.keys())
+      if (!after.has(id))
+        changes.removed++;
+    return changes;
+  }
+
+  // src/editor/history.mjs
+  function createHistoryPanel(React, getJson) {
+    const { createElement: h, useState, useEffect } = React;
+    return function HistoryPanel({ sessionId, scene, t, close }) {
+      const [items, setItems] = useState(null);
+      const [id, select] = useState("");
+      const [preview, setPreview] = useState(null);
+      const [error, setError] = useState("");
+      useEffect(() => {
+        let live = true;
+        getJson("/history", { session: sessionId }).then(({ items: items2 }) => {
+          if (live)
+            setItems(items2);
+        }).catch((e) => {
+          if (live)
+            setError(e.message);
+        });
+        return () => {
+          live = false;
+        };
+      }, [sessionId]);
+      const available = items?.filter(
+        (row) => row.slug === scene.slug || !scene.scenes.some((item) => item.slug === row.slug)
+      );
+      const selected = available?.find((row) => row.id === id) ?? available?.[0];
+      useEffect(() => {
+        if (!selected)
+          return;
+        let live = true;
+        setError("");
+        getJson("/history", { session: sessionId, slug: selected.slug, id: selected.id }).then(({ scene: document2 }) => {
+          if (live)
+            setPreview({ id: selected.id, document: document2 });
+        }).catch((e) => {
+          if (live)
+            setError(e.message);
+        });
+        return () => {
+          live = false;
+        };
+      }, [selected, sessionId]);
+      const ready = selected && preview?.id === selected.id && !error;
+      const current = selected?.slug === scene.slug ? scene.apiRef.current?.getSceneElements() ?? scene.body.elements : [];
+      const changes = ready && compareElements(current, preview.document.elements);
+      const summary = changes ? "+" + changes.added + "  ~" + changes.modified + "  \u2212" + changes.removed : "";
+      const label = error || (!items ? t("loading") : !selected ? t("history.empty") : !ready ? t("loading") : summary);
+      return h(
+        "div",
+        { className: "dsh-exc-bar", role: "group", "aria-label": t("history") },
+        selected && h(
+          "select",
+          {
+            className: "dsh-exc-select",
+            style: { minWidth: 0, flex: 1 },
+            "aria-label": t("history"),
+            value: selected.id,
+            disabled: scene.busy,
+            onChange: (e) => select(e.target.value)
+          },
+          available.map(
+            (row) => h("option", { key: row.id, value: row.id }, row.slug + " \xB7 " + new Date(row.at).toLocaleString())
+          )
+        ),
+        h(
+          "span",
+          {
+            role: "status",
+            title: t("history.changes"),
+            style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }
+          },
+          label
+        ),
+        selected && h(
+          "button",
+          {
+            type: "button",
+            className: "dsh-exc-text",
+            disabled: !ready || scene.busy || scene.conflict,
+            onClick: async () => {
+              if (await scene.restoreScene(selected))
+                close();
+            }
+          },
+          t("history.restore")
+        ),
+        h(
+          "button",
+          { type: "button", className: "dsh-exc-text dsh-exc-quiet", disabled: scene.busy, onClick: close },
+          t("cancel")
+        )
+      );
+    };
+  }
+
   // src/editor/toolbar.mjs
-  function createToolbar(React, postJson) {
+  function createToolbar(React, { getJson, postJson }) {
+    const HistoryPanel = createHistoryPanel(React, getJson);
     const h = React.createElement;
     const { useState } = React;
     function trashIcon() {
@@ -3844,11 +3979,14 @@ ${rules.join("\n")}`;
         h("path", { d: "M8 3v10M3 8h10" })
       );
     }
-    return function useToolbar(scene, { t, language, setLanguage, readable, setReadable }) {
+    return function useToolbar(scene, { sessionId, t, language, setLanguage, readable, setReadable }) {
       const { body, slug, scenes, status, busy, switchTo, createScene: create, removeScene: remove } = scene;
       const [creating, setCreating] = useState(false);
       const [confirmingDelete, setConfirmingDelete] = useState(false);
       const [draft, setDraft] = useState("");
+      const [historyOpen, setHistoryOpen] = useState(false);
+      if (historyOpen && body)
+        return h(HistoryPanel, { scene, sessionId, t, close: () => setHistoryOpen(false) });
       async function createScene() {
         if (await create(draft)) {
           setCreating(false);
@@ -3976,7 +4114,17 @@ ${rules.join("\n")}`;
           },
           statusText
         ),
-        // "DSH readable": whether the agent's system prompt is told about this
+        !creating && h(
+          "button",
+          {
+            type: "button",
+            className: "dsh-exc-text dsh-exc-quiet",
+            disabled: busy || !body || scene.conflict,
+            onClick: () => setHistoryOpen(true)
+          },
+          t("history")
+        ),
+        // "DSH readable" : whether the agent's system prompt is told about this
         // canvas. Sits in the top-right cluster, next to the language chooser.
         h(
           "label",
@@ -4029,7 +4177,16 @@ ${rules.join("\n")}`;
     const { getJson, postJson } = transport;
     const apiRef = { current: null };
     const listeners = /* @__PURE__ */ new Set();
-    let view = { body: null, slug: initialSlug, scenes: [], status: "idle", problem: "", conflict: false, busy: false };
+    let view = {
+      mount: 0,
+      body: null,
+      slug: initialSlug,
+      scenes: [],
+      status: "idle",
+      problem: "",
+      conflict: false,
+      busy: false
+    };
     const state = {
       slug: initialSlug,
       revision: 0,
@@ -4140,7 +4297,14 @@ ${rules.join("\n")}`;
         dirty: false,
         pollFailed: false
       });
-      publish({ body: next, slug: next.slug, conflict: false, problem: "", status: "saved" });
+      publish({
+        mount: update ? view.mount : view.mount + 1,
+        body: next,
+        slug: next.slug,
+        conflict: false,
+        problem: "",
+        status: "saved"
+      });
     }
     async function initialDocument() {
       const listed = await listScenes().catch(() => null);
@@ -4246,9 +4410,11 @@ ${rules.join("\n")}`;
         selectDocument(next, reload && !state.afterDelete && next.slug === state.slug);
         return true;
       } catch (error) {
-        if (error.code === "conflict" && kind === "delete")
+        if (error.code === "conflict" && (kind === "delete" || kind === "restore"))
           pauseForConflict();
-        const key = kind === "delete" && !state.afterDelete ? "delete.failed" : kind === "create" ? "save.failed" : "load.failed";
+        if (kind === "recover" && error.code === "conflict")
+          refreshList();
+        const key = kind === "restore" || kind === "recover" ? "history.failed" : kind === "delete" && !state.afterDelete ? "delete.failed" : kind === "create" ? "save.failed" : "load.failed";
         fail(key, error);
         return false;
       } finally {
@@ -4297,6 +4463,22 @@ ${rules.join("\n")}`;
         publish({ body: null });
         return remainingDocument();
       }, "delete");
+    }
+    function restoreScene({ slug, id }) {
+      if (view.conflict)
+        return false;
+      return transition(
+        async () => {
+          const baseVersion = slug === state.slug ? state.baseVersion : "missing";
+          const restored = await postJson("/restore", { session: sessionId, slug, id, baseVersion });
+          if (restored?.ok !== true || restored.slug !== slug || !Number.isFinite(restored.revision))
+            throw new Error("Invalid restore response");
+          const next = editorDocument(slug, restored.version, restored.scene);
+          refreshList();
+          return next;
+        },
+        slug === state.slug ? "restore" : "recover"
+      );
     }
     function onReload() {
       return transition(async () => {
@@ -4364,6 +4546,7 @@ ${rules.join("\n")}`;
       switchTo,
       createScene,
       removeScene,
+      restoreScene,
       onReload
     };
   }
@@ -4399,6 +4582,7 @@ ${rules.join("\n")}`;
         switchTo: controller.switchTo,
         createScene: controller.createScene,
         removeScene: controller.removeScene,
+        restoreScene: controller.restoreScene,
         onReload: controller.onReload
       };
     };
@@ -4463,8 +4647,8 @@ ${rules.join("\n")}`;
     };
   }
   function createSessionEditor(React, options, transport) {
-    const { getJson, postJson, sendReport } = transport;
-    const useToolbar = createToolbar(React, postJson);
+    const { getJson, sendReport } = transport;
+    const useToolbar = createToolbar(React, transport);
     const useEditorScene = createUseEditorScene(React, transport);
     const css = typeof options.css === "string" ? options.css : "";
     const load = typeof options.load === "function" ? options.load : () => {
@@ -4552,7 +4736,7 @@ ${rules.join("\n")}`;
       const library = loaded.api;
       const scene = useEditorScene({ initialSlug, sessionId, library, t });
       const { apiRef, body, problem, conflict, busy, onChange, onReload } = scene;
-      const bar = useToolbar(scene, { t, language, setLanguage, readable, setReadable });
+      const bar = useToolbar(scene, { sessionId, t, language, setLanguage, readable, setReadable });
       const backgroundOptions = BACKGROUND_PRESETS.filter((preset) => typeof preset.color === "string");
       const chooseBackground = (next) => {
         const choice = presetById(next).id;
@@ -4642,7 +4826,7 @@ ${rules.join("\n")}`;
             h(
               library.Excalidraw,
               {
-                key: body.slug,
+                key: scene.mount,
                 initialData: {
                   elements: body.elements,
                   appState: {

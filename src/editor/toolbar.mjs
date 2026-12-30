@@ -1,6 +1,8 @@
+import { createHistoryPanel } from './history.mjs'
 import { EDITOR_LANGUAGES, writeLanguageChoice } from './preferences.mjs'
 
-export function createToolbar(React, postJson) {
+export function createToolbar(React, { getJson, postJson }) {
+  const HistoryPanel = createHistoryPanel(React, getJson)
   const h = React.createElement
   const { useState } = React
   /** A 14px trash glyph for the scene toolbar. */
@@ -65,11 +67,13 @@ export function createToolbar(React, postJson) {
     )
   }
 
-  return function useToolbar(scene, { t, language, setLanguage, readable, setReadable }) {
+  return function useToolbar(scene, { sessionId, t, language, setLanguage, readable, setReadable }) {
     const { body, slug, scenes, status, busy, switchTo, createScene: create, removeScene: remove } = scene
     const [creating, setCreating] = useState(false)
     const [confirmingDelete, setConfirmingDelete] = useState(false)
     const [draft, setDraft] = useState('')
+    const [historyOpen, setHistoryOpen] = useState(false)
+    if (historyOpen && body) return h(HistoryPanel, { scene, sessionId, t, close: () => setHistoryOpen(false) })
     async function createScene() {
       if (await create(draft)) {
         setCreating(false)
@@ -216,7 +220,18 @@ export function createToolbar(React, postJson) {
                 },
                 statusText,
               ),
-          // "DSH readable": whether the agent's system prompt is told about this
+          !creating &&
+            h(
+              'button',
+              {
+                type: 'button',
+                className: 'dsh-exc-text dsh-exc-quiet',
+                disabled: busy || !body || scene.conflict,
+                onClick: () => setHistoryOpen(true),
+              },
+              t('history'),
+            ),
+          // "DSH readable" : whether the agent's system prompt is told about this
           // canvas. Sits in the top-right cluster, next to the language chooser.
           h(
             'label',

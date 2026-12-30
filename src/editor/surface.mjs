@@ -73,8 +73,8 @@ function styleElement(css) {
 }
 
 export function createSessionEditor(React, options, transport) {
-  const { getJson, postJson, sendReport } = transport
-  const useToolbar = createToolbar(React, postJson)
+  const { getJson, sendReport } = transport
+  const useToolbar = createToolbar(React, transport)
   const useEditorScene = createUseEditorScene(React, transport)
   const css = typeof options.css === 'string' ? options.css : ''
   const load =
@@ -188,7 +188,7 @@ export function createSessionEditor(React, options, transport) {
 
     const scene = useEditorScene({ initialSlug, sessionId, library, t })
     const { apiRef, body, problem, conflict, busy, onChange, onReload } = scene
-    const bar = useToolbar(scene, { t, language, setLanguage, readable, setReadable })
+    const bar = useToolbar(scene, { sessionId, t, language, setLanguage, readable, setReadable })
     const backgroundOptions = BACKGROUND_PRESETS.filter((preset) => typeof preset.color === 'string')
 
     // The colour is applied to the live canvas and remembered per device; the
@@ -297,7 +297,7 @@ export function createSessionEditor(React, options, transport) {
           h(
             library.Excalidraw,
             {
-              key: body.slug,
+              key: scene.mount,
               initialData: {
                 elements: body.elements,
                 appState: {

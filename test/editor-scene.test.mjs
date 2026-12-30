@@ -291,3 +291,26 @@ test('undo during an outstanding save writes the restored version before switchi
   assert.deepEqual(e.writes.map((w) => w.scene.elements[0].version), [2, 1])
   assert.equal(e.state().slug, 'b')
 })
+
+test('restore drains edits first and remounts the same canvas with the returned files', async (t) => {
+  const e = await editor(t, { write: path => path === '/save'
+    ? { ok: true, revision: 2, version: 'b'.repeat(40) }
+    : { ok: true, revision: 3, slug: 'a', version: 'c'.repeat(40), scene: { ...doc(3), files: { icon: {} } } } })
+  const before = e.state().mount
+  e.change(2)
+  assert.equal(await e.state().restoreScene({ slug: 'a', id: 'one' }), true)
+  assert.equal(e.state().mount, before + 1)
+  assert.deepEqual(e.state().body.files, { icon: {} })
+  assert.deepEqual(e.writes.map(w => [w.path, w.baseVersion]), [['/save', 'a'.repeat(40)], ['/restore', 'b'.repeat(40)]])
+})
+
+test('restore conflict never discards the present scene, deleted targets are create-only', async (t) => {
+  const e = await editor(t, { write: () => { throw error('conflict') } })
+  const before = e.state().body
+  assert.equal(await e.state().restoreScene({ slug: 'gone', id: 'one' }), false)
+  assert.equal(e.writes[0].baseVersion, 'missing')
+  assert.equal(e.state().conflict, false)
+  assert.equal(await e.state().restoreScene({ slug: 'a', id: 'two' }), false)
+  assert.equal(e.state().conflict, true)
+  assert.equal(e.state().body, before)
+})

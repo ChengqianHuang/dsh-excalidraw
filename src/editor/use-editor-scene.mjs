@@ -30,6 +30,7 @@ export function createUseEditorScene(React, transport) {
       switchTo: controller.switchTo,
       createScene: controller.createScene,
       removeScene: controller.removeScene,
+      restoreScene: controller.restoreScene,
       onReload: controller.onReload,
     }
   }

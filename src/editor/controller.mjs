@@ -10,7 +10,16 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
   const { getJson, postJson } = transport
   const apiRef = { current: null }
   const listeners = new Set()
-  let view = { body: null, slug: initialSlug, scenes: [], status: 'idle', problem: '', conflict: false, busy: false }
+  let view = {
+    mount: 0,
+    body: null,
+    slug: initialSlug,
+    scenes: [],
+    status: 'idle',
+    problem: '',
+    conflict: false,
+    busy: false,
+  }
   const state = {
     slug: initialSlug,
     revision: 0,
@@ -125,7 +134,14 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
       dirty: false,
       pollFailed: false,
     })
-    publish({ body: next, slug: next.slug, conflict: false, problem: '', status: 'saved' })
+    publish({
+      mount: update ? view.mount : view.mount + 1,
+      body: next,
+      slug: next.slug,
+      conflict: false,
+      problem: '',
+      status: 'saved',
+    })
   }
 
   async function initialDocument() {
@@ -233,9 +249,16 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
       selectDocument(next, reload && !state.afterDelete && next.slug === state.slug)
       return true
     } catch (error) {
-      if (error.code === 'conflict' && kind === 'delete') pauseForConflict()
+      if (error.code === 'conflict' && (kind === 'delete' || kind === 'restore')) pauseForConflict()
+      if (kind === 'recover' && error.code === 'conflict') refreshList()
       const key =
-        kind === 'delete' && !state.afterDelete ? 'delete.failed' : kind === 'create' ? 'save.failed' : 'load.failed'
+        kind === 'restore' || kind === 'recover'
+          ? 'history.failed'
+          : kind === 'delete' && !state.afterDelete
+            ? 'delete.failed'
+            : kind === 'create'
+              ? 'save.failed'
+              : 'load.failed'
       fail(key, error)
       return false
     } finally {
@@ -286,6 +309,22 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
       publish({ body: null })
       return remainingDocument()
     }, 'delete')
+  }
+
+  function restoreScene({ slug, id }) {
+    if (view.conflict) return false
+    return transition(
+      async () => {
+        const baseVersion = slug === state.slug ? state.baseVersion : 'missing'
+        const restored = await postJson('/restore', { session: sessionId, slug, id, baseVersion })
+        if (restored?.ok !== true || restored.slug !== slug || !Number.isFinite(restored.revision))
+          throw new Error('Invalid restore response')
+        const next = editorDocument(slug, restored.version, restored.scene)
+        refreshList()
+        return next
+      },
+      slug === state.slug ? 'restore' : 'recover',
+    )
   }
 
   function onReload() {
@@ -347,6 +386,7 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
     switchTo,
     createScene,
     removeScene,
+    restoreScene,
     onReload,
   }
 }

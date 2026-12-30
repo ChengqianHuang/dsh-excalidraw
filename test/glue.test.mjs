@@ -202,9 +202,9 @@ test('the plugin exports its cordis identity, Config schema and apply', () => {
   ])
 })
 
-test('apply registers twelve exact routes, the two asset prefixes and five tools', async (t) => {
+test('apply registers fourteen exact routes, the two asset prefixes and five tools', async (t) => {
   const { state } = await mount(t)
-  assert.equal(state.routes.length, 14)
+  assert.equal(state.routes.length, 16)
   const prefixes = state.routes.filter((route) => route.kind === 'prefix').map((route) => route.path).sort()
   assert.deepEqual(prefixes, ['/excalidraw/editor-assets', '/excalidraw/fonts'])
   for (const path of prefixes) {
@@ -215,7 +215,7 @@ test('apply registers twelve exact routes, the two asset prefixes and five tools
     state.routes.filter((route) => route.kind === 'exact').map((route) => route.path).sort(),
     Object.values(ROUTE_PATHS).sort(),
   )
-  assert.equal(new Set(state.routes.map((route) => route.path)).size, 14)
+  assert.equal(new Set(state.routes.map((route) => route.path)).size, 16)
   for (const route of state.routes.filter((entry) => entry.kind === 'exact')) {
     assert.equal(route.kind, 'exact')
     assert.equal(typeof route.handler, 'function')
@@ -261,7 +261,7 @@ test('every object node in a tool schema states additionalProperties as a boolea
 
 test('disposing every effect empties the registries', async (t) => {
   const { state } = await mount(t)
-  assert.equal(state.routes.length, 14)
+  assert.equal(state.routes.length, 16)
   assert.equal(state.tools.length, 5)
   for (const disposer of state.disposers.reverse()) disposer()
   assert.deepEqual(state.routes, [])
@@ -1142,7 +1142,7 @@ test('a second mount of the same plugin warns instead of failing the web boot (r
   // the first registration (the guard returns a no-op disposer).
   plugin.apply(ctx, {})
   const warnings = state.logs.filter(([level, args]) => level === 'warn' && String(args[0]).includes('already mounted'))
-  assert.equal(warnings.length, 14, 'one warning per duplicate route')
+  assert.equal(warnings.length, 16, 'one warning per duplicate route')
 })
 
 
@@ -1304,4 +1304,21 @@ test('restored DSH sessions resolve the persisted workspace when the live sessio
   const result = await call(state, ROUTE_PATHS.save, { method: 'POST', body: { session: 'restored', slug: 'abc', scene: DOCUMENT } })
   assert.equal(result.statusCode, 200)
   assert.deepEqual(JSON.parse(await readFile(join(cwd, '.dsh/excalidraw/abc.excalidraw'), 'utf8')), DOCUMENT)
+})
+
+test('history and restore use workspace storage and require the current scene version', async (t) => {
+  const { state } = await mount(t)
+  const slug = 'architecture'
+  const post = (path, body) => call(state, path, { method: 'POST', body: { slug, ...body } })
+  const first = json(await post(ROUTE_PATHS.save, { scene: DOCUMENT }))
+  const second = json(await post(ROUTE_PATHS.save, { scene: { elements: [] } }))
+  const [{ id }] = json(await call(state, ROUTE_PATHS.history)).items
+  const url = ROUTE_PATHS.history + '?slug=' + slug + '&id=' + id
+  assert.deepEqual(json(await call(state, ROUTE_PATHS.history, { url })).scene, DOCUMENT)
+  assert.equal((await post(ROUTE_PATHS.restore, { id })).statusCode, 400)
+  assert.equal((await post(ROUTE_PATHS.restore, { id, baseVersion: first.version })).statusCode, 409)
+  const restored = json(await post(ROUTE_PATHS.restore, { id, baseVersion: second.version }))
+  assert.equal(restored.version, first.version)
+  assert.deepEqual(restored.scene, DOCUMENT)
+  assert.equal((await call(state, ROUTE_PATHS.restore)).statusCode, 405)
 })
