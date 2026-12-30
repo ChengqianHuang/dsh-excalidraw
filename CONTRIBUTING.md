@@ -23,12 +23,14 @@ npm test           # fonts --check + node --test
 
 Node.js `>= 22.19` is required. The suite is zero-dependency; the build needs `esbuild`, `@excalidraw/excalidraw` and React (dev dependencies only).
 
+See [the architecture guide](docs/ARCHITECTURE.md) for the DSH integration boundaries. Run `npm run lint`, `npm run format:check` and `npm run verify` with development dependencies installed.
+
 ## Where things live
 
 | Path | Notes |
 | --- | --- |
 | `index.js`, `lib/` | Host half: cordis plugin, routes, tools, store, MCP, fonts |
-| `src/client.mjs` | `conversation.view` and the right-sidebar integration |
+| `src/client.mjs` | `conversation.view` and optional preview integration |
 | `src/editor/` | The right-sidebar editor tab (the only place that imports Excalidraw) |
 | `src/renderer.mjs` | Deterministic scene → SVG |
 | `src/fonts-data.mjs` | Generated from `fonts/MANIFEST.json`; `node scripts/gen-fonts-data.mjs --check` |
@@ -89,12 +91,14 @@ npm test           # 字体检查 + node --test
 
 需要 Node.js `>= 22.19`。测试零依赖；构建需要 `esbuild`、`@excalidraw/excalidraw` 和 React（都只是 devDependencies）。
 
+[架构说明](docs/ARCHITECTURE.md) 介绍插件边界。安装开发依赖后可运行 `npm run lint`、`npm run format:check` 和 `npm run verify`。
+
 ## 目录说明
 
 | 路径 | 说明 |
 | --- | --- |
 | `index.js`、`lib/` | 宿主一半：cordis 插件、路由、工具、存储、MCP、字体 |
-| `src/client.mjs` | `conversation.view` 与右侧边栏的集成 |
+| `src/client.mjs` | `conversation.view` 与可选预览集成 |
 | `src/editor/` | 右侧边栏编辑器标签页（唯一引入 Excalidraw 的地方） |
 | `src/renderer.mjs` | 确定性的“场景 → SVG” |
 | `src/fonts-data.mjs` | 由 `fonts/MANIFEST.json` 生成；`node scripts/gen-fonts-data.mjs --check` |

@@ -109,7 +109,7 @@ bytes for one slug. The workspace revision and ETags still drive polling.
 
 Under the index lock the host compares the token with the current file, including
 legacy files. A mismatch returns HTTP 409 `conflict` without changing any file.
-A malformed token returns 400 `bad-request`. Clients that omit `baseVersion`
+A malformed token returns 400 `bad-request`. Legacy save and delete clients that omit `baseVersion`
 retain the previous unconditional behavior. Import and MCP refresh capture the
 target version before reading the source and check it when committing.
 

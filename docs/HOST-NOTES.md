@@ -1,25 +1,21 @@
 # dsh-excalidraw — host half notes
 
-Implementation record for the Node/cordis half (`index.js` + `lib/`). The
-normative wire surface is `docs/CONTRACT.md`; this file says what the code
-actually does, where it differs, and what the client half and the integrator
-need to know. `docs/CONTRACT.md`, `docs/DESIGN.md`, `client.js`,
-`src/client.mjs`, `src/renderer.mjs`, `scripts/build-client.mjs` and
-`cordis.patch.yml` are owned by the other halves and were not touched.
+Current boundaries are in [ARCHITECTURE.md](ARCHITECTURE.md). [CONTRACT.md](CONTRACT.md) defines the wire format. Older review notes below describe the rounds in which they were written.
 
 ## Layout
 
 | file | role |
 | --- | --- |
 | `index.js` | glue only: `name`, `inject`, `Config`, `apply`; every registration goes through `ctx.effect` |
+| `lib/host/` | DSH registration, prompt and workspace lifecycle |
 | `lib/config.js` | defaults + clamps (`resolveConfig`) and the schema factory (`createConfigSchema(z)`) — imports nothing from DSH |
 | `lib/token.js` | token precedence (row → `EXCALIDRAW_MCP_TOKEN` → profile `serverName: excalidraw` row), line-oriented YAML reader, no YAML dependency |
-| `lib/store.js` | scene store: slug, unique-temp atomic writes under a cross-process index lock, monotonic revision, content fingerprints, focus pointer, `fs.watch` with poll fallback, directory rebuild, path fence, size cap |
+| `lib/store.js` and `lib/store/` | scene store and workspace history, slug, unique-temp atomic writes under a cross-process index lock, monotonic revision, content fingerprints, focus pointer, `fs.watch` with poll fallback, directory rebuild, path fence, size cap |
 | `lib/session.js` | request/tool → `{ sessionId, cwd }`, `scenesDir` resolution, scene-file reference |
 | `lib/mcp.js` | streamable-HTTP JSON-RPC client (`initialize` → `notifications/initialized` → `tools/call`), event-based SSE + plain JSON (a missing `content-type` tries JSON then SSE), `mcp-session-id`, deadline and caller cancellation, `mcp-error` mapping |
-| `lib/routes.js` | `/excalidraw/api` handlers, ETag/304, `cache-control: no-store`, JSON error envelope |
+| `lib/routes.js` and `lib/routes/` | `/excalidraw/api` handlers, ETag/304, `cache-control: no-store`, JSON error envelope |
 | `lib/tools.js` | DSH tool schemas, execution adapters and text renderers |
-| `lib/scene-service.js` | refresh, import, open, export and current-scene operations |
+| `lib/scene-service.js` and `lib/services/` | refresh, import, open, export and current-scene operations |
 | `test/*.test.mjs` | `node:test` suite, zero dependencies, no network |
 | `test/stubs/` | `node:module` resolve hooks replacing `@deepseek-ai/schemastery` and `@deepseek-ai/dsh-tools` for the glue test |
 | `scripts/run-tests.mjs` + `test/package.json` | makes the literal `node --test test/` work on Node builds that resolve a directory argument as a module (see “Environment” below) |

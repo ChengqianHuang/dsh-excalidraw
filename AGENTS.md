@@ -1,13 +1,14 @@
 # Notes for agents working on this plugin
 
 - The repository holds one DSH bundle: host half in `index.js` + `lib/`, client
-  half in `src/client.mjs` + `src/editor/plugin.mjs` (+ `src/renderer.mjs`,
+  entry in `src/bundle.mjs` composing `src/client.mjs` and `src/editor/plugin.mjs` (+ `src/renderer.mjs`,
   `src/fonts-data.mjs`) bundled into `client.js` by `scripts/build-client.mjs`.
 - **Never edit `client.js` by hand.** Edit the sources, then
   `node scripts/build-client.mjs`; the build fails if module syntax survives.
 - `src/fonts-data.mjs` is generated from `fonts/MANIFEST.json` by
   `node scripts/gen-fonts-data.mjs`; run `--check` in tests. Font binaries are
   base64 chunks (`fonts/*.b64`), decoded by `lib/fonts.js` with a sha256 check.
+- See `docs/ARCHITECTURE.md` for the DSH session, store and editor boundaries.
 - The contract is `docs/CONTRACT.md`; fidelity measurements are in
   `docs/FIDELITY.md`; per-half implementation notes are the three `*-NOTES.md`.
 - Tests: `npm test` (`gen-fonts-data --check` + `node --test --test-force-exit test/`);

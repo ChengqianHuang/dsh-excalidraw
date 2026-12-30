@@ -6,9 +6,11 @@ sources and rebuild. The read-only view lives in `src/client.mjs` and uses
 
 | Source | Responsibility |
 | --- | --- |
-| `plugin.mjs` | Sidebar registration, toolbar, preferences and editor rendering |
+| `plugin.mjs` | DSH tab and slot registration |
+| `surface.mjs`, `toolbar.mjs`, `history.mjs`, `preferences.mjs` | Editor rendering, history and controls |
 | `api.mjs` | HTTP requests, errors and best-effort diagnostics |
-| `use-editor-scene.mjs` | Scene selection, autosave, revision polling and reloads |
+| `use-editor-scene.mjs` | React subscription, session lifetime and active-scene report |
+| `controller.mjs` | Scene selection, autosave, revision polling and reloads |
 | `entry.mjs` | Excalidraw library entry point, loaded on first render |
 
 ## Editor synchronization
@@ -24,7 +26,7 @@ The local copy exists in memory only. Export it before reloading to keep it.
 
 ## Mount points
 
-Two surfaces: DSH's native `conversation.view` slot (always registered when the
+The editable tab uses DSH’s native `sidebarRightTabs` and `sidebar.right.pane.tab` services. The separate read-only viewer uses DSH’s native `conversation.view` slot (always registered when the
 `slots` service is present, so a stock DSH shows a **Design** view) and, when
 dsh-better-sidebar is installed, the sidebar surfaces below.
 
