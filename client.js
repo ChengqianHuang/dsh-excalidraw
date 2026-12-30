@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE — edit the sources under src/ and run `npm run build`.
- * sources-signature: 2f3840e18d4acec1
+ * sources-signature: 97788ac2dd17e906
  * Registers the dsh-excalidraw client half into DSH's browser module table.
  */
 (function () {
@@ -1987,12 +1987,61 @@ ${rules.join("\n")}`;
     }
   }
 
+  // src/core/scene.mjs
+  var SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
+  var DEFAULT_SLUG = "architecture";
+  function slugify(name, fallback = DEFAULT_SLUG) {
+    const raw = typeof name === "string" ? name : "";
+    let slug = raw.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/-+/g, "-").replace(/^-+/, "").slice(0, 64).replace(/-+$/, "");
+    if (slug === "")
+      slug = fallback;
+    return SLUG_PATTERN.test(slug) ? slug : fallback;
+  }
+  function parseSceneDocument(raw, { allowArray = false } = {}) {
+    if (raw === null || raw === void 0)
+      return { error: "bad-request", message: "the scene document is empty" };
+    let document2 = raw;
+    if (typeof raw === "string") {
+      try {
+        document2 = JSON.parse(raw);
+      } catch {
+        return { error: "bad-request", message: "the scene document is not valid JSON" };
+      }
+    }
+    if (allowArray && Array.isArray(document2))
+      return { document: { elements: document2 } };
+    if (document2 === null || typeof document2 !== "object" || Array.isArray(document2)) {
+      return { error: "bad-request", message: "the scene document must be a JSON object" };
+    }
+    if (!Array.isArray(document2.elements)) {
+      return { error: "bad-request", message: "the scene document must carry an elements array" };
+    }
+    return { document: document2 };
+  }
+  function newSceneDocument() {
+    return { type: "excalidraw", version: 2, source: "dsh-excalidraw", elements: [], appState: {}, files: {} };
+  }
+  function editorDocument(slug, baseVersion, raw) {
+    const { document: document2 } = parseSceneDocument(raw, { allowArray: true });
+    if (!document2)
+      throw new Error("Invalid Excalidraw document");
+    if (typeof baseVersion !== "string" || !baseVersion)
+      throw new Error("Missing scene version");
+    return {
+      slug,
+      baseVersion,
+      elements: document2.elements,
+      appState: document2.appState ?? {},
+      files: document2.files ?? {}
+    };
+  }
+
   // src/viewer/scene.mjs
   function pickSceneSlug(items, explicit) {
     if (typeof explicit === "string" && explicit !== "")
       return explicit;
     if (!Array.isArray(items) || items.length === 0)
-      return "architecture";
+      return DEFAULT_SLUG;
     let newest = items[items.length - 1];
     for (const entry of items) {
       const a = Number(entry?.updatedAt ?? 0);
@@ -2000,32 +2049,16 @@ ${rules.join("\n")}`;
       if (a > b)
         newest = entry;
     }
-    return typeof newest?.slug === "string" && newest.slug !== "" ? newest.slug : "architecture";
+    return typeof newest?.slug === "string" && newest.slug !== "" ? newest.slug : DEFAULT_SLUG;
   }
   function followTarget(pinned, currentSlug) {
     return pinned === true ? currentSlug : void 0;
   }
   function parseScene(input) {
-    if (input === null || input === void 0)
+    const { document: document2 } = parseSceneDocument(input, { allowArray: true });
+    if (!document2)
       return null;
-    let doc;
-    if (typeof input === "string") {
-      if (input.trim() === "")
-        return null;
-      try {
-        doc = JSON.parse(input);
-      } catch {
-        return null;
-      }
-    } else if (typeof input === "object") {
-      doc = input;
-    } else {
-      return null;
-    }
-    const elements = Array.isArray(doc) ? doc : doc?.elements;
-    if (!Array.isArray(elements))
-      return null;
-    return { elements, appState: doc?.appState ?? null, files: doc?.files ?? null };
+    return { elements: document2.elements, appState: document2.appState ?? null, files: document2.files ?? null };
   }
   function formatClock(value) {
     const at = typeof value === "number" ? value : Date.parse(value);
@@ -3989,10 +4022,6 @@ ${rules.join("\n")}`;
   }
 
   // src/editor/controller.mjs
-  function slugify(name, fallback) {
-    const ascii = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
-    return ascii !== "" ? ascii : fallback;
-  }
   function emptyDocument(slug) {
     return { elements: [], appState: {}, files: {}, slug, baseVersion: "missing" };
   }
@@ -4071,18 +4100,7 @@ ${rules.join("\n")}`;
       const raw = await getJson("/scene", { session: sessionId, slug }, (response) => {
         baseVersion = response.headers.get("x-scene-version");
       });
-      const document2 = Array.isArray(raw) ? { elements: raw } : raw;
-      if (!Array.isArray(document2?.elements))
-        throw new Error("Invalid Excalidraw document");
-      if (!baseVersion)
-        throw new Error("Missing scene version");
-      return {
-        slug,
-        baseVersion,
-        elements: document2.elements,
-        appState: document2.appState ?? {},
-        files: document2.files ?? {}
-      };
+      return editorDocument(slug, baseVersion, raw);
     }
     async function listScenes() {
       const id = ++state.listRequest;
@@ -4248,26 +4266,14 @@ ${rules.join("\n")}`;
         return false;
       return transition(async () => {
         const slug = slugify(name, "diagram");
-        const written = await writeDocument(
-          slug,
-          name,
-          {
-            type: "excalidraw",
-            version: 2,
-            source: "dsh-excalidraw",
-            elements: [],
-            appState: {},
-            files: {}
-          },
-          "missing"
-        );
+        const written = await writeDocument(slug, name, newSceneDocument(), "missing");
         refreshList();
         return { ...emptyDocument(written.slug ?? slug), baseVersion: written.version };
       }, "create");
     }
     async function remainingDocument() {
       const { items } = await listScenes();
-      return items.length ? loadScene(items[0].slug) : emptyDocument("architecture");
+      return items.length ? loadScene(items[0].slug) : emptyDocument(DEFAULT_SLUG);
     }
     function removeScene() {
       return transition(async () => {

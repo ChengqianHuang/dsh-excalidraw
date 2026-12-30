@@ -1,14 +1,5 @@
+import { slugify, DEFAULT_SLUG, newSceneDocument, editorDocument } from '../core/scene.mjs'
 import { startPolling } from '../shared/polling.mjs'
-
-/** One scene per mounted editor tab. React and the transport belong to the host. */
-function slugify(name, fallback) {
-  const ascii = name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 64)
-  return ascii !== '' ? ascii : fallback
-}
 
 function emptyDocument(slug) {
   return { elements: [], appState: {}, files: {}, slug, baseVersion: 'missing' }
@@ -94,16 +85,7 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
     const raw = await getJson('/scene', { session: sessionId, slug }, (response) => {
       baseVersion = response.headers.get('x-scene-version')
     })
-    const document = Array.isArray(raw) ? { elements: raw } : raw
-    if (!Array.isArray(document?.elements)) throw new Error('Invalid Excalidraw document')
-    if (!baseVersion) throw new Error('Missing scene version')
-    return {
-      slug,
-      baseVersion,
-      elements: document.elements,
-      appState: document.appState ?? {},
-      files: document.files ?? {},
-    }
+    return editorDocument(slug, baseVersion, raw)
   }
 
   async function listScenes() {
@@ -271,19 +253,7 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
     if (!name) return false
     return transition(async () => {
       const slug = slugify(name, 'diagram')
-      const written = await writeDocument(
-        slug,
-        name,
-        {
-          type: 'excalidraw',
-          version: 2,
-          source: 'dsh-excalidraw',
-          elements: [],
-          appState: {},
-          files: {},
-        },
-        'missing',
-      )
+      const written = await writeDocument(slug, name, newSceneDocument(), 'missing')
       refreshList()
       return { ...emptyDocument(written.slug ?? slug), baseVersion: written.version }
     }, 'create')
@@ -291,7 +261,7 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
 
   async function remainingDocument() {
     const { items } = await listScenes()
-    return items.length ? loadScene(items[0].slug) : emptyDocument('architecture')
+    return items.length ? loadScene(items[0].slug) : emptyDocument(DEFAULT_SLUG)
   }
 
   function removeScene() {
