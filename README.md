@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/DinyDiny/dsh-excalidraw">
+  <a href="https://github.com/ChengqianHuang/dsh-excalidraw">
     <img src="docs/assets/banner.svg" alt="dsh-excalidraw — a real Excalidraw editor inside DSH's right sidebar" width="100%">
   </a>
 </p>
@@ -7,7 +7,6 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4d6bfe.svg"></a>
   <img alt="Node.js ≥ 22.19" src="https://img.shields.io/badge/node-%E2%89%A522.19-4d6bfe.svg">
-  <a href="https://www.npmjs.com/package/dsh-excalidraw-plus"><img alt="npm" src="https://img.shields.io/npm/v/dsh-excalidraw-plus?color=4d6bfe"></a>
 </p>
 
 <p align="center">
@@ -24,7 +23,7 @@
 ## Quick start
 
 ```sh
-dsh plugin --profile desktop add dsh-excalidraw-plus
+dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw"
 ```
 
 Restart DSH when the CLI asks, open the right sidebar → **Excalidraw**, and draw.
@@ -32,15 +31,13 @@ Then ask in the chat:
 
 > "What are the three services in this diagram, and which one talks to the queue?"
 
-Installing from the repository instead:
+To install from a local clone, run this from its parent directory.
 
 ```sh
-dsh plugin --profile desktop add "github:DinyDiny/dsh-excalidraw"   # tip of main
-dsh plugin --profile desktop add ./dsh-excalidraw                   # a local clone
+dsh plugin --profile desktop add ./dsh-excalidraw
 ```
 
-> The npm package is **`dsh-excalidraw-plus`**: the bare `dsh-excalidraw` name
-> belongs to the upstream project this plugin grew out of — see [Credits](#credits).
+This repository is maintained independently. The upstream project publishes [`dsh-excalidraw-plus`](https://www.npmjs.com/package/dsh-excalidraw-plus) on npm.
 
 ## What you get
 
@@ -106,9 +103,8 @@ Settings → Plugins → **Excalidraw Scenes**, or the `excalidraw` row in your 
 
 ## Credits
 
-This plugin exists because of two open-source projects, and both deserve the credit:
-
-- **[tokenaissance/dsh-excalidraw](https://github.com/tokenaissance/dsh-excalidraw)** (MIT) — the DSH plugin this one grew out of: it renders Excalidraw scenes in a sidebar tab and refreshes them from Excalidraw+ over MCP. This repository started as a fork of it, and the idea, the scene-refresh path and much of the shape are its author's work. The npm name `dsh-excalidraw` stays with the upstream project; this fork publishes as `dsh-excalidraw-plus` out of respect, not to compete for the name.
+- **[DinyDiny/dsh-excalidraw](https://github.com/DinyDiny/dsh-excalidraw)** (MIT) is the direct upstream of this project. It provides the sidebar editor, workspace scene storage and agent tools.
+- **[tokenaissance/dsh-excalidraw](https://github.com/tokenaissance/dsh-excalidraw)** (MIT) pioneered the DSH sidebar viewer and scene refresh from Excalidraw+ over MCP.
 - **[Excalidraw](https://github.com/excalidraw/excalidraw)** (MIT) — the editor we embed, the `.excalidraw` format, and the fonts redistributed here. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the font licences.
 
 ## Development

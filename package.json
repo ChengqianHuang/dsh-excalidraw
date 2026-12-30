@@ -87,11 +87,11 @@
   "author": "DinyDiny",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DinyDiny/dsh-excalidraw.git"
+    "url": "git+https://github.com/ChengqianHuang/dsh-excalidraw.git"
   },
-  "homepage": "https://github.com/DinyDiny/dsh-excalidraw#readme",
+  "homepage": "https://github.com/ChengqianHuang/dsh-excalidraw#readme",
   "bugs": {
-    "url": "https://github.com/DinyDiny/dsh-excalidraw/issues"
+    "url": "https://github.com/ChengqianHuang/dsh-excalidraw/issues"
   },
   "devDependencies": {
     "@excalidraw/excalidraw": "^0.18.1",

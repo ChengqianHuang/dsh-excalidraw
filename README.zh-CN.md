@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/DinyDiny/dsh-excalidraw">
+  <a href="https://github.com/ChengqianHuang/dsh-excalidraw">
     <img src="docs/assets/banner.svg" alt="dsh-excalidraw —— 放进 DSH 右侧边栏的真 Excalidraw 编辑器" width="100%">
   </a>
 </p>
@@ -7,7 +7,6 @@
 <p align="center">
   <a href="LICENSE"><img alt="许可证：MIT" src="https://img.shields.io/badge/license-MIT-4d6bfe.svg"></a>
   <img alt="Node.js ≥ 22.19" src="https://img.shields.io/badge/node-%E2%89%A522.19-4d6bfe.svg">
-  <a href="https://www.npmjs.com/package/dsh-excalidraw-plus"><img alt="npm" src="https://img.shields.io/npm/v/dsh-excalidraw-plus?color=4d6bfe"></a>
 </p>
 
 <p align="center">
@@ -24,21 +23,20 @@
 ## 快速开始
 
 ```sh
-dsh plugin --profile desktop add dsh-excalidraw-plus
+dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw"
 ```
 
 CLI 提示时重启 DSH，打开右侧边栏的 **Excalidraw**，直接画。然后在对话里问：
 
 > 「这张图里有哪三个服务？哪个在和队列通信？」
 
-也可以从仓库安装：
+如果已克隆仓库，也可以在仓库的上一级目录运行以下命令。
 
 ```sh
-dsh plugin --profile desktop add "github:DinyDiny/dsh-excalidraw"   # main 最新
-dsh plugin --profile desktop add ./dsh-excalidraw                   # 本地 clone
+dsh plugin --profile desktop add ./dsh-excalidraw
 ```
 
-> npm 包名是 **`dsh-excalidraw-plus`**：裸名 `dsh-excalidraw` 属于本插件的上游项目，见[致谢](#致谢)。
+本仓库独立维护。npm 上的 [`dsh-excalidraw-plus`](https://www.npmjs.com/package/dsh-excalidraw-plus) 由上游发布。
 
 ## 你会得到什么
 
@@ -104,9 +102,8 @@ dsh plugin --profile desktop add ./dsh-excalidraw                   # 本地 clo
 
 ## 致谢
 
-这个插件站在两个开源项目上，功劳都属于它们：
-
-- **[tokenaissance/dsh-excalidraw](https://github.com/tokenaissance/dsh-excalidraw)**（MIT）—— 本插件脱胎于这个 DSH 插件：它在侧边栏里渲染 Excalidraw 场景，并通过 MCP 从 Excalidraw+ 刷新。本仓库最初就是它的 fork，思路、场景刷新这条路径以及整体形态都来自原作者的工作。npm 裸名 `dsh-excalidraw` 始终属于上游项目，本仓库以 `dsh-excalidraw-plus` 发布，是出于尊重，而不是去抢这个名字。
+- **[DinyDiny/dsh-excalidraw](https://github.com/DinyDiny/dsh-excalidraw)**（MIT）是本仓库的直接上游，提供了侧边栏编辑器、工作区场景存储和智能体工具。
+- **[tokenaissance/dsh-excalidraw](https://github.com/tokenaissance/dsh-excalidraw)**（MIT）是最初的 DSH 插件，奠定了侧边栏渲染和通过 MCP 从 Excalidraw+ 刷新场景的基础。
 - **[Excalidraw](https://github.com/excalidraw/excalidraw)**（MIT）—— 我们嵌入的编辑器、`.excalidraw` 格式，以及随包分发的字体。字体各自的许可见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 ## 开发
