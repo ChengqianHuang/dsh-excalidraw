@@ -1,122 +1,52 @@
-<p align="center">
-  <a href="https://github.com/ChengqianHuang/dsh-excalidraw">
-    <img src="docs/assets/banner.svg" alt="dsh-excalidraw — a real Excalidraw editor inside DSH's right sidebar" width="100%">
-  </a>
-</p>
+# dsh-excalidraw
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4d6bfe.svg"></a>
-  <img alt="Node.js ≥ 22.19" src="https://img.shields.io/badge/node-%E2%89%A522.19-4d6bfe.svg">
-</p>
+在 DSH 右侧栏用 Excalidraw 画图，在同一个对话里让智能体读图。画布会自动保存到当前工作区，你可以随代码一起提交图纸，也可以导出图片放进文档。
 
-<p align="center">
-  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
-</p>
+## 安装
 
-<p align="center">
-  <b>Draw, don't describe.</b><br>
-  A real Excalidraw editor in DSH's right sidebar. Every scene is a file in your workspace, so the agent reads exactly the diagram you are looking at.
-</p>
-
----
-
-## Quick start
+需要 Node.js 22.19 或更高版本，以及符合 `>=0.2.1-rc.1 <0.4.0` 的 DSH。使用桌面配置时，运行以下命令安装本仓库的版本。
 
 ```sh
 dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw"
 ```
 
-Restart DSH when the CLI asks, open the right sidebar → **Excalidraw**, and draw.
-Then ask in the chat:
+重启 DSH，在右侧栏打开 **Excalidraw**。本地绘图、导入和导出都无需 Excalidraw+ 账号。
 
-> "What are the three services in this diagram, and which one talks to the queue?"
+## 画一张订单流程图
 
-To install from a local clone, run this from its parent directory.
+1. 点击 **新建**，输入场景名称 `orders`，然后点击 **创建**。
+2. 画三个方框，分别写上「订单服务」「消息队列」「库存服务」，再用箭头依次连接。
+3. 等工具栏显示 **已保存**，回到对话里提问。
 
-```sh
-dsh plugin --profile desktop add ./dsh-excalidraw
-```
+> 请用 `excalidraw_current` 读取当前画布，按消息流向解释订单如何到达库存服务。如果消息重复投递，哪个环节需要做幂等处理？
 
-This repository is maintained independently. The upstream project publishes [`dsh-excalidraw-plus`](https://www.npmjs.com/package/dsh-excalidraw-plus) on npm.
+你可以继续修改这张图，例如在消息队列旁补上重试路径，再让智能体检查哪些失败情况还没有处理。
 
-## What you get
+## 管理图纸
 
-- **The real editor, not a viewer.** The sidebar tab mounts `@excalidraw/excalidraw`: every tool, shape, arrow binding, text, frame, image and export option.
-- **Scenes are ordinary files.** `<workspace>/.dsh/excalidraw/<slug>.excalidraw` is plain Excalidraw JSON — diff it, commit it, open it in the Excalidraw app, or let the agent read it.
-- **Live in both directions.** Edits autosave atomically under a monotonic revision; write the file from anywhere and the open canvas adopts it, offering to keep unsaved strokes instead of discarding them.
-- **A read-only view that costs nothing.** The **Excalidraw** view next to Chat/Trajectory renders the same scenes as SVG with no editor bundle, so a stock DSH always has something to look at.
-- **Five agent tools**: import, refresh from Excalidraw+, open, export, and read the scene the tab is showing.
-- **Self-hosted fonts, bilingual UI** (follows DSH's language or pin 简体中文 / English), and **canvas background presets** — follow theme, four light and four dark, white and black included.
-- **The prompt hint is off by default.** The **DSH readable** switch in the toolbar decides whether the plugin tells the agent about the canvas at all; until you turn it on, the plugin injects nothing into the system prompt.
+每张画布对应一个场景。默认目录是工作区下的 `.dsh/excalidraw/`。上例中的 `orders.excalidraw` 是可继续编辑的源文件，导出的 `orders.svg` 适合嵌入文档。
 
-## Everyday use
-
-| You want to | Do this |
+| 想做的事 | 可以对智能体说 |
 | --- | --- |
-| Ask about the diagram | Just ask. The agent reads the scene the tab is showing (`excalidraw_current`), or the newest one. |
-| Change the diagram | Ask for the change, or edit it in the tab — both write the same file. |
-| Bring in an existing scene | `excalidraw_import` with a workspace path (`.excalidraw` / `.json`) or an inline JSON document. No account needed. |
-| Publish it | `excalidraw_export` writes `<slug>.svg` next to the scene; the tab's SVG/PNG buttons do the same. |
-| Pull from Excalidraw+ | Optional: `excalidraw_refresh` with a token in `mcpToken`, `EXCALIDRAW_MCP_TOKEN`, or the profile's Excalidraw MCP row. |
+| 导入已有图纸 | 用 `excalidraw_import` 导入工作区里的 `docs/checkout.excalidraw`。 |
+| 切换画布 | 用 `excalidraw_open` 打开 `orders`。 |
+| 导出 SVG | 用 `excalidraw_export` 导出 `orders`，告诉我文件路径。 |
+| 从 Excalidraw+ 更新 | 用 `excalidraw_refresh` 拉取我提供的场景链接。 |
 
-## Scenes on disk
+工作区里有多张图时，导出请指定场景标识（`slug`）。省略它会导出最新保存的图，可能与当前画布不同。需要 PNG 时，在界面工具栏点击 **PNG**。
 
-```text
-<workspace>/.dsh/excalidraw/
-├── index.json                 # revision, scene list, focus pointer
-├── architecture.excalidraw    # the scene (Excalidraw JSON)
-└── architecture.meta.json     # slug, name, source, updatedAt
-```
+## 设置与开发
 
-Writes are atomic, the index is lock-protected and the revision is monotonic — that is what the tab and the view poll, so an external change shows up in about a second.
+在 **设置 → 插件 → Excalidraw 设计图** 中可调整场景目录和刷新间隔。工具栏的 **DSH可读** 默认关闭。这个开关控制插件是否在系统提示词中介绍画布，关闭时仍可明确要求智能体调用读图工具。
 
-## Agent tools
+- [使用教程](TUTORIAL.md) 介绍本地导入、Excalidraw+ 凭据配置和导出流程。
+- [接口文档](docs/CONTRACT.md) 说明场景存储格式、配置项和接口约定。
+- [贡献指南](CONTRIBUTING.md) 介绍开发流程。在仓库根目录运行 `npm test` 可执行测试。
 
-| Tool | Arguments | Does |
-| --- | --- | --- |
-| `excalidraw_import` | `{ path?, scene?, name?, slug? }` | Store a local or inline scene. |
-| `excalidraw_refresh` | `{ sceneId?, name?, slug? }` | Pull a scene from the Excalidraw+ MCP server. |
-| `excalidraw_open` | `{ slug? }` | Open or focus a stored scene in the tab. |
-| `excalidraw_export` | `{ slug?, format? }` | Write `<slug>.svg` next to the scene. |
-| `excalidraw_current` | `{ slug? }` | Read the scene the editor is showing right now; falls back to the newest. |
+## 版权声明
 
-## Configuration
+Copyright (c) 2026 dsh-excalidraw contributors
 
-Settings → Plugins → **Excalidraw Scenes**, or the `excalidraw` row in your profile's `cordis.patch.yml`:
+本项目的代码来自原仓库 [DinyDiny/dsh-excalidraw](https://github.com/DinyDiny/dsh-excalidraw)，现由本仓库独立维护，沿用 [MIT 许可证](LICENSE)。复制或分发本软件的全部或重要部分时，请保留原版权声明和许可声明。
 
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `mcpUrl` | `https://api.excalidraw.com/api/v1/mcp` | Excalidraw+ MCP endpoint |
-| `mcpToken` | `''` | Bearer token; falls back to `EXCALIDRAW_MCP_TOKEN`, then the profile's Excalidraw MCP row |
-| `scenesDir` | `.dsh/excalidraw` | Scene directory, relative to the workspace |
-| `pollIntervalMs` | `1500` | Revision poll interval (500–10000) |
-| `autoOpen` | `true` | Let refresh/import open the scene |
-| `maxSceneBytes` | `4194304` | Refuse larger scene documents |
-| `promptSection` | `false` | Inject the canvas hint into the agent's system prompt; the toolbar's **DSH readable** switch flips it |
-| `extraFontsDir` | `''` | User fonts for the SVG view and export |
-
-## Requirements
-
-- **DSH** `>= 0.2.1-rc.1 < 0.4.0`. The editor tab uses DSH's right sidebar; the SVG view works on a stock DSH.
-- **Node.js** `>= 22.19`.
-- **Excalidraw+** is optional — only `excalidraw_refresh` needs it.
-
-## Credits
-
-- **[DinyDiny/dsh-excalidraw](https://github.com/DinyDiny/dsh-excalidraw)** (MIT) is the direct upstream of this project. It provides the sidebar editor, workspace scene storage and agent tools.
-- **[tokenaissance/dsh-excalidraw](https://github.com/tokenaissance/dsh-excalidraw)** (MIT) pioneered the DSH sidebar viewer and scene refresh from Excalidraw+ over MCP.
-- **[Excalidraw](https://github.com/excalidraw/excalidraw)** (MIT) — the editor we embed, the `.excalidraw` format, and the fonts redistributed here. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the font licences.
-
-## Development
-
-```sh
-npm install
-npm run build     # fonts data → editor assets → client.js
-npm test          # zero-dependency suite
-```
-
-`client.js` is generated — never edit it by hand. Deeper material lives in [`docs/`](docs/): the wire [contract](docs/CONTRACT.md), the [design](docs/DESIGN.md), renderer [fidelity](docs/FIDELITY.md), per-half notes and [publishing](docs/PUBLISHING.md). [`TUTORIAL.md`](TUTORIAL.md) walks a scene end to end.
-
-## License
-
-[MIT](LICENSE). Excalidraw is MIT as well; the bundled fonts keep their own licences.
+感谢 [tokenaissance/dsh-excalidraw](https://github.com/tokenaissance/dsh-excalidraw) 提供早期的 DSH 插件实现，以及 [Excalidraw](https://github.com/excalidraw/excalidraw) 提供绘图编辑器。随附字体的许可条款见 [第三方声明](THIRD_PARTY_NOTICES.md)。

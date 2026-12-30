@@ -1,7 +1,7 @@
 # Publishing dsh-excalidraw-plus
 
 > This guide describes the upstream release process. Install this independent
-> version from [GitHub](../README.md#quick-start). Before publishing separately,
+> version from [GitHub](../README.md#安装). Before publishing separately,
 > choose an npm name you control and update the plugin and release configuration.
 
 DSH has no private app store: a plugin "is listed" when it **installs with
