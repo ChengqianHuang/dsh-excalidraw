@@ -68,7 +68,7 @@ once. `index.json`'s `entry.file` records the actual name and `entry.fingerprint
 
 ## 3. HTTP API (host half)
 
-Mounted under the plugin's route prefix `/excalidraw/api` (eleven exact routes, plus
+Mounted under the plugin's route prefix `/excalidraw/api` (twelve exact routes, plus
 the `/excalidraw/fonts/`, `/excalidraw/fonts-extra/` and `/excalidraw/editor-assets/`
 prefixes). All responses are JSON with `cache-control: no-store`; all handlers are
 `try/catch`-ed and return a JSON error body (never an HTML stack trace).
@@ -81,19 +81,33 @@ if it cannot. Never default to `process.cwd()`.
 | --- | --- | --- |
 | `GET /excalidraw/api/health` | — | `{ ok, revision, scenes, mcp: { configured, url }, store }` |
 | `GET /excalidraw/api/scenes` | `session?` (`sessionId?` alias) | `{ revision, items: [{ slug, name, sceneId, elements, updatedAt }] }` |
-| `GET /excalidraw/api/scene` | `session?` (`sessionId?`), `slug` (default `architecture`) | the scene document verbatim, `etag: "<revision>-<slug>"`; `304` when `if-none-match` matches |
+| `GET /excalidraw/api/scene` | `session?` (`sessionId?`), `slug` (default `architecture`) | the scene document verbatim, `x-scene-version` (§3 below), `etag: "<revision>-<slug>"`; `304` when `if-none-match` matches |
 | `GET /excalidraw/api/focus` | — | `{ focus: { sessionId, at } \| null }`: the newest auto-open pointer across **every workspace this host has mounted**, so a refresh in another workspace still opens the tab. `cache-control: no-store` |
 | `GET /excalidraw/api/rev` | `session?` (`sessionId?`) | `{ revision, focus?, pollMs }`; `304` when `if-none-match` matches; must stay < 1 ms hot. Its ETag is `"rev-<revision>"` before a focus exists and `"rev-<revision>-<focus.at>"` after, so a focus write invalidates a cached poll. **Only what `/rev` itself issues matches** — `"rev-<revision>"` (no focus) or `"rev-<revision>-<focus.at>"`. The `rev-` namespace keeps a scene ETag (`"<revision>-<slug>"`) from ever aliasing it, numeric slug or not. `pollMs` is the host's `pollIntervalMs` (clamped 500–10000) and is the interval the client polls with |
-| `POST /excalidraw/api/save` | `{ session?, slug?, name?, scene }` | the editor's autosave: `{ ok: true, slug, file, name, sceneId, elements, updatedAt, revision }`. `scene` is a whole Excalidraw document (`elements` + `appState` + `files`); the body bound follows `maxSceneBytes` |
-| `POST /excalidraw/api/delete` | `{ session?, slug }` | delete one scene: `{ ok: true, slug, revision, scenes }`. Removes the document, its meta sidecar, any exported `<slug>.svg` and the index entry, then bumps the revision. A missing scene is 400 `no-scene`; a malformed slug is 400 `bad-request` and never reaches the filesystem |
+| `POST /excalidraw/api/save` | `{ session?, slug?, name?, scene, baseVersion? }` | the editor's autosave: `{ ok: true, slug, file, name, sceneId, elements, updatedAt, revision, version }`. `scene` is a whole Excalidraw document (`elements` + `appState` + `files`); the body bound follows `maxSceneBytes` |
+| `POST /excalidraw/api/delete` | `{ session?, slug, baseVersion? }` | delete one scene: `{ ok: true, slug, revision, scenes }`. Removes the document, its meta sidecar, any exported `<slug>.svg` and the index entry, then bumps the revision. A missing scene is 400 `no-scene`; a malformed slug is 400 `bad-request` and never reaches the filesystem |
 | `POST /excalidraw/api/active` | `{ session?, slug, name? }` | the editor's report of the scene it is showing: `{ ok: true, active: { slug, name, at } }`. Held in host memory per session (`GET /excalidraw/api/active?session=…` reads it back); a restart loses it and the next mounted tab re-reports |
 | `POST /excalidraw/api/diagnostic` | `{ session?, stage, detail }` | one appended line in `<scenesDir>/client-diagnostic.log` (OS temp when no session resolves); `{ ok: true, file }`. The browser half's only channel to the host log |
 | `POST /excalidraw/api/refresh` | `{ session?, sceneId?, slug?, name? }` | same as the tool result (§4); failures are `{ ok: false, error, message }` with the status from the table below |
 | `GET /excalidraw/api/prompt` | — | `{ enabled }`: whether the `dsh-excalidraw:canvas` system-prompt section is injected |
 | `POST /excalidraw/api/prompt` | `{ enabled: boolean }` | switch that section live and persist it in the row's config (best effort; a failed write is logged, the runtime value still applies); answers `{ enabled }` |
 
+### Scene version checks
+
+The editor reads the opaque `x-scene-version` response header from a successful
+`GET /scene` and the `version` field from each successful `POST /save`. It sends
+that token as `baseVersion` on the next save or delete. New scenes use
+`"missing"` for create-only writes. These tokens identify the exact document
+bytes for one slug. The workspace revision and ETags still drive polling.
+
+Under the index lock the host compares the token with the current file, including
+legacy files. A mismatch returns HTTP 409 `conflict` without changing any file.
+A malformed token returns 400 `bad-request`. Clients that omit `baseVersion`
+retain the previous unconditional behavior. Import and MCP refresh capture the
+target version before reading the source and check it when committing.
+
 Error bodies: `{ "error": "<code>", "message": "<human text>" }` with codes
-`no-session`, `no-scene`, `bad-request`, `mcp-unconfigured`, `mcp-error`,
+`no-session`, `no-scene`, `bad-request`, `conflict`, `mcp-unconfigured`, `mcp-error`,
 `scene-too-large`, `internal`, `forbidden`, and `aborted` (a cancelled refresh, status 400). An `internal` failure answers
 `internal error` and keeps its detail (which may contain an absolute path) in the
 log only; a `no-scene` message never names the store root. Status: 400 for the first three,
@@ -273,6 +287,16 @@ window.__ModuleLoader__.load({
   workspace's store and must never be replayed against another.
 - With no explicit slug the tab shows the **newest** stored scene
   (`updatedAt`, else the last entry), so it follows the latest refresh.
+
+### Right-sidebar editor
+
+The session owns its editor and pending saves. Switching, creating and deleting
+wait for outstanding writes, including edits made while a save was pending.
+A failed save keeps the current canvas. A 409 on the current scene pauses
+autosave and offers an explicit reload that discards local edits. A failed
+read keeps the previous canvas or offers retry on first load. Only a confirmed
+absent initial scene or an empty list after deletion starts a blank drawing.
+A stale poll cannot replace newer edits or a different scene.
 
 ## 6. Fonts (`GET /excalidraw/fonts/<file>`)
 

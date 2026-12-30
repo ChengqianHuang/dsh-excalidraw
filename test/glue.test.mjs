@@ -839,6 +839,7 @@ test('refresh without arguments reuses the stored scene id AND its slug (regress
       revision: 5,
       scenes: [{ slug: 'wireframe', file: 'wireframe.excalidraw', sceneId: 'scene-stored', name: 'Wireframe', elements: 1, updatedAt: 5 }],
     }),
+    sceneVersion: async () => 'a'.repeat(40),
     writeScene: async (input) => {
       writes.push({ slug: input.slug, sceneId: input.sceneId })
       return { slug: input.slug, file: `${input.slug}.excalidraw`, elements: 1, revision: 6, updatedAt: 6 }
@@ -1238,3 +1239,54 @@ test('excalidraw_import reads a workspace file and refuses bad input (round 21)'
   assert.equal((await limitedImport.execute({ path: 'huge.excalidraw' }, {})).error, 'scene-too-large')
 })
 
+
+test('editor save and delete reject stale versions after an agent import', async (t) => {
+  const { state } = await mount(t)
+  const slug = 'architecture'
+  const save = (baseVersion) => call(state, ROUTE_PATHS.save, { method: 'POST', body: { slug, scene: DOCUMENT, baseVersion } })
+  const saved = await save('missing')
+  assert.equal(saved.statusCode, 200)
+  const loaded = await call(state, ROUTE_PATHS.scene)
+  const version = loaded.headers['x-scene-version']
+  assert.ok(version)
+  assert.equal(json(saved).version, version)
+  assert.equal((await save('missing')).statusCode, 409)
+  assert.equal((await save(null)).statusCode, 400)
+  const imported = await toolOf(state, 'excalidraw_import').execute({ slug, scene: { elements: [{ id: 'from-agent' }] } },
+    { agent: { session: { id: 'session-1' } } })
+  assert.equal(imported.ok, true)
+  const stale = await save(version)
+  assert.equal(stale.statusCode, 409)
+  assert.equal(json(stale).error, 'conflict')
+  const remove = (baseVersion) => call(state, ROUTE_PATHS.delete, { method: 'POST', body: { slug, baseVersion } })
+  assert.equal((await remove(version)).statusCode, 409)
+  const latest = await call(state, ROUTE_PATHS.scene)
+  assert.equal(json(latest).elements[0].id, 'from-agent')
+  assert.equal((await remove(latest.headers['x-scene-version'])).statusCode, 200)
+  assert.equal((await save(version)).statusCode, 409)
+})
+
+test('a slow MCP refresh cannot overwrite a newer editor save', async (t) => {
+  const { createSceneService } = await import('../lib/scene-service.js')
+  const { cwd } = await mount(t)
+  const store = createStore({ root: join(cwd, '.dsh/excalidraw'), watch: false })
+  t.after(() => store.close())
+  const slug = 'orders'
+  await store.writeScene({ slug, document: DOCUMENT, sceneId: 'remote' })
+  const local = { elements: [{ id: 'last-stroke' }] }
+  const service = createSceneService({
+    config: { scenesDir: '.dsh/excalidraw', autoOpen: false },
+    resolveSession: async () => ({ sessionId: 'session-1', cwd }),
+    resolveToken: async () => ({ token: 'test' }),
+    storeFor: () => store,
+    mcpFactory: async () => ({
+      async callTool() {
+        await store.writeScene({ slug, document: local })
+        return { structuredContent: DOCUMENT }
+      },
+    }),
+  })
+  const result = await service.refresh({ slug })
+  assert.equal(result.error, 'conflict')
+  assert.deepEqual(JSON.parse((await store.readScene(slug)).text), local)
+})

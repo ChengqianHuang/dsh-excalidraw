@@ -5,7 +5,7 @@
  * Two sources feed one `client.js`:
  *
  *  1. `src/renderer.mjs` + `src/fonts-data.mjs` + `src/client.mjs` — our own
- *     read-only view, inlined as-is (they import nothing);
+ *     read-only view, inlined alongside the editor host modules;
  *  2. `src/editor/entry.mjs` — the right-sidebar Excalidraw editor, bundled by
  *     esbuild with React left external so it shares DSH's module table.
  *
@@ -135,14 +135,19 @@ const sources = {
   renderer: read('src/renderer.mjs'),
   fonts: read('src/fonts-data.mjs'),
   client: read('src/client.mjs'),
-  editorPlugin: read('src/editor/plugin.mjs'),
+  // Inline dependencies before their callers and sign the same list.
+  editorModules: [
+    'src/editor/api.mjs',
+    'src/editor/use-editor-scene.mjs',
+    'src/editor/plugin.mjs',
+  ].map((file) => [file, read(file)]),
   build: read('scripts/build-client.mjs'),
 }
 const sourceSignature = signatureOf([
   ['src/renderer.mjs', sources.renderer],
   ['src/fonts-data.mjs', sources.fonts],
   ['src/client.mjs', sources.client],
-  ['src/editor/plugin.mjs', sources.editorPlugin],
+  ...sources.editorModules,
   ['src/editor/entry.mjs', read('src/editor/entry.mjs')],
   ['src/editor/editor.css', read('src/editor/editor.css')],
   ['scripts/build-client.mjs', sources.build],
@@ -183,8 +188,7 @@ const body = [
   '    // ── inlined src/fonts-data.mjs ─────────────────────────────────────',
   stripModuleSyntax(sources.fonts, 'src/fonts-data.mjs'),
   '',
-  '    // ── inlined src/editor/plugin.mjs (no imports) ────────────────────',
-  stripModuleSyntax(sources.editorPlugin, 'src/editor/plugin.mjs'),
+  ...sources.editorModules.map(([file, source]) => `    // Inlined ${file}\n${stripModuleSyntax(source, file)}`),
   '',
   '    // ── inlined src/client.mjs ────────────────────────────────────────',
   stripModuleSyntax(sources.client, 'src/client.mjs'),

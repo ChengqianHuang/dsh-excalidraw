@@ -7,6 +7,8 @@
  * browser against a scratch profile (see docs/CLIENT-NOTES.md).
  */
 import { test } from 'node:test';
+import { createEditorApi } from '../src/editor/api.mjs';
+import { createUseEditorScene } from '../src/editor/use-editor-scene.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -236,13 +238,101 @@ test('apply registers the right-sidebar Excalidraw editor tab', () => {
   }
 });
 
+test('editor requests preserve query values and send JSON under the configured base', async (t) => {
+  const api = createEditorApi(' /custom ');
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ ok: true }));
+  assert.deepEqual(await api.getJson('/scene', { session: 'a&b', slug: '', rev: 0 }), { ok: true });
+  assert.equal(fetch.mock.calls[0].arguments[0], '/custom/scene?session=a%26b&rev=0');
+  await api.postJson('/prompt', { enabled: false });
+  const [url, init] = fetch.mock.calls[1].arguments;
+  assert.equal(url, '/custom/prompt');
+  assert.equal(init.method, 'POST');
+  assert.equal(init.headers['content-type'], 'application/json');
+  assert.deepEqual(JSON.parse(init.body), { enabled: false });
+});
+
+test('editor requests surface host messages and fall back to HTTP status for non-JSON errors', async (t) => {
+  const api = createEditorApi();
+  t.mock.method(globalThis, 'fetch', async (url) => url === '/excalidraw/api/save'
+    ? Response.json({ message: '  scene too large  ' }, { status: 413 })
+    : new Response('gateway error', { status: 502 }));
+  await assert.rejects(api.postJson('/save', {}), { message: 'scene too large' });
+  await assert.rejects(api.getJson('/scene'), { message: 'HTTP 502' });
+});
+
+// Exercise the hook callbacks with a single render and no network or mount effects.
+function makeSceneHarness(t) {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const writes = [];
+  const useScene = createUseEditorScene(makeReactStub(), {
+    getJson: async (path, params, onResponse) => {
+      if (path !== '/scene') return { items: [] };
+      onResponse(new Response(null, { headers: { 'x-scene-version': 'a'.repeat(40) } }));
+      return { elements: [{ version: 3 }] };
+    },
+    postJson: async (path, payload) => {
+      writes.push({ path, payload });
+      return { ok: true, revision: 2, version: 'b'.repeat(40) };
+    },
+  });
+  const library = {
+    getSceneVersion: (elements) => elements[0]?.version ?? 0,
+    serializeAsJSON: (elements, appState, files) => JSON.stringify({ elements, appState, files }),
+  };
+  const scene = useScene({ initialSlug: 'orders', sessionId: 's1', library, t: (key) => key });
+  let elements = [];
+  function change(next) {
+    elements = next;
+    scene.onChange(next);
+  }
+  scene.apiRef.current = {
+    getSceneElements: () => elements,
+    getAppState: () => ({}),
+    getFiles: () => ({}),
+    updateScene: (next) => change(next.elements),
+  };
+  return { scene, writes, change };
+}
+
+test('editor autosave coalesces strokes and persists the latest document', (t) => {
+  const { change, writes } = makeSceneHarness(t);
+  change([{ version: 1 }]);
+  t.mock.timers.tick(500);
+  change([{ version: 2 }]);
+  t.mock.timers.tick(699);
+  assert.equal(writes.length, 0);
+  t.mock.timers.tick(1);
+  assert.equal(writes.length, 1);
+  assert.equal(writes[0].path, '/save');
+  assert.equal(writes[0].payload.slug, 'orders');
+  assert.deepEqual(writes[0].payload.scene.elements, [{ version: 2 }]);
+});
+
+test('reloading a host scene suppresses change echoes but allows the next edit', async (t) => {
+  const { scene, change, writes } = makeSceneHarness(t);
+  await scene.onReload();
+  assert.deepEqual(scene.apiRef.current.getSceneElements(), [{ version: 3 }]);
+  t.mock.timers.tick(800);
+  assert.equal(writes.length, 0);
+  change([{ version: 4 }]);
+  t.mock.timers.tick(700);
+  assert.equal(writes.length, 1);
+  assert.deepEqual(writes[0].payload.scene.elements, [{ version: 4 }]);
+});
+
+function renderEditor(ctx, props) {
+  const sessionEditor = ctx.rightBar.bodies.get('dsh-excalidraw/editor').component;
+  const child = sessionEditor(props);
+  assert.equal(child.props.key, props.sessionId, 'session changes remount the editor');
+  return child.type(child.props);
+}
+
 test('the editor body renders its toolbar without a DOM or the Excalidraw bundle', () => {
   const { mod } = loadBundle();
   const plugin = mod.factory(() => makeReactStub());
   const ctx = makeCtx();
   plugin.apply(ctx);
-  const body = ctx.rightBar.bodies.get('dsh-excalidraw/editor').component;
-  const tree = body({
+  const tree = renderEditor(ctx, {
     sessionId: 'session-1',
     t: (key) => key,
     useTabInfo: () => ({ tab: { title: 'Excalidraw' } }),
@@ -329,8 +419,7 @@ test('the editor toolbar carries the "DSH readable" switch', () => {
   const plugin = mod.factory(() => makeReactStub());
   const ctx = makeCtx();
   plugin.apply(ctx);
-  const body = ctx.rightBar.bodies.get('dsh-excalidraw/editor').component;
-  const tree = body({ sessionId: 'session-1', t: (key) => key, useTabInfo: () => ({ tab: { title: 'Excalidraw' } }) });
+  const tree = renderEditor(ctx, { sessionId: 'session-1', t: (key) => key, useTabInfo: () => ({ tab: { title: 'Excalidraw' } }) });
   const bar = tree.children.find((child) => child !== null && child.props?.className === 'dsh-exc-bar');
   const toggle = bar.children.flat().find((child) => child !== null && child.props?.className === 'dsh-exc-switch');
   assert.ok(toggle !== undefined, 'the toolbar carries the prompt switch');
@@ -348,8 +437,7 @@ test('the editor tab keeps no separate background control', () => {
   const plugin = mod.factory(() => makeReactStub());
   const ctx = makeCtx();
   plugin.apply(ctx);
-  const body = ctx.rightBar.bodies.get('dsh-excalidraw/editor').component;
-  const tree = body({ sessionId: 'session-1', t: (key) => key, useTabInfo: () => ({ tab: { title: 'Excalidraw' } }) });
+  const tree = renderEditor(ctx, { sessionId: 'session-1', t: (key) => key, useTabInfo: () => ({ tab: { title: 'Excalidraw' } }) });
   const bar = tree.children.find((child) => child !== null && child.props?.className === 'dsh-exc-bar');
   // The presets live inside Excalidraw's own main menu (menu tunnel), not in
   // our toolbar, so the header keeps only the actions it already had.
@@ -674,6 +762,8 @@ test('the committed client.js is built from the committed sources (round 14)', a
     ['src/renderer.mjs', 'src/renderer.mjs'],
     ['src/fonts-data.mjs', 'src/fonts-data.mjs'],
     ['src/client.mjs', 'src/client.mjs'],
+    ['src/editor/api.mjs', 'src/editor/api.mjs'],
+    ['src/editor/use-editor-scene.mjs', 'src/editor/use-editor-scene.mjs'],
     ['src/editor/plugin.mjs', 'src/editor/plugin.mjs'],
     ['src/editor/entry.mjs', 'src/editor/entry.mjs'],
     ['src/editor/editor.css', 'src/editor/editor.css'],

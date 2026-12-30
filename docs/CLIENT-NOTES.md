@@ -1,8 +1,26 @@
 # Client half — implementation notes
 
-`client.js` is **generated**: `npm run build` inlines `src/renderer.mjs` and
-`src/client.mjs` into the single `window.__ModuleLoader__.load({ id, factory })`
-module. Edit the sources, never the artifact.
+`npm run build` generates `client.js` for the DSH module loader. Edit the
+sources and rebuild. The read-only view lives in `src/client.mjs` and uses
+`src/renderer.mjs`. The right-sidebar editor lives in `src/editor/`:
+
+| Source | Responsibility |
+| --- | --- |
+| `plugin.mjs` | Sidebar registration, toolbar, preferences and editor rendering |
+| `api.mjs` | HTTP requests, errors and best-effort diagnostics |
+| `use-editor-scene.mjs` | Scene selection, autosave, revision polling and reloads |
+| `entry.mjs` | Excalidraw library entry point, loaded on first render |
+
+## Editor synchronization
+
+The editor debounces changes for 700 ms. It compares Excalidraw's scene version
+and element nonce hash to ignore viewport changes. A shared save promise drains
+new edits before toolbar navigation. Session changes remount the editor.
+A poll checks its generation again after fetching, so a delayed response cannot
+overwrite a newer selection or edit. The host also checks the per-scene
+`baseVersion` under the index lock (CONTRACT §3). A conflict leaves the local
+drawing on screen and pauses writes until the user explicitly reloads.
+The local copy exists in memory only. Export it before reloading to keep it.
 
 ## Mount points
 

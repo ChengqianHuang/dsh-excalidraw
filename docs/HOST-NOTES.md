@@ -17,8 +17,9 @@ need to know. `docs/CONTRACT.md`, `docs/DESIGN.md`, `client.js`,
 | `lib/store.js` | scene store: slug, unique-temp atomic writes under a cross-process index lock, monotonic revision, content fingerprints, focus pointer, `fs.watch` with poll fallback, directory rebuild, path fence, size cap |
 | `lib/session.js` | request/tool → `{ sessionId, cwd }`, `scenesDir` resolution, scene-file reference |
 | `lib/mcp.js` | streamable-HTTP JSON-RPC client (`initialize` → `notifications/initialized` → `tools/call`), event-based SSE + plain JSON (a missing `content-type` tries JSON then SSE), `mcp-session-id`, deadline and caller cancellation, `mcp-error` mapping |
-| `lib/routes.js` | the five `/excalidraw/api` handlers, ETag/304, `cache-control: no-store`, JSON error envelope |
-| `lib/tools.js` | `excalidraw_refresh` / `excalidraw_open` definitions and the shared refresh operation |
+| `lib/routes.js` | `/excalidraw/api` handlers, ETag/304, `cache-control: no-store`, JSON error envelope |
+| `lib/tools.js` | DSH tool schemas, execution adapters and text renderers |
+| `lib/scene-service.js` | refresh, import, open, export and current-scene operations |
 | `test/*.test.mjs` | `node:test` suite, zero dependencies, no network |
 | `test/stubs/` | `node:module` resolve hooks replacing `@deepseek-ai/schemastery` and `@deepseek-ai/dsh-tools` for the glue test |
 | `scripts/run-tests.mjs` + `test/package.json` | makes the literal `node --test test/` work on Node builds that resolve a directory argument as a module (see “Environment” below) |
@@ -289,7 +290,7 @@ unique temporary names, the directory rebuild and the 5 s poll fallback, the
    (atomic, fenced, `maxSceneBytes`-bounded). Only `svg` is exported on the host;
    `format: "png"` is refused with `bad-request` because rasterising needs a
    browser (the tab's PNG button draws the same SVG on a canvas).
-2. `lib/tools.js` imports `src/renderer.mjs` relatively, and the package's
+2. `lib/scene-service.js` imports `src/renderer.mjs` relatively, and the package's
    `files` list ships that file so a installed copy can render exports.
 
 ## Changes (review round 6)

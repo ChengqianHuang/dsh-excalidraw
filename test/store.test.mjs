@@ -924,3 +924,30 @@ test('a stale leftover .steal file does not block a takeover forever (round 18)'
     await rm(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 20 })
   }
 })
+
+test('two writers using the same scene version cannot both commit', async (t) => {
+  const { store, root } = await workspace(t)
+  const other = createStore({ root, watch: false })
+  t.after(() => other.close())
+  const slug = 'shared'
+  const { version: baseVersion } = await store.writeScene({ slug, document: scene(1) })
+  await other.writeScene({ slug: 'unrelated', document: scene(1) })
+  const results = await Promise.allSettled([store, other].map((writer, i) =>
+    writer.writeScene({ slug, document: scene(i + 2) }, { baseVersion })))
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1)
+  assert.equal(results.find((r) => r.status === 'rejected').reason.code, 'conflict')
+})
+
+test('guarded mutations check disk even before watcher reconciliation, including legacy files', async (t) => {
+  const { store, root } = await workspace(t)
+  const slug = 'legacy'
+  const file = join(root, 'legacy.excalidraw.json')
+  await writeFile(file, JSON.stringify(scene(1)))
+  const { version: baseVersion } = await store.readScene(slug)
+  await writeFile(file, JSON.stringify(scene(2)))
+  for (const version of [baseVersion, 'missing']) {
+    await assert.rejects(store.writeScene({ slug, document: scene(3) }, { baseVersion: version }), { code: 'conflict' })
+  }
+  await assert.rejects(store.deleteScene(slug, { baseVersion }), { code: 'conflict' })
+  assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), scene(2))
+})

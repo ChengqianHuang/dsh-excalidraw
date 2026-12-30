@@ -2,11 +2,11 @@
  * The right-sidebar Excalidraw tab: registration, persistence and the React
  * surface that hosts the editor.
  *
- * This module imports nothing. The build inlines it into the client bundle
- * (where `createEditorPlugin` is called with `load`, which materialises the
- * esbuild-bundled Excalidraw library on first render), and a Node harness can
- * exercise the registration without a DOM.
+ * The build inlines the editor modules into the client bundle. Excalidraw
+ * itself is loaded on first render, keeping registration usable without a DOM.
  */
+import { createEditorApi } from './api.mjs'
+import { createUseEditorScene } from './use-editor-scene.mjs'
 
 /** Tab type identity: unique across every sidebar-right registration. */
 export const EDITOR_TAB_ID = 'dsh-excalidraw/editor'
@@ -165,6 +165,7 @@ const DICT = {
     'tab.title': 'Excalidraw',
     'tab.guide': 'Draw or edit the diagram here',
     loading: 'Loading scene…',
+    retry: 'Retry',
     empty: 'No scene yet.',
     'new': 'New',
     'new.name': 'Scene name',
@@ -177,7 +178,7 @@ const DICT = {
     saved: 'Saved',
     dirty: 'Unsaved changes',
     failed: 'Save failed',
-    'reload.banner': 'This scene changed on disk.',
+    'reload.banner': 'This scene changed on disk. Reloading discards unsaved changes.',
     'reload.action': 'Load the new version',
     'load.failed': 'Could not load the scene',
     'save.failed': 'Could not save the scene',
@@ -203,6 +204,7 @@ const DICT = {
     'tab.title': 'Excalidraw',
     'tab.guide': '在这里直接画图或修改图',
     loading: '正在载入场景…',
+    retry: '重试',
     empty: '还没有场景。',
     'new': '新建',
     'new.name': '场景名称',
@@ -215,7 +217,7 @@ const DICT = {
     saved: '已保存',
     dirty: '有未保存的修改',
     failed: '保存失败',
-    'reload.banner': '磁盘上的场景已更新。',
+    'reload.banner': '磁盘上的场景已更改。重新载入会丢弃未保存的修改。',
     'reload.action': '载入新版本',
     'load.failed': '无法载入场景',
     'save.failed': '无法保存场景',
@@ -261,29 +263,6 @@ const APP_STATE_KEYS = [
   'scrollY',
   'zoom',
 ]
-
-function textOf(value) {
-  return typeof value === 'string' ? value.trim() : ''
-}
-
-function slugify(name, fallback) {
-  const ascii = textOf(name)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 64)
-  return ascii !== '' ? ascii : fallback
-}
-
-function normalizeDocument(raw) {
-  if (raw === null || typeof raw !== 'object') return { elements: [], appState: {}, files: {} }
-  const document = Array.isArray(raw) ? { elements: raw } : raw
-  return {
-    elements: Array.isArray(document.elements) ? document.elements : [],
-    appState: document.appState !== null && typeof document.appState === 'object' ? document.appState : {},
-    files: document.files !== null && typeof document.files === 'object' ? document.files : {},
-  }
-}
 
 function initialAppState(appState) {
   const picked = {}
@@ -346,73 +325,13 @@ function styleElement(css) {
  * @returns {{apply: Function}}
  */
 export function createEditorPlugin(React, options = {}) {
-  const base = textOf(options.base) === '' ? '/excalidraw/api' : textOf(options.base)
+  const transport = createEditorApi(options.base)
+  const { getJson, postJson, sendReport } = transport
+  const useEditorScene = createUseEditorScene(React, transport)
   const css = typeof options.css === 'string' ? options.css : ''
   const load = typeof options.load === 'function' ? options.load : () => { throw new Error('no editor loader') }
   const h = React.createElement
-  const { useCallback, useEffect, useMemo, useRef, useState } = React
-  // Reporting is a browser affordance; a Node harness has no page to report on.
-  const reporting = typeof window !== 'undefined' && typeof window.document === 'object'
-
-  const apiUrl = (path, params) => {
-    const search = new URLSearchParams()
-    for (const [key, value] of Object.entries(params ?? {})) {
-      if (value === undefined || value === null || value === '') continue
-      search.set(key, String(value))
-    }
-    const query = search.toString()
-    return `${base}${path}${query === '' ? '' : `?${query}`}`
-  }
-
-  async function failureMessage(response) {
-    try {
-      const body = await response.json()
-      const message = textOf(body?.message)
-      if (message !== '') return message
-    } catch {
-      /* not JSON */
-    }
-    return `HTTP ${response.status}`
-  }
-
-  async function getJson(path, params) {
-    const response = await fetch(apiUrl(path, params), { headers: { accept: 'application/json' } })
-    if (response.ok !== true) throw new Error(await failureMessage(response))
-    return response.json()
-  }
-
-  async function postJson(path, payload) {
-    const response = await fetch(apiUrl(path, {}), {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    if (response.ok !== true) throw new Error(await failureMessage(response))
-    return response.json()
-  }
-
-  /**
-   * One line of browser-side truth, appended to
-   * `<workspace>/.dsh/excalidraw/client-diagnostic.log` by the host. Nothing
-   * user-facing depends on it, and it never throws.
-   */
-  function sendReport(stage, detail, sessionId) {
-    if (reporting !== true) return
-    try {
-      const body = JSON.stringify({
-        sessionId,
-        stage,
-        detail: typeof detail === 'string' ? detail : JSON.stringify(detail ?? null),
-      })
-      fetch(`${base}/diagnostic`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body,
-      }).catch(() => {})
-    } catch {
-      /* diagnostics must never throw */
-    }
-  }
+  const { useEffect, useMemo, useState } = React
 
   /**
    * Keeps an editor crash inside this tab: a slot entry that throws blanks the
@@ -501,6 +420,11 @@ export function createEditorPlugin(React, options = {}) {
     }, h('path', { d: 'M8 3v10M3 8h10' }))
   }
 
+  // Never reuse an editor API or a pending save across conversations.
+  function SessionEditor(props) {
+    return h(EditorBody, { ...props, key: props.sessionId })
+  }
+
   function EditorBody(props) {
     useEffect(() => styleElement(css), [])
     const sessionId = props.sessionId
@@ -562,344 +486,29 @@ export function createEditorPlugin(React, options = {}) {
     }, [])
     const library = loaded.api
 
-    const [slug, setSlug] = useState(initialSlug)
-    const [body, setBody] = useState(null)
-    const [scenes, setScenes] = useState([])
-    const [status, setStatus] = useState('idle')
-    const [problem, setProblem] = useState('')
-    const [conflict, setConflict] = useState(false)
     const [creating, setCreating] = useState(false)
     const [confirmingDelete, setConfirmingDelete] = useState(false)
     const [draft, setDraft] = useState('')
 
-    const apiRef = useRef(null)
-    const sceneRef = useRef({ slug: initialSlug, revision: 0 })
-    // Excalidraw's own scene version changes only when elements/files change —
-    // not when the user pans, zooms or selects. Persisting on a version change
-    // is what keeps an idle tab from writing forever.
-    const savedVersionRef = useRef(null)
-    const dirtyRef = useRef(false)
-    const savingRef = useRef(false)
-    const timerRef = useRef(null)
-    // Set while `api.updateScene` applies a host write, so the onChange it emits
-    // is not mistaken for a user edit (that mistaken save bumped the revision,
-    // the poll reloaded it, and the two sides fed each other forever).
-    const applyingRef = useRef(false)
-    const pendingRef = useRef(false)
-    const saveRef = useRef(null)
+    const {
+      apiRef, body, slug, scenes, status, problem, conflict, busy,
+      onChange, switchTo, createScene: create, removeScene: remove, onReload,
+    } = useEditorScene({ initialSlug, sessionId, library, t })
 
-    const versionOf = (elements) => {
-      try {
-        if (library !== null && typeof library.getSceneVersion === 'function') return library.getSceneVersion(elements)
-      } catch {
-        /* fall through to the cheap signature */
-      }
-      return Array.isArray(elements) ? elements.length : 0
-    }
-
-    const loadScene = useCallback(async (target) => {
-      const stored = await getJson('/scene', { session: sessionId, slug: target })
-      return { ...normalizeDocument(stored), slug: target }
-    }, [sessionId])
-
-    const refreshList = useCallback(async () => {
-      try {
-        const listed = await getJson('/scenes', { session: sessionId })
-        const items = Array.isArray(listed.items) ? listed.items : []
-        setScenes((previous) => {
-          const signature = (rows) => JSON.stringify(rows.map((entry) => [entry.slug, entry.name, entry.updatedAt]))
-          return signature(previous) === signature(items) ? previous : items
-        })
-        if (Number.isFinite(listed.revision)) {
-          sceneRef.current.revision = Math.max(sceneRef.current.revision, listed.revision)
-        }
-      } catch {
-        /* the list is a convenience; the scene itself still loads */
-      }
-    }, [sessionId])
-
-    // First load: the scene named by the tab (or an empty document the first
-    // edit creates).
-    useEffect(() => {
-      let stopped = false
-      ;(async () => {
-        try {
-          await refreshList()
-          const loadedScene = await loadScene(initialSlug)
-          if (stopped) return
-          savedVersionRef.current = versionOf(loadedScene.elements)
-          setBody(loadedScene)
-          setStatus('saved')
-        } catch {
-          if (stopped) return
-          savedVersionRef.current = versionOf([])
-          setBody({ elements: [], appState: {}, files: {}, slug: initialSlug })
-          setStatus('saved')
-        }
-      })()
-      return () => {
-        stopped = true
-      }
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
-
-    const save = useCallback(async () => {
-      const api = apiRef.current
-      if (api === null || api === undefined || library === null) return
-      if (savingRef.current) {
-        // A newer edit landed while this save was in flight: run once more
-        // after it, instead of dropping the tail of the change.
-        pendingRef.current = true
-        return
-      }
-      const elements = api.getSceneElements()
-      const version = versionOf(elements)
-      if (version === savedVersionRef.current) {
-        // The change was viewport/selection only; nothing to persist.
-        dirtyRef.current = false
-        setStatus('saved')
-        return
-      }
-      savingRef.current = true
-      setStatus('saving')
-      try {
-        const scene = JSON.parse(library.serializeAsJSON(elements, api.getAppState(), api.getFiles(), 'local'))
-        const written = await postJson('/save', {
-          session: sessionId,
-          slug: sceneRef.current.slug,
-          name: sceneRef.current.slug,
-          source: 'editor',
-          scene,
-        })
-        savedVersionRef.current = version
-        if (Number.isFinite(written?.revision)) {
-          sceneRef.current.revision = Math.max(sceneRef.current.revision, written.revision)
-        }
-        if (typeof written?.slug === 'string' && written.slug !== '') sceneRef.current.slug = written.slug
-        dirtyRef.current = false
-        setStatus('saved')
-        setProblem('')
-        refreshList()
-      } catch (error) {
-        setStatus('failed')
-        setProblem(`${t('save.failed')}: ${error instanceof Error ? error.message : String(error)}`)
-      } finally {
-        savingRef.current = false
-        if (pendingRef.current === true) {
-          pendingRef.current = false
-          setTimeout(() => {
-            saveRef.current?.()
-          }, 0)
-        }
-      }
-    }, [sessionId, library, refreshList, t])
-
-    useEffect(() => {
-      saveRef.current = save
-    }, [save])
-
-    const schedule = useCallback(() => {
-      dirtyRef.current = true
-      setStatus('dirty')
-      if (timerRef.current !== null) clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => {
-        timerRef.current = null
-        save()
-      }, 700)
-    }, [save])
-
-    // Flush on unmount so a tab switch never loses the last stroke. The effect
-    // keeps no `save` dependency: re-running it every render used to trigger a
-    // save on each re-render while unsaved work was present.
-    useEffect(() => () => {
-      if (timerRef.current !== null) clearTimeout(timerRef.current)
-      if (dirtyRef.current === true) saveRef.current?.()
-    }, [])
-
-    // A new document (scene switch, first load) is the baseline the autosave
-    // compares against.
-    useEffect(() => {
-      if (body !== null) savedVersionRef.current = versionOf(body.elements)
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [body])
-
-    // Tell the host which scene this tab is showing: `excalidraw_current` and
-    // the agent's answers about "my canvas" read this report, so they never
-    // have to guess from file timestamps.
-    useEffect(() => {
-      if (body === null || sessionId === undefined) return
-      postJson('/active', { session: sessionId, slug: body.slug, name: body.slug }).catch(() => {})
-    }, [body, sessionId])
-
-    // Poll the store revision: a host write (an agent tool, another editor)
-    // reloads the canvas unless the user has unsaved work, which raises a
-    // banner instead. A revision whose document is identical to ours is only
-    // adopted — never re-applied.
-    useEffect(() => {
-      let stopped = false
-      let timer = null
-      let interval = 1500
-      const tick = async () => {
-        if (stopped) return
-        if (typeof document !== 'undefined' && document.visibilityState !== 'visible') {
-          timer = setTimeout(tick, interval)
-          return
-        }
-        try {
-          const snapshot = await getJson('/rev', { session: sessionId })
-          if (Number.isFinite(snapshot?.pollMs) && snapshot.pollMs > 0) interval = snapshot.pollMs
-          const revision = Number.isFinite(snapshot?.revision) ? snapshot.revision : 0
-          if (revision > sceneRef.current.revision) {
-            if (dirtyRef.current === true || savingRef.current === true || timerRef.current !== null) {
-              setConflict(true)
-            } else {
-              try {
-                const next = await loadScene(sceneRef.current.slug)
-                const version = versionOf(next.elements)
-                const api = apiRef.current
-                if (version !== savedVersionRef.current && api !== null && api !== undefined) {
-                  applyingRef.current = true
-                  try {
-                    api.updateScene({ elements: next.elements, commitToHistory: false })
-                  } finally {
-                    // Let React deliver the resulting onChange first.
-                    setTimeout(() => {
-                      applyingRef.current = false
-                    }, 0)
-                  }
-                  savedVersionRef.current = version
-                  dirtyRef.current = false
-                  setStatus('saved')
-                }
-                sceneRef.current.revision = Math.max(sceneRef.current.revision, revision)
-                setConflict(false)
-                refreshList()
-              } catch {
-                sceneRef.current.revision = Math.max(sceneRef.current.revision, revision)
-              }
-            }
-          }
-        } catch {
-          /* a poll failure is not an error the user must see */
-        }
-        if (!stopped) timer = setTimeout(tick, interval)
-      }
-      timer = setTimeout(tick, interval)
-      return () => {
-        stopped = true
-        if (timer !== null) clearTimeout(timer)
-      }
-    }, [sessionId, loadScene, refreshList])
-
-    const switchTo = useCallback(async (next) => {
-      if (next === sceneRef.current.slug) return
-      if (dirtyRef.current === true) await save()
-      setStatus('loading')
-      setConflict(false)
-      try {
-        const loaded = await loadScene(next)
-        sceneRef.current.slug = next
-        setSlug(next)
-        setBody(loaded)
-        setStatus('saved')
-        setProblem('')
-      } catch {
-        sceneRef.current.slug = next
-        setSlug(next)
-        setBody({ elements: [], appState: {}, files: {}, slug: next })
-        setStatus('dirty')
-      }
-    }, [loadScene, save])
-
-    const createScene = useCallback(async () => {
-      const name = textOf(draft)
-      if (name === '') return
-      const nextSlug = slugify(name, 'diagram')
-      try {
-        const written = await postJson('/save', {
-          session: sessionId,
-          slug: nextSlug,
-          name,
-          source: 'editor',
-          scene: { type: 'excalidraw', version: 2, source: 'dsh-excalidraw', elements: [], appState: {}, files: {} },
-        })
-        sceneRef.current.slug = typeof written?.slug === 'string' ? written.slug : nextSlug
-        if (Number.isFinite(written?.revision)) sceneRef.current.revision = Math.max(sceneRef.current.revision, written.revision)
-        setSlug(sceneRef.current.slug)
-        setBody({ elements: [], appState: {}, files: {}, slug: sceneRef.current.slug })
-        setStatus('saved')
+    async function createScene() {
+      if (await create(draft)) {
         setCreating(false)
         setDraft('')
-        refreshList()
-      } catch (error) {
-        setProblem(`${t('save.failed')}: ${error instanceof Error ? error.message : String(error)}`)
-        setStatus('failed')
       }
-    }, [draft, sessionId, t, refreshList])
+    }
 
-    const removeScene = useCallback(async () => {
-      const target = sceneRef.current.slug
-      // A queued autosave must not recreate the scene we are about to delete.
-      if (timerRef.current !== null) {
-        clearTimeout(timerRef.current)
-        timerRef.current = null
-      }
-      dirtyRef.current = false
+    function removeScene() {
       setConfirmingDelete(false)
-      try {
-        const removed = await postJson('/delete', { session: sessionId, slug: target })
-        if (Number.isFinite(removed?.revision)) sceneRef.current.revision = Math.max(sceneRef.current.revision, removed.revision)
-        const listed = await getJson('/scenes', { session: sessionId })
-        const items = Array.isArray(listed.items) ? listed.items : []
-        setScenes(items)
-        if (Number.isFinite(listed.revision)) sceneRef.current.revision = Math.max(sceneRef.current.revision, listed.revision)
-        const next = items[0]
-        if (next !== undefined && typeof next.slug === 'string') {
-          const loadedScene = await loadScene(next.slug)
-          sceneRef.current.slug = next.slug
-          setSlug(next.slug)
-          setBody(loadedScene)
-        } else {
-          // Nothing left: fall back to the default empty scene. It only reaches
-          // the disk once the user draws.
-          sceneRef.current.slug = 'architecture'
-          setSlug('architecture')
-          savedVersionRef.current = versionOf([])
-          setBody({ elements: [], appState: {}, files: {}, slug: 'architecture' })
-        }
-        setStatus('saved')
-        setProblem('')
-      } catch (error) {
-        setStatus('failed')
-        setProblem(`${t('delete.failed')}: ${error instanceof Error ? error.message : String(error)}`)
-      }
-    }, [sessionId, loadScene, t])
-
-    const onReload = useCallback(async () => {
-      try {
-        const loadedScene = await loadScene(sceneRef.current.slug)
-        const api = apiRef.current
-        applyingRef.current = true
-        try {
-          if (api !== undefined && api !== null) {
-            api.updateScene({ elements: loadedScene.elements, commitToHistory: false })
-          }
-        } finally {
-          setTimeout(() => {
-            applyingRef.current = false
-          }, 0)
-        }
-        savedVersionRef.current = versionOf(loadedScene.elements)
-        dirtyRef.current = false
-        setConflict(false)
-        setStatus('saved')
-      } catch (error) {
-        setProblem(`${t('load.failed')}: ${error instanceof Error ? error.message : String(error)}`)
-      }
-    }, [loadScene, t])
+      return remove()
+    }
 
     const options = scenes.map((entry) => h('option', { key: entry.slug, value: entry.slug }, entry.name ?? entry.slug))
-    if (options.length === 0) options.push(h('option', { key: slug, value: slug }, slug))
+    if (!scenes.some((entry) => entry.slug === slug)) options.push(h('option', { key: slug, value: slug }, slug))
 
     const statusText = status === 'saving'
       ? t('saving')
@@ -920,6 +529,7 @@ export function createEditorPlugin(React, options = {}) {
     const field = (className, title, value, onChange, options) => h('span', { className: `dsh-exc-field ${className}`, title },
       h('select', {
         className: 'dsh-exc-select',
+        disabled: className === 'dsh-exc-scene' && (busy || !body),
         value,
         'aria-label': title,
         onChange,
@@ -968,6 +578,7 @@ export function createEditorPlugin(React, options = {}) {
           : h('button', {
               type: 'button',
               className: 'dsh-exc-icon',
+              disabled: busy || !body,
               onClick: () => setCreating(true),
               title: t('new'),
               'aria-label': t('new'),
@@ -986,7 +597,7 @@ export function createEditorPlugin(React, options = {}) {
                   if (event.key === 'Escape') { setCreating(false); setDraft('') }
                 },
               }),
-              h('button', { type: 'button', className: 'dsh-exc-text', onClick: createScene }, t('create')),
+              h('button', { type: 'button', className: 'dsh-exc-text', disabled: busy, onClick: createScene }, t('create')),
               h('button', { type: 'button', className: 'dsh-exc-text dsh-exc-quiet', onClick: () => { setCreating(false); setDraft('') } }, t('cancel')),
             )
           : field('dsh-exc-scene', t('scene.label'), slug, (event) => { switchTo(event.target.value) }, options),
@@ -1022,6 +633,7 @@ export function createEditorPlugin(React, options = {}) {
         h('button', {
           type: 'button',
           className: 'dsh-exc-icon dsh-exc-icon-danger',
+          disabled: busy || !body,
           onClick: () => setConfirmingDelete(true),
           title: t('delete'),
           'aria-label': t('delete'),
@@ -1031,7 +643,7 @@ export function createEditorPlugin(React, options = {}) {
     const banner = conflict
       ? h('div', { className: 'dsh-exc-banner' },
           h('span', null, t('reload.banner')),
-          h('button', { type: 'button', className: 'dsh-exc-button', onClick: onReload }, t('reload.action')),
+          h('button', { type: 'button', className: 'dsh-exc-button', disabled: busy, onClick: onReload }, t('reload.action')),
         )
       : null
 
@@ -1040,7 +652,9 @@ export function createEditorPlugin(React, options = {}) {
       const detail = loaded.error instanceof Error ? loaded.error.message : String(loaded.error ?? '')
       canvas = h('div', { className: 'dsh-exc-hint' }, `${t('editor.unavailable')}${detail === '' ? '' : ` ${detail}`}`)
     } else if (body === null) {
-      canvas = h('div', { className: 'dsh-exc-hint' }, t('loading'))
+      canvas = h('div', { className: 'dsh-exc-hint' }, problem && !busy
+        ? h('button', { type: 'button', className: 'dsh-exc-button', onClick: onReload }, t('retry'))
+        : t('loading'))
     } else {
       // Excalidraw swaps its main menu for host children (the menu tunnel). We
       // render the standard items and replace the fixed canvas-background
@@ -1081,7 +695,7 @@ export function createEditorPlugin(React, options = {}) {
           ),
         ),
       ) : null
-      canvas = h('div', { className: 'dsh-exc-canvas' },
+      canvas = h('div', { className: 'dsh-exc-canvas', inert: busy },
         h(EditorBoundary, { label: t('editor.unavailable'), onError: (error) => report('render-error', String(error?.message ?? error)) },
           h(library.Excalidraw, {
             key: body.slug,
@@ -1102,14 +716,7 @@ export function createEditorPlugin(React, options = {}) {
             // canvas in place without remounting the scene.
             langCode: editorLanguage,
             excalidrawAPI: (api) => { apiRef.current = api },
-            onChange: (elements) => {
-              // Ignore the echo of a host write, and the pan/zoom/selection
-              // changes Excalidraw reports as app state: only real document
-              // changes are worth persisting.
-              if (applyingRef.current === true) return
-              if (versionOf(elements) === savedVersionRef.current) return
-              schedule()
-            },
+            onChange,
             UIOptions: {
               canvasActions: {
                 loadScene: false,
@@ -1233,7 +840,7 @@ export function createEditorPlugin(React, options = {}) {
           key: EDITOR_TAB_ID,
           locale: EDITOR_NS,
           inject: (sessionId) => ({ sessionId, hooks: { theme: themeFace, locale: localeFace } }),
-        }, EditorBody)), 'dsh-excalidraw: editor tab body')
+        }, SessionEditor)), 'dsh-excalidraw: editor tab body')
         status.body = true
       } catch (error) {
         fail('tab body', error)
