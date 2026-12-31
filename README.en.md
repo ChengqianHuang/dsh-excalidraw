@@ -17,7 +17,7 @@ dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw#main"
 **Install a local package** if you already have a build or downloaded a `.tgz` from [Releases](https://github.com/ChengqianHuang/dsh-excalidraw/releases). Run this command in the download directory, substituting the actual filename.
 
 ```sh
-dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.1.tgz
+dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.2.tgz
 ```
 
 After either installation, restart DSH, open a conversation in a workspace, and select **Excalidraw** in the right sidebar. The conversation preview is read-only. Use the sidebar to edit. If the tab is missing, check that **Settings → Plugins → Excalidraw Scenes** is enabled in the active profile.

@@ -17,7 +17,7 @@ dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw#main"
 **从安装包安装**。如果已有本地构建或从 [Releases](https://github.com/ChengqianHuang/dsh-excalidraw/releases) 下载了 `.tgz`，在文件所在目录运行以下命令。把示例中的文件名换成实际下载的文件名。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.1.tgz
+dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.2.tgz
 ```
 
 任选一种方式安装后，重启 DSH，打开工作区中的对话，点击右侧栏的 **Excalidraw**。对话内的图纸预览是只读的，编辑请到右侧栏。找不到入口时，检查当前配置的 **设置 → 插件 → Excalidraw 设计图** 是否已启用。
