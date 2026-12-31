@@ -1,6 +1,6 @@
 {
   "name": "dsh-excalidraw-plus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A real Excalidraw editor in DSH's right sidebar, saving scenes into the workspace so the agent can read what you draw.",
   "type": "module",
   "exports": {
