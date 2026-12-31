@@ -1,66 +1,77 @@
 # dsh-excalidraw
 
-在 DSH 右侧栏用 Excalidraw 画图，在同一个对话里让智能体读图。画布会自动保存到当前工作区，你可以随代码一起提交图纸，也可以导出图片放进文档。
+**简体中文** · [English](README.en.md) · [下载发行版](https://github.com/ChengqianHuang/dsh-excalidraw/releases/latest) · [反馈问题](https://github.com/ChengqianHuang/dsh-excalidraw/issues)
+
+在 **DSH 右侧栏**用 Excalidraw 画图，在对话里预览，随代码一起保存可编辑的 `.excalidraw` 文件。你可以直接动手画，也可以让 DSH 智能体读取已保存的画布，和你一起检查设计。本地绘图、导入、导出和历史恢复都无需 Excalidraw+ 账号。
 
 ## 安装
 
-需要 Node.js 22.19 或更高版本，以及符合 `>=0.2.1-rc.1 <0.4.0` 的 DSH。使用桌面配置时，运行以下命令安装本仓库的版本。
+需要 Node.js 22.19 或更高版本，DSH 版本范围为 `>=0.2.1-rc.1 <0.4.0`。插件包名为 `dsh-excalidraw-plus`。
+
+**从 GitHub 安装当前开发版**。本文介绍 `main` 上的功能。使用桌面版时运行以下命令，使用 Web 配置时将 `desktop` 换成 `web`。
 
 ```sh
-dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw"
+dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw#main"
 ```
 
-重启 DSH，在右侧栏打开 **Excalidraw**。本地绘图、导入和导出都无需 Excalidraw+ 账号。
+**从安装包安装**。如果已有本地构建或从 [Releases](https://github.com/ChengqianHuang/dsh-excalidraw/releases) 下载了 `.tgz`，在文件所在目录运行以下命令。把示例中的文件名换成实际下载的文件名。
 
-## 画一张订单流程图
+```sh
+dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.0.tgz
+```
 
-1. 点击 **新建**，输入场景名称 `orders`，然后点击 **创建**。
-2. 画三个方框，分别写上「订单服务」「消息队列」「库存服务」，再用箭头依次连接。
-3. 等工具栏的 **保存中** 提示消失，回到对话里提问。
+任选一种方式安装后，重启 DSH，打开工作区中的对话，点击右侧栏的 **Excalidraw**。对话内的图纸预览是只读的，编辑请到右侧栏。找不到入口时，检查当前配置的 **设置 → 插件 → Excalidraw 设计图** 是否已启用。
 
-> 请用 `excalidraw_current` 读取当前画布，按消息流向解释订单如何到达库存服务。如果消息重复投递，哪个环节需要做幂等处理？
+> 使用 [v1.0.0](https://github.com/ChengqianHuang/dsh-excalidraw/releases/tag/v1.0.0) 时，画布提示开关是全局的。按对话设置提示和整理文字框与箭头是该版本之后新增的功能。
 
-你可以继续修改这张图，例如在消息队列旁补上重试路径，再让智能体检查哪些失败情况还没有处理。
+## 试画一张订单图
 
-## 管理图纸
+![订单服务分别连接库存服务、订单数据库和日志服务，三条箭头从同一侧的不同位置出发](docs/examples/orders.zh.svg)
 
-每张画布对应一个场景。默认目录是工作区下的 `.dsh/excalidraw/`。上例中的 `orders.excalidraw` 是可继续编辑的源文件，导出的 `orders.svg` 适合嵌入文档。
+[可编辑的示例文件](docs/examples/orders.zh.excalidraw) · [查看导出的 SVG](docs/examples/orders.zh.svg)
 
-| 想做的事 | 可以对智能体说 |
+1. 在 GitHub 打开示例文件，点击 **Download raw file**，保存到当前工作区根目录，命名为 `orders.excalidraw`。
+2. 在 DSH 对话里发送下面的请求。若已有 `orders` 画布，请换一个 `slug`，避免覆盖原图。
+
+   > 请用 `excalidraw_import` 导入工作区里的 `orders.excalidraw`，将 `slug` 设为 `orders`。
+
+3. 在右侧栏选中 `orders`，给订单服务补一行「失败重试」。等 **保存中…** 消失后，在对话中提问。
+
+   > 用 `excalidraw_current` 读取 `orders`。如果订单已经写入数据库，但记录日志失败，重试时怎样避免重复创建订单？
+
+想从空白画布开始，点击 **新建**，输入名称，再点 **创建**。默认情况下，插件将上例的画布自动保存为 `.dsh/excalidraw/orders.excalidraw`，下载的原文件保持不变。
+
+## 在对话中使用画布
+
+**DSH可读** 默认关闭。开启后，插件会提示当前对话的智能体在回答画布问题前调用读图工具。提示本身不含图纸内容。切换到另一个对话时，它有自己的开关。切回原对话会保留状态，重启宿主或重新加载插件后需重新开启。
+
+关闭后，DSH 下次组装提示词时会移除这段说明，已有对话记录仍会保留。**开关只管提示，不限制访问权限。** 五个工具仍可调用，同一工作区的对话共享图纸文件。
+
+| 工具 | 用途 |
 | --- | --- |
-| 导入已有图纸 | 用 `excalidraw_import` 导入工作区里的 `docs/checkout.excalidraw`。 |
-| 切换画布 | 用 `excalidraw_open` 打开 `orders`。 |
-| 导出 SVG | 用 `excalidraw_export` 导出 `orders`，告诉我文件路径。 |
-| 从 Excalidraw+ 更新 | 用 `excalidraw_refresh` 拉取我提供的场景链接。 |
+| `excalidraw_current` | 读取已保存画布的摘要，最多列出 80 个元素。未指定 `slug` 且编辑器未报告当前图纸时，会返回最近保存的图纸并标记 `active: false`。 |
+| `excalidraw_import` | 导入工作区内的 `.excalidraw` 或 `.json` 文件，也可传入完整场景。同名标识会替换整张图。 |
+| `excalidraw_open` | 请求侧栏打开图纸。若未自动切换，请手动打开 Excalidraw 并选择图纸。 |
+| `excalidraw_export` | 将指定图纸导出为 SVG。省略 `slug` 时导出最近保存的图纸，可能与当前画布不同。需要 PNG 时，在预览工具栏点击 **PNG**。 |
+| `excalidraw_refresh` | 用场景 ID 从 Excalidraw+ 拉取图纸。只有远程刷新需要[配置凭据](TUTORIAL.md)。 |
 
-工作区里有多张图时，导出请指定场景标识（`slug`）。省略它会导出最新保存的图，可能与当前画布不同。需要 PNG 时，在界面工具栏点击 **PNG**。
+## 整理文字框与箭头
 
-### 整理文字框与箭头
+打开画布左上角菜单，选择 **整理文字框与箭头**。插件会按当前字体测量绑定文字，扩展过小的未旋转矩形、菱形和椭圆，把同侧的箭头端点分开。可以用 Excalidraw 的撤销操作退回这次整理。普通折线保留手工拐点，其他节点不会自动让位，跨泳道长线仍需手动避障。
 
-点画布左上角菜单中的 **整理文字框与箭头**。插件会按当前字体重新测量绑定的文字，扩展过小的矩形、菱形或椭圆，并把同一侧的箭头分开。可以用 Excalidraw 的撤销操作退回这次整理。
+通过 `excalidraw_import` 导入时，内联 `scene` 默认整理，文件 `path` 默认保留原图。可用 `optimize: true` 或 `optimize: false` 覆盖默认行为。生成图纸时，给每个元素唯一 ID，用 `containerId` 绑定文字，用 `startBinding.elementId` 和 `endBinding.elementId` 绑定箭头两端。
 
-使用 `excalidraw_import` 生成新图时，内联 `scene` 默认整理，导入已有文件的 `path` 默认保留原图。可通过 `optimize: true` 或 `optimize: false` 指定行为。生成时要给图形设置唯一 ID，文字用 `containerId`，箭头用 `startBinding.elementId` 和 `endBinding.elementId`。只靠图形与文字位置接近无法确定它们的关系。
+## 保存冲突与历史恢复
 
-普通折线保留手工拐点。整理不会自动移动其他节点给文字让位，也不会规划跨泳道避障路线。
+- **遇到保存冲突**时，编辑器暂停写入。先把想保留的本地修改另存为文件，再点击 **载入新版本**。重新载入会丢弃未保存的修改。
+- **恢复旧版**时，先切到目标画布，在 **历史** 中查看各版本增删和修改的元素数量。点击 **恢复此版** 会替换整张图，包括图片和画布设置。已删除的图纸也能从历史列表中找回。
+- **提交到 Git 前**，建议将 `.dsh/excalidraw/.history/` 加入工作区的 `.gitignore`。插件在覆盖或删除前保存旧版，副本可能包含敏感内容。每个工作区共保留最近 30 份，总量目标为 64 MiB，至少保留最新一份。外部程序直接改写文件不会触发备份。
 
-### 找回旧版本
+## 更多资料
 
-在右侧栏点 **历史**，选择时间和图纸，查看新增、变更和删除的元素数量。点 **恢复此版** 会替换整张画布，包括图片和画布设置。若要恢复其他现存画布，请先切换到它。已删除的图纸也能从历史列表中找回。
+可在 **设置 → 插件 → Excalidraw 设计图** 调整场景目录和刷新间隔。
 
-插件在覆盖或删除前把旧版本存入工作区的 `.dsh/excalidraw/.history/`。同一工作区共保留最近 30 份，总量目标为 64 MiB，至少保留最新一份。删除图纸后本地副本仍可能包含敏感内容。建议将该目录加入工作区的 `.gitignore`。需要彻底清理时，先关闭插件并确认无需恢复，再清理该目录。外部程序直接改写文件不会触发版本备份。
-
-## 设置与开发
-
-在 **设置 → 插件 → Excalidraw 设计图** 中可调整场景目录和刷新间隔。
-
-**DSH可读** 默认关闭，只控制当前对话的画布提示。在同一个工作区给对话 A 开启后，对话 B 仍然关闭。切回 A 保留开关状态，重启宿主或重新加载插件后需要重新开启。旧版全局开关不会自动给新会话开启提示。
-
-关闭后，下次组装提示词时 DSH 会撤销先前的说明，已发生的对话记录仍然保留。该开关不改变工具权限或工作区文件的可见性。五个工具仍然可用，提示词本身不包含图纸内容。
-
-- [使用教程](TUTORIAL.md) 介绍本地导入、Excalidraw+ 凭据配置和导出流程。
-- [接口文档](docs/CONTRACT.md) 说明场景存储格式、配置项和接口约定。
-- [架构说明](docs/ARCHITECTURE.md) 介绍 DSH 宿主、编辑器和预览如何共用工作区数据。
-- [贡献指南](CONTRIBUTING.md) 介绍开发流程。在仓库根目录运行 `npm test` 可执行测试。
+[使用教程（英文）](TUTORIAL.md) · [接口约定（英文）](docs/CONTRACT.md) · [架构说明](docs/ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md)
 
 ## 版权声明
 

@@ -43,7 +43,7 @@ See [the architecture guide](docs/ARCHITECTURE.md) for the DSH integration bound
 2. If you touched `src/`, run `npm run build` and commit the regenerated `client.js`.
 3. Run `npm test`. The suite is green on Windows too, so a failure is a real failure.
 4. If you changed rendering, include a before/after measurement or a scene file; `npm run render -- <scene.json> <out.svg>` is the quickest way to share one.
-5. Bilingual copy (UI strings, docs) should land in both languages: `locale/en.json` + `locale/zh.json`, and this README pair.
+5. Keep [English](README.en.md) and [Chinese](README.md) installation steps, examples, and feature descriptions in sync. Update both `locale/en.json` and `locale/zh.json` when changing UI copy.
 
 ## Releasing
 
@@ -111,7 +111,7 @@ npm test           # 字体检查 + node --test
 2. 动了 `src/` 就跑 `npm run build`，并把重新生成的 `client.js` 一起提交。
 3. 跑 `npm test`。Windows 上现在同样全绿，所以失败就是真失败。
 4. 改了渲染就附上前后对比或一个场景文件；`npm run render -- <scene.json> <out.svg>` 是最快的分享方式。
-5. 双语文案（界面字符串、文档）两边都要落地：`locale/en.json` + `locale/zh.json`，以及这一对 README。
+5. 同步维护[中文版](README.md)和[英文版](README.en.md)的安装步骤、示例和功能说明。修改界面文案时同步更新 `locale/zh.json` 和 `locale/en.json`。
 
 ## 发布
 

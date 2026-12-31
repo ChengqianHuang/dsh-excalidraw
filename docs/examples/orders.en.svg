@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="631" height="298" viewBox="16 -4 631 298" fill="none">
+<rect data-el="background" x="16" y="-4" width="631" height="298" fill="#ffffff"/>
+<g data-el="rectangle" data-id="order"><rect x="40" y="87" width="180" height="116" rx="29" ry="29" fill="#dceafe" stroke="#34476a" stroke-width="2"/></g>
+<g data-el="text" data-id="torder"><text text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#142b4a" dominant-baseline="central" xml:space="preserve"><tspan x="130" y="107.5">Order service</tspan><tspan x="130" y="132.5">Check stock</tspan><tspan x="130" y="157.5">Save order</tspan><tspan x="130" y="182.5">Log activity</tspan></text></g>
+<g data-el="rectangle" data-id="stock"><rect x="423" y="20" width="200" height="60" rx="15" ry="15" fill="#daf5eb" stroke="#34476a" stroke-width="2"/></g>
+<g data-el="text" data-id="tstock"><text text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#142b4a" dominant-baseline="central" xml:space="preserve"><tspan x="523" y="50">Inventory service</tspan></text></g>
+<g data-el="arrow" data-id="e0"><polyline points="225,116 418,50" fill="none" stroke="#3560ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 408.781 60.128 L 418 50 L 404.51 47.638" fill="none" stroke="#3560ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g data-el="rectangle" data-id="db"><rect x="423" y="115" width="200" height="60" rx="15" ry="15" fill="#daf5eb" stroke="#34476a" stroke-width="2"/></g>
+<g data-el="text" data-id="tdb"><text text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#142b4a" dominant-baseline="central" xml:space="preserve"><tspan x="523" y="145">Order database</tspan></text></g>
+<g data-el="arrow" data-id="e1"><polyline points="225,145 418,145" fill="none" stroke="#3560ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 406 151.6 L 418 145 L 406 138.4" fill="none" stroke="#3560ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g data-el="rectangle" data-id="audit"><rect x="423" y="210" width="200" height="60" rx="15" ry="15" fill="#daf5eb" stroke="#34476a" stroke-width="2"/></g>
+<g data-el="text" data-id="taudit"><text text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#142b4a" dominant-baseline="central" xml:space="preserve"><tspan x="523" y="240">Audit log</tspan></text></g>
+<g data-el="arrow" data-id="e2"><polyline points="225,174 418,240" fill="none" stroke="#3560ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M 404.51 242.362 L 418 240 L 408.781 229.872" fill="none" stroke="#3560ad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
