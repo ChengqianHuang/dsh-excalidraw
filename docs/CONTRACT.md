@@ -196,7 +196,7 @@ on a canvas.
 
 ## 5. Client module (`client.js`)
 
-The single loader module `dsh-excalidraw-plus` mounts two native surfaces.
+The single loader module `@chengqianhuang/dsh-excalidraw` mounts two native surfaces.
 
 - `src/editor/plugin.mjs` registers the editable tab with `sidebarRightTabs` and the
   `sidebar.right.pane.tab` and title slots. The editor is keyed by DSH session.

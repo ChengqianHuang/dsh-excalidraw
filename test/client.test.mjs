@@ -108,7 +108,7 @@ function loadBundle({ dir = ROOT } = {}) {
   // eslint-disable-next-line no-new-func
   new Function('window', source)(globalThis.window);
   assert.ok(loaded.length >= 1, 'client.js must register its module');
-  const mod = loaded.find((entry) => entry.id === 'dsh-excalidraw-plus') ?? loaded[0];
+  const mod = loaded.find((entry) => entry.id === MANIFEST.name) ?? loaded[0];
   if (previous.window === undefined) delete globalThis.window; else globalThis.window = previous.window;
   if (previous.document === undefined) delete globalThis.document; else globalThis.document = previous.document;
   globalThis.fetch = previousFetch;
@@ -186,6 +186,15 @@ function makeCtx() {
 
 /* ---- build integrity ------------------------------------------------------------------------------------------------ */
 
+test('scoped npm name, DSH loader and workspace settings agree', () => {
+  assert.equal(MANIFEST.name, '@chengqianhuang/dsh-excalidraw');
+  assert.equal(MANIFEST.publishConfig.access, 'public');
+  const patch = fs.readFileSync(path.join(ROOT, 'cordis.patch.yml'), 'utf8');
+  assert.equal(patch.match(/^\s*name:\s*['"]([^'"]+)['"]/m)?.[1], MANIFEST.name);
+  assert.match(patch, /^\s*- id: excalidraw$/m);
+  assert.match(patch, /^\s*scenesDir: \.dsh\/excalidraw$/m);
+});
+
 test('client.js registers under the package name the host requests', () => {
   const { mod, mods } = loadBundle();
   // DSH >= 0.2.2-rc.5 resolves the client half of a Loader row by package
@@ -193,7 +202,7 @@ test('client.js registers under the package name the host requests', () => {
   // registering"), so the browser id is `package.json#name` — never the
   // repository name, which on npm belongs to the upstream project.
   const ids = mods.map((entry) => entry.id)
-  assert.ok(ids.includes('dsh-excalidraw-plus'), `unexpected module ids: ${ids.join(', ')}`)
+  assert.deepEqual(ids, [MANIFEST.name]);
   for (const entry of mods) assert.equal(entry.factory, mods[0].factory, 'every id shares one factory')
   assert.equal(typeof mod.factory, 'function')
   const plugin = mod.factory(() => makeReactStub());

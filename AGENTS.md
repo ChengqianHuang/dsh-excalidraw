@@ -17,12 +17,12 @@
   `~/.dsh`, or the user's font directory. It is green on Windows, so a failure is
   a failure — no platform exemptions.
 - **Releases**: `node scripts/release.mjs <patch|minor|major|x.y.z>` builds, runs
-  the tests, bumps, publishes `dsh-excalidraw-plus`, tags and opens the GitHub
+  the tests, bumps, publishes `@chengqianhuang/dsh-excalidraw`, tags and opens the GitHub
   release. A stable version goes to `latest`; a `x.y.z-pre` version goes to
   `next` and never moves `latest`. Nothing publishes on `push` — do not add a
   publish hook or workflow. Policy and runbook: `docs/PUBLISHING.md` §7. A local
-  agent runbook lives in `.agents/` (gitignored, not part of the package). Never
-  publish the bare `dsh-excalidraw` name — it belongs to the upstream project.
+  agent runbook lives in `.agents/` (gitignored, not part of the package). Publish
+  only the scoped package. Both unscoped names belong to upstream projects.
 - Host routes all sit behind `ctx.connection.requestRejection`; the font routes
   accept only manifest names. Client code must reach services through
   `ctx.get(...)` (a bare `ctx.service` read throws in cordis).
@@ -32,7 +32,7 @@
   so the Plugin Manager row shows 异常. Write `additionalProperties: true|false`
   on every object node, including nested maps; `test/glue.test.mjs` enforces it.
 - **Module identity**: the Loader row `name` in `cordis.patch.yml` must be the
-  npm package name (`dsh-excalidraw-plus`), never the repository name. DSH
+  npm package name (`@chengqianhuang/dsh-excalidraw`), never the repository name. DSH
   resolves that specifier from the profile and, for the client half, requires
   the manifest it lands on to carry exactly that name
   (`client-modules` `locatePkgJson`/`nearestPackage`). A mismatch silently drops

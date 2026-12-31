@@ -1,8 +1,8 @@
-# Handoff — dsh-excalidraw
+# Archived upstream handoff (DinyDiny, v0.4.1)
 
-Internal maintainer notes. As of **2026-12-14 21:50 (+08)**. Read this first in a
-new session; `AGENTS.md` still owns the code rules, `docs/PUBLISHING.md` the
-distribution contract.
+This document records the upstream project as of 2026-12-14. For this fork,
+use [the current publishing guide](PUBLISHING.md) and [AGENTS.md](../AGENTS.md).
+The account, package, release and catalog details below apply only to upstream.
 
 ## Where things stand
 

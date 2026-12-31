@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * One-command release for dsh-excalidraw-plus.
+ * One-command release for @chengqianhuang/dsh-excalidraw.
  *
  *   node scripts/release.mjs patch            # 0.2.1 -> 0.2.2
  *   node scripts/release.mjs minor            # 0.2.1 -> 0.3.0
@@ -15,16 +15,12 @@
  * A stable version always publishes to `latest`. A version with a pre-release
  * suffix (`-beta.1`, `-rc.2`, ...) goes to `next` unless `--tag` says otherwise,
  * so a test build never moves what `dsh plugin add` installs. Promote one
- * deliberately with `npm dist-tag add dsh-excalidraw-plus@<version> latest`.
+ * deliberately with `npm dist-tag add @chengqianhuang/dsh-excalidraw@<version> latest`.
  *
- * The npm package name is dsh-excalidraw-plus; the bare dsh-excalidraw name
+ * The npm package name is @chengqianhuang/dsh-excalidraw; the bare dsh-excalidraw name
  * belongs to the upstream project and must never be published from here.
  *
- * Authentication is npm's own: run npm login, or keep a publish token in
- * ~/.npmrc / NPM_TOKEN. A security-key-only 2FA account cannot answer the
- * CLI's OTP prompt from a non-interactive shell, so use a granular access
- * token with "bypass 2FA" for unattended releases, or pass --otp <code> when
- * the account uses an authenticator app.
+ * Use npm login in the publishing terminal and complete npm's 2FA prompt.
  */
 import { spawnSync } from 'node:child_process'
 import { readFileSync, existsSync } from 'node:fs'
@@ -138,8 +134,7 @@ function nextVersion(current, bumpArg) {
 }
 
 function registryTarball(name, version) {
-  const escaped = name.replace('/', '%2f')
-  return 'https://registry.npmjs.org/' + escaped + '/-/' + name.split('/').pop() + '-' + version + '.tgz'
+  return 'https://registry.npmjs.org/' + name + '/-/' + name.split('/').pop() + '-' + version + '.tgz'
 }
 
 async function waitForUrl(url, label) {
@@ -167,8 +162,8 @@ async function waitForTarball(url) {
 /* 1. preflight */
 const pkgPath = path.join(ROOT, 'package.json')
 const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
-if (pkg.name !== 'dsh-excalidraw-plus') {
-  fail('package.json name is "' + pkg.name + '"', 'This release script is for dsh-excalidraw-plus only.')
+if (pkg.name !== '@chengqianhuang/dsh-excalidraw') {
+  fail('package.json name is "' + pkg.name + '"', 'This release script is for @chengqianhuang/dsh-excalidraw only.')
 }
 const current = pkg.version
 const version = nextVersion(current, bump)
@@ -199,7 +194,7 @@ if (dirty !== '') fail('working tree is not clean', 'Commit or stash these first
 const existingTag = tryRun(GIT, ['rev-parse', '-q', '--verify', 'refs/tags/' + tag])
 if (existingTag.ok) fail('tag ' + tag + ' already exists')
 
-const who = tryRunNpm(['whoami'])
+const who = tryRunNpm(['whoami', '--registry=https://registry.npmjs.org/'])
 const npmUser = who.ok ? who.out.split(/\r?\n/).pop() : ''
 if (!skipPublish && !who.ok) {
   console.warn('    npm: not logged in on this machine (publish will need npm login or a token in ~/.npmrc).')
@@ -253,7 +248,7 @@ if (skipPublish) {
   step(4, 'Publish skipped (--skip-publish)')
 } else {
   step(4, 'Publish ' + pkg.name + '@' + version + ' to npm (tag: ' + distTag + ')')
-  const publishArgs = ['publish', '--access', 'public', '--ignore-scripts', '--tag', distTag]
+  const publishArgs = ['publish', '--registry=https://registry.npmjs.org/', '--access', 'public', '--ignore-scripts', '--tag', distTag]
   if (otp) publishArgs.push('--otp=' + otp)
   const res = NPM_CLI !== ''
     ? spawnSync(process.execPath, [NPM_CLI].concat(publishArgs), { cwd: ROOT, stdio: 'inherit', env: process.env, shell: false })
@@ -262,14 +257,11 @@ if (skipPublish) {
     console.error([
       '',
       '[release] npm publish failed.',
-      '  - EOTP / 403 two-factor authentication required: this account uses a',
-      '    security key, which the CLI cannot answer from a non-interactive shell.',
-      '    Use a granular access token with "bypass 2FA" in ~/.npmrc (or NPM_TOKEN),',
-      '    or run the publish in an interactive terminal.',
-      '  - The version was not published. Fix auth, then run:',
-      '      npm publish --access public --ignore-scripts --tag ' + distTag,
-      '  - The local release commit is still there; reset it with:',
-      '      git reset --hard HEAD~1',
+      '  Check npm whoami and complete 2FA in your terminal.',
+      '  Check whether the version is already available before retrying:',
+      '      npm view ' + pkg.name + '@' + version + ' version',
+      '  To retry from the local release commit:',
+      '      npm publish --registry=https://registry.npmjs.org/ --access public --ignore-scripts --tag ' + distTag,
     ].join('\n'))
     process.exit(res.status ?? 1)
   }
@@ -280,7 +272,7 @@ if (!skipPublish) {
   step(5, 'Verify the registry (npm processes new versions asynchronously)')
   // A 404 here is normal for a few minutes; only warn, never abort a publish
   // that the registry already accepted.
-  const versionUrl = 'https://registry.npmjs.org/' + pkg.name.replace('/', '%2f') + '/' + version
+  const versionUrl = 'https://registry.npmjs.org/' + pkg.name + '/' + version
   const metaOk = await waitForUrl(versionUrl, 'version')
   if (metaOk) console.log('    version metadata: 200')
   else console.warn('    WARNING: version metadata is still 404 after 10 minutes; check https://www.npmjs.com/package/' + pkg.name)
@@ -323,19 +315,13 @@ console.log([
   '',
   '[release] Done: ' + pkg.name + '@' + version,
   '',
-  '  npm       https://www.npmjs.com/package/' + pkg.name,
-  '  npm tag   ' + distTag + (distTag === 'latest' ? ' (what dsh plugin add installs)' : ' (latest is untouched)'),
-  '  install   dsh plugin --profile desktop add ' + pkg.name + (distTag === 'latest' ? '' : '@' + distTag),
+  ...(skipPublish
+    ? ['  npm       skipped']
+    : [
+        '  npm       https://www.npmjs.com/package/' + pkg.name,
+        '  npm tag   ' + distTag,
+        '  install   dsh plugin --profile desktop add ' + pkg.name + '@' + version,
+      ]),
   '  git       ' + tag + ' pushed to origin/' + BRANCH,
-  '',
-  distTag === 'latest'
-    ? '  Catalog: DinyDiny/dsh-excalidraw is already listed in awesome-dsh-plugin.'
-    : '  Promote:  npm dist-tag add ' + pkg.name + '@' + version + ' latest',
-  distTag === 'latest'
-    ? '  Version bumps need no new PR: the market index rebuilds from npm and'
-    : '  Pre-release: the catalog keeps the newer of the two once it is promoted;',
-  distTag === 'latest'
-    ? '  picks ' + version + ' up automatically.'
-    : '  nothing else to do for it now.',
   '',
 ].join('\n'))

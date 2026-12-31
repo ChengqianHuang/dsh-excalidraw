@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE — edit the sources under src/ and run `npm run build`.
- * sources-signature: 23f148607da7fe5a
+ * sources-signature: c7d2c0ca03292360
  * Registers the dsh-excalidraw client half into DSH's browser module table.
  */
 (function () {
@@ -5437,5 +5437,5 @@ ${rules.join("\n")}`;
     return instance;
   }
   // One factory, one instance, both generations of module id (see MODULE_IDS).
-  window.__ModuleLoader__.load({ id: "dsh-excalidraw-plus", factory });
+  window.__ModuleLoader__.load({ id: "@chengqianhuang/dsh-excalidraw", factory });
 })();

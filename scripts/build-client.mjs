@@ -15,7 +15,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'ut
  * The module ids this bundle registers under.
  *
  * DSH >= 0.2.2-rc.5 names a browser module by the **package manifest name**
- * (`dsh-excalidraw-plus`), and its loader reports a bundle that registers any
+ * (`@chengqianhuang/dsh-excalidraw`), and its loader reports a bundle that registers any
  * other id as "loaded without registering" and never materialises it. Older
  * hosts keyed the module table on the Loader row name (`dsh-excalidraw`, from
  * `cordis.patch.yml`). Both are registered against one memoized factory, so a

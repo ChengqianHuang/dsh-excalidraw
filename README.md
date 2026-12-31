@@ -6,21 +6,35 @@
 
 ## 安装
 
-需要 Node.js 22.19 或更高版本，DSH 版本范围为 `>=0.2.1-rc.1 <0.4.0`。插件包名为 `dsh-excalidraw-plus`。
+需要 Node.js 22.19 或更高版本，DSH 版本范围为 `>=0.2.1-rc.1 <0.4.0`。以下命令适用于桌面版，使用 Web 配置时把 `desktop` 换成 `web`。
 
-**从 GitHub 安装当前开发版**。本文介绍 `main` 上的功能。使用桌面版时运行以下命令，使用 Web 配置时将 `desktop` 换成 `web`。
+**从 v1.1.2 或更早版本升级**时，请先等画布保存完成，记下自定义场景目录等设置，关闭 DSH。若当前配置中已安装 `dsh-excalidraw-plus`，先运行下面的命令移除旧包。两个包共用插件 ID，请勿同时启用。画布和历史仍保存在工作区，默认目录为 `.dsh/excalidraw/`。安装后如有自定义目录，请重新确认路径。
+
+```sh
+dsh plugin --profile desktop remove dsh-excalidraw-plus
+```
+
+任选一种方式安装。新包名为 `@chengqianhuang/dsh-excalidraw`，npm 上的旧包名由上游维护。
+
+**从本地安装包安装**。在下载目录中运行以下命令，按实际文件名调整版本号。
+
+```sh
+dsh plugin --profile desktop add ./chengqianhuang-dsh-excalidraw-1.2.0.tgz
+```
+
+**从 npm 安装**。当 [npm 注册表](https://registry.npmjs.org/@chengqianhuang%2Fdsh-excalidraw) 已列出该版本时，可直接指定版本安装。
+
+```sh
+dsh plugin --profile desktop add "@chengqianhuang/dsh-excalidraw@1.2.0"
+```
+
+**从 GitHub 安装当前开发版**。该命令跟随 `main` 分支。
 
 ```sh
 dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw#main"
 ```
 
-**从安装包安装**。如果已有本地构建或从 [Releases](https://github.com/ChengqianHuang/dsh-excalidraw/releases) 下载了 `.tgz`，在文件所在目录运行以下命令。把示例中的文件名换成实际下载的文件名。
-
-```sh
-dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.2.tgz
-```
-
-任选一种方式安装后，重启 DSH，打开工作区中的对话，点击右侧栏的 **Excalidraw**。对话内的图纸预览是只读的，编辑请到右侧栏。找不到入口时，检查当前配置的 **设置 → 插件 → Excalidraw 设计图** 是否已启用。
+安装完成后，重启 DSH，打开工作区中的对话，点击右侧栏的 **Excalidraw**。对话内的图纸预览是只读的，编辑请到右侧栏。找不到入口时，检查当前配置的 **设置 → 插件 → Excalidraw 设计图** 是否已启用。
 
 **预览大图时**，双击元素可放大查看，双击空白处可回到全图。点击右下角的缩放百分比可回到 100%。
 

@@ -6,21 +6,35 @@ Draw in Excalidraw in the **DSH right sidebar**, preview diagrams in a conversat
 
 ## Installation
 
-You need Node.js 22.19 or later and DSH `>=0.2.1-rc.1 <0.4.0`. The package name is `dsh-excalidraw-plus`.
+You need Node.js 22.19 or later and DSH `>=0.2.1-rc.1 <0.4.0`. For the web profile, replace `desktop` with `web` in the commands below.
 
-**Install from GitHub** to get the features described here on `main`. Run this command for the desktop profile. For the web profile, replace `desktop` with `web`.
+**Upgrading from v1.1.2 or earlier?** Wait for saves to finish, note any custom settings such as the scene directory, and close DSH. If your profile has `dsh-excalidraw-plus` installed, remove it first. Both packages use the same plugin ID. Keep only one enabled. Scenes and history stay in your workspace under `.dsh/excalidraw/` by default. Check any custom directory after installation.
+
+```sh
+dsh plugin --profile desktop remove dsh-excalidraw-plus
+```
+
+Choose one installation method. This project uses `@chengqianhuang/dsh-excalidraw`. Upstream maintains the old name on npm.
+
+**Install a local package** from the download directory. Substitute the actual filename if needed.
+
+```sh
+dsh plugin --profile desktop add ./chengqianhuang-dsh-excalidraw-1.2.0.tgz
+```
+
+**Install from npm** once the [npm registry](https://registry.npmjs.org/@chengqianhuang%2Fdsh-excalidraw) lists the version.
+
+```sh
+dsh plugin --profile desktop add "@chengqianhuang/dsh-excalidraw@1.2.0"
+```
+
+**Install the development build from GitHub** to track `main`.
 
 ```sh
 dsh plugin --profile desktop add "github:ChengqianHuang/dsh-excalidraw#main"
 ```
 
-**Install a local package** if you already have a build or downloaded a `.tgz` from [Releases](https://github.com/ChengqianHuang/dsh-excalidraw/releases). Run this command in the download directory, substituting the actual filename.
-
-```sh
-dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.2.tgz
-```
-
-After either installation, restart DSH, open a conversation in a workspace, and select **Excalidraw** in the right sidebar. The conversation preview is read-only. Use the sidebar to edit. If the tab is missing, check that **Settings → Plugins → Excalidraw Scenes** is enabled in the active profile.
+After installation, restart DSH, open a conversation in a workspace, and select **Excalidraw** in the right sidebar. The conversation preview is read-only. Use the sidebar to edit. If the tab is missing, check that **Settings → Plugins → Excalidraw Scenes** is enabled in the active profile.
 
 **To inspect a large diagram**, double-click an element in the preview to zoom in. Double-click empty space to fit the diagram or click the zoom percentage in the lower right to return to 100%.
 

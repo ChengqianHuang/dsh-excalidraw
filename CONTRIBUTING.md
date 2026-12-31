@@ -47,22 +47,7 @@ See [the architecture guide](docs/ARCHITECTURE.md) for the DSH integration bound
 
 ## Releasing
 
-Releases are one command:
-
-```sh
-node scripts/release.mjs patch     # or minor / major / x.y.z
-```
-
-The script builds, bumps `package.json` + `package-lock.json`, commits, publishes
-`dsh-excalidraw-plus`, waits for the registry tarball, tags, pushes and opens the
-GitHub release. Add `--dry-run` to print the plan, `--tests` to run the suite, or
-`--otp=<code>` for authenticator-app accounts.
-
-Publishing needs npm auth. This account uses a security key, so the CLI cannot
-answer the 2FA prompt headlessly — keep a granular access token with **bypass 2FA**
-in `~/.npmrc` (never in the repository). The plugin is already listed in
-awesome-dsh-plugin, so version bumps need no catalog PR; the market index rebuilds
-from npm automatically.
+Publish only `@chengqianhuang/dsh-excalidraw`. Follow the [publishing guide](docs/PUBLISHING.md) for the first upload, profile migration and later releases. Run npm authentication in your own terminal. Keep credentials and verification codes out of commits, issues and chat. The community catalog reviews each repository separately.
 
 ## Reporting bugs
 
@@ -115,20 +100,7 @@ npm test           # 字体检查 + node --test
 
 ## 发布
 
-发布只要一条命令：
-
-```sh
-node scripts/release.mjs patch     # 也可以 minor / major / x.y.z
-```
-
-脚本会依次构建、改 `package.json` + `package-lock.json`、提交、发布
-`dsh-excalidraw-plus`、等待 registry 上的 tarball、打 tag、推送并创建 GitHub
-release。加 `--dry-run` 只打印计划，加 `--tests` 跑测试，验证器 App 用户加
-`--otp=<验证码>`。
-
-发布需要 npm 认证。这个账号用的是安全密钥，命令行无法在无交互环境里完成 2FA 提示——
-把带 **bypass 2FA** 的 granular token 放在 `~/.npmrc`（不要放进仓库）。插件已经
-收录在 awesome-dsh-plugin，日常发版不需要再提列表 PR；市场索引会从 npm 自动重建。
+仅发布 `@chengqianhuang/dsh-excalidraw`。首次上传、旧版迁移和后续发布流程见[发布指南](docs/PUBLISHING.md)。请在自己的终端中完成 npm 验证，凭据和验证码请勿写入提交、议题或聊天。社区目录按仓库单独审核。
 
 ## 报 Bug
 

@@ -3,7 +3,7 @@
 # Installed with:
 #   dsh plugin --profile <name> add <path-to-this-directory>
 #
-# The Loader row MUST name the npm package (`dsh-excalidraw-plus`), not the
+# The Loader row MUST name the npm package (`@chengqianhuang/dsh-excalidraw`), not the
 # repository. DSH resolves this specifier from the profile and, for the client
 # half, requires the manifest it lands on to carry exactly this name
 # (`client-modules` locatePkgJson/nearestPackage); a row name that differs from
@@ -16,7 +16,7 @@
 # Client half: registers the "Design" sidebar tab that renders those scenes.
 - insert:
     - id: excalidraw
-      name: 'dsh-excalidraw-plus'
+      name: '@chengqianhuang/dsh-excalidraw'
       config:
         mcpUrl: https://api.excalidraw.com/api/v1/mcp
         scenesDir: .dsh/excalidraw
