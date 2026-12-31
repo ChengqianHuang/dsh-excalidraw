@@ -1,3 +1,4 @@
+import { fontStackOf } from '../renderer/primitives.mjs'
 import {
   resolveLanguage,
   dictFor,
@@ -12,6 +13,17 @@ import {
 } from './preferences.mjs'
 import { createToolbar } from './toolbar.mjs'
 import { createUseEditorScene } from './use-editor-scene.mjs'
+
+// Only the explicit menu action measures live browser fonts. Loading a
+// workspace file must never schedule an edit in the background.
+function labelMeasure() {
+  const context = globalThis.document?.createElement('canvas').getContext?.('2d')
+  if (!context) return undefined
+  return (line, size, family) => {
+    context.font = size + 'px ' + fontStackOf(family)
+    return context.measureText(line).width
+  }
+}
 
 /** App state keys worth restoring; everything else is rebuilt by the editor. */
 const APP_STATE_KEYS = [
@@ -140,23 +152,40 @@ export function createSessionEditor(React, options, transport) {
     const localeSnapshot = typeof props.useLocale === 'function' ? props.useLocale((value) => value) : undefined
     const [language, setLanguage] = useState(readLanguageChoice)
     const [background, setBackground] = useState(readBackgroundChoice)
-    // Whether the plugin injects its system-prompt section. The host owns the
-    // value (and persists it); this is a mirror refreshed on mount. Off until
-    // the host says otherwise, so a failed read never opts a user in silently.
     const [readable, setReadable] = useState(false)
+    const [promptPending, setPromptPending] = useState(true)
+    const [promptError, setPromptError] = useState(false)
     useEffect(() => {
+      if (!sessionId) return
       let live = true
-      getJson('/prompt')
+      getJson('/prompt', { session: sessionId })
         .then((value) => {
-          if (live === true && typeof value?.enabled === 'boolean') setReadable(value.enabled)
+          if (live) setReadable(value?.enabled === true)
         })
         .catch(() => {
-          /* an older host has no switch: keep the default */
+          if (live) setPromptError(true)
+        })
+        .finally(() => {
+          if (live) setPromptPending(false)
         })
       return () => {
         live = false
       }
-    }, [])
+    }, [sessionId])
+    async function toggleReadable() {
+      if (!sessionId || promptPending) return
+      setPromptPending(true)
+      setPromptError(false)
+      try {
+        const result = await transport.postJson('/prompt', { session: sessionId, enabled: !readable })
+        if (result?.enabled !== !readable) throw new Error('Prompt setting was not applied')
+        setReadable(result.enabled)
+      } catch {
+        setPromptError(true)
+      } finally {
+        setPromptPending(false)
+      }
+    }
     const dshLocale =
       pickLocaleId(localeSnapshot) ?? (typeof document !== 'undefined' ? document.documentElement?.lang : undefined)
     const editorLanguage = resolveLanguage(language, dshLocale)
@@ -188,7 +217,7 @@ export function createSessionEditor(React, options, transport) {
 
     const scene = useEditorScene({ initialSlug, sessionId, library, t })
     const { apiRef, body, problem, conflict, busy, onChange, onReload } = scene
-    const bar = useToolbar(scene, { sessionId, t, language, setLanguage, readable, setReadable })
+    const bar = useToolbar(scene, { sessionId, t, language, setLanguage, readable, toggleReadable, promptPending })
     const backgroundOptions = BACKGROUND_PRESETS.filter((preset) => typeof preset.color === 'string')
 
     // The colour is applied to the live canvas and remembered per device; the
@@ -248,6 +277,11 @@ export function createSessionEditor(React, options, transport) {
               h(library.MainMenu.DefaultItems.Export),
               h(library.MainMenu.DefaultItems.SaveAsImage),
               h(library.MainMenu.DefaultItems.SearchMenu),
+              h(
+                library.MainMenu.Item,
+                { disabled: busy || conflict, onSelect: () => scene.tidyDiagram(labelMeasure()) },
+                t('tidy'),
+              ),
               h(library.MainMenu.DefaultItems.Help),
               h(library.MainMenu.DefaultItems.ClearCanvas),
               h(library.MainMenu.Separator),
@@ -345,6 +379,7 @@ export function createSessionEditor(React, options, transport) {
         'data-app-theme': dark ? 'dark' : 'light',
       },
       bar,
+      promptError ? h('div', { className: 'dsh-exc-problem', role: 'alert' }, t('readable.failed')) : null,
       problem === '' ? null : h('div', { className: 'dsh-exc-problem', role: 'alert' }, problem),
       banner,
       canvas,

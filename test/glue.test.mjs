@@ -138,7 +138,9 @@ async function mount(t, options = {}) {
     sessions: {
       // The real DSH shape: `get(id)` returns a Session whose `header` carries
       // the id and cwd, and `list()` is a function returning `Session[]` (P2-2).
-      get: (id) => (id === 'session-1' ? { header: { id: 'session-1', cwd }, id: 'session-1', snapshotEvents: () => [], seq: 1 } : undefined),
+      get: (id) => id === 'session-1' || (id && options.extraSession === id)
+        ? { header: { id, cwd }, id, snapshotEvents: () => [], seq: 1 }
+        : undefined,
       list: options.listSessions === false
         ? undefined
         : () => [{ header: { id: 'session-1', cwd }, id: 'session-1', displayTitle: 'Test' }],
@@ -232,7 +234,7 @@ test('apply registers fourteen exact routes, the two asset prefixes and five too
   // The refresh tool's parameters are exactly the CONTRACT 搂4 input.
   assert.deepEqual(Object.keys(toolOf(state, 'excalidraw_refresh').parameters).sort(), ['name', 'sceneId', 'slug'])
   assert.deepEqual(Object.keys(toolOf(state, 'excalidraw_open').parameters), ['slug'])
-  assert.deepEqual(Object.keys(toolOf(state, 'excalidraw_import').parameters).sort(), ['name', 'path', 'scene', 'slug'])
+  assert.deepEqual(Object.keys(toolOf(state, 'excalidraw_import').parameters).sort(), ['name', 'optimize', 'path', 'scene', 'slug'])
   assert.deepEqual(Object.keys(toolOf(state, 'excalidraw_export').parameters).sort(), ['format', 'slug'])
 })
 
@@ -291,41 +293,45 @@ test('health reports a configured token without ever echoing it', async (t) => {
   assert.deepEqual(Object.keys(body.mcp).sort(), ['configured', 'url'])
 })
 
-test('the prompt section is switchable over /prompt', async (t) => {
-  const { state } = await mount(t)
-  // Off by default: the plugin injects nothing until the user opts in.
-  assert.equal(state.promptSections.length, 0)
-  const initial = await call(state, ROUTE_PATHS.prompt)
-  assert.equal(initial.statusCode, 200)
-  assert.deepEqual(json(initial), { enabled: false })
-
-  const on = await call(state, ROUTE_PATHS.prompt, { method: 'POST', body: { enabled: true } })
-  assert.equal(on.statusCode, 200)
-  assert.deepEqual(json(on), { enabled: true })
-  assert.equal(state.promptSections.length, 1, 'switching on registers the section')
-  assert.equal(state.promptSections[0].name, 'dsh-excalidraw:canvas')
-
-  const off = await call(state, ROUTE_PATHS.prompt, { method: 'POST', body: { enabled: false } })
-  assert.deepEqual(json(off), { enabled: false })
-  assert.equal(state.promptSections.length, 0, 'switching off unregisters it again')
-
-  const bad = await call(state, ROUTE_PATHS.prompt, { method: 'POST', body: { enabled: 'yes' } })
-  assert.equal(bad.statusCode, 400)
-  assert.equal(json(bad).error, 'bad-request')
-  const wrong = await call(state, ROUTE_PATHS.prompt, { method: 'DELETE' })
-  assert.equal(wrong.statusCode, 405)
-})
-
-test('promptSection: true mounts with the hint', async (t) => {
-  const { state } = await mount(t, { config: { promptSection: true } })
+test('same workspace, independent prompt switches, including old global opt-in', async (t) => {
+  const { state } = await mount(t, { config: { promptSection: true }, extraSession: 'session-2' })
+  const path = ROUTE_PATHS.prompt
+  const set = (session, enabled) => call(state, path, { method: 'POST', body: { session, enabled } })
+  const get = async (id) => json(await call(state, path, { url: path + '?sessionId=' + id })).enabled
   assert.equal(state.promptSections.length, 1)
-  assert.deepEqual(json(await call(state, ROUTE_PATHS.prompt)), { enabled: true })
+  const section = state.promptSections[0]
+  assert.equal(section.name, 'dsh-excalidraw:canvas')
+  const text = (id) => section.text({ session: { id } })
+  const a = 'session-1'
+  const b = 'session-2'
+  assert.equal(await get(a), false)
+  assert.equal(text(b), '')
+  assert.equal((await set(a, true)).statusCode, 200)
+  assert.equal(await get(a), true)
+  assert.equal(await get(b), false)
+  assert.match(text(a), /excalidraw_current/)
+  assert.equal(section.text({ session: { header: { id: a } } }), text(a))
+  assert.equal(text(b), '')
+  assert.equal(section.text({}), '')
+  assert.equal(section.text(), '')
+  await set(b, true)
+  await set(a, false)
+  assert.equal(text(a), '')
+  assert.match(text(b), /excalidraw_current/)
+  assert.equal((await set(undefined, true)).statusCode, 400)
+  assert.equal((await set('unknown', true)).statusCode, 400)
+  assert.equal((await set(a, 'yes')).statusCode, 400)
+  assert.equal((await call(state, path, { method: 'DELETE' })).statusCode, 405)
+  assert.equal(text(a), '')
+  assert.equal(await get(b), true)
+  await set(b, false)
+  assert.equal(text(b), '')
 })
 
-test('promptSection: false mounts without the hint', async (t) => {
-  const { state } = await mount(t, { config: { promptSection: false } })
-  assert.equal(state.promptSections.length, 0)
-  assert.deepEqual(json(await call(state, ROUTE_PATHS.prompt)), { enabled: false })
+test('a host without systemPrompt never reports a successful opt-in', async (t) => {
+  const { state } = await mount(t, { systemPrompt: false })
+  const result = await call(state, ROUTE_PATHS.prompt, { method: 'POST', body: { session: 'session-1', enabled: true } })
+  assert.equal(result.statusCode, 400)
 })
 
 test('the browser gate refuses untrusted requests', async (t) => {
@@ -1321,4 +1327,38 @@ test('history and restore use workspace storage and require the current scene ve
   assert.equal(restored.version, first.version)
   assert.deepEqual(restored.scene, DOCUMENT)
   assert.equal((await call(state, ROUTE_PATHS.restore)).statusCode, 405)
+})
+
+test('DSH import repairs inline geometry, preserves file imports and respects optimize overrides', async (t) => {
+  const { state, cwd } = await mount(t)
+  const tool = toolOf(state, 'excalidraw_import')
+  const scene = {
+    elements: [
+      { id: 'a', type: 'rectangle', x: 0, y: 0, width: 130, height: 32 },
+      { id: 't', type: 'text', text: '订单服务\n校验库存\n写入订单', fontSize: 20, containerId: 'a' },
+      { id: 'b', type: 'rectangle', x: 400, y: 0, width: 100, height: 60 },
+      { id: 'ab', type: 'arrow', startBinding: { elementId: 'a' }, endBinding: { elementId: 'b' } },
+    ],
+    files: { image: { dataURL: 'data:abc' } },
+    appState: { viewBackgroundColor: '#abcabc' },
+  }
+  const path = 'input.excalidraw'
+  await writeFile(join(cwd, path), JSON.stringify(scene))
+  const read = async (slug, args) => {
+    const result = await tool.execute({ slug, ...args }, { agent: { session: { id: 'session-1' } } })
+    assert.equal(result.ok, true, JSON.stringify(result))
+    return json(await call(state, ROUTE_PATHS.scene, { url: ROUTE_PATHS.scene + '?slug=' + slug }))
+  }
+  const fixed = await read('inline', { scene })
+  const [a, text, b, arrow] = fixed.elements
+  assert.ok(a.height >= text.height + 10)
+  assert.equal(arrow.x, a.x + a.width + arrow.startBinding.gap)
+  assert.equal(arrow.y, a.y + a.height / 2)
+  assert.equal(arrow.x + arrow.points[1][0], b.x - arrow.endBinding.gap)
+  assert.deepEqual(fixed.files, scene.files)
+  assert.deepEqual(fixed.appState, scene.appState)
+  assert.deepEqual(await read('verbatim', { scene, optimize: false }), scene)
+  assert.deepEqual(await read('file', { path }), scene)
+  assert.deepEqual(await read('fit', { path, optimize: true }), fixed)
+  assert.equal((await tool.execute({ scene, optimize: 'false' }, {})).error, 'bad-request')
 })

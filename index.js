@@ -49,7 +49,7 @@ export function apply(ctx, config) {
   const tools = createTools({ ...shared, mcpFactory: createMcpClient })
   const routes = createRoutes({
     ...shared,
-    ...registerPrompt(ctx, resolved),
+    ...registerPrompt(ctx),
     connection: ctx.connection,
     refresh: tools.refresh,
     listExtraFonts,

@@ -14,7 +14,7 @@ implements §5–§6. Change this file only with both halves in agreement.
 | `autoOpen` | boolean | `true` | host asks the sidebar to open/focus the tab after a refresh |
 | `extraFontsDir` | string | `''` | directory of user-supplied fonts (`fonts.json` + the files); served under `/excalidraw/fonts-extra/` and registered by the client. This is the legal way to bring Excalifont or any other face |
 | `maxSceneBytes` | number | `4194304` | refuse to serve/write scenes larger than this |
-| `promptSection` | boolean | `false` | inject the `dsh-excalidraw:canvas` system-prompt section; **off by default**, the editor's "DSH readable" switch flips it live and writes this key back through the profile |
+| `promptSection` | boolean | `false` | deprecated, accepted for old profiles only. Each session starts with the canvas hint disabled |
 
 Config must be a `Config` schema on the plugin (`export const Config`) so a bad
 row fails loudly at activation instead of at first refresh.
@@ -74,7 +74,7 @@ the `/excalidraw/fonts/`, `/excalidraw/fonts-extra/` and `/excalidraw/editor-ass
 prefixes). All responses are JSON with `cache-control: no-store`; all handlers are
 `try/catch`-ed and return a JSON error body (never an HTML stack trace).
 
-`session` is optional everywhere. When a request carries no session, the host must
+`session` is optional except on `/prompt`. When a request carries no session, the host must
 resolve the most recent session's cwd, or refuse with 400 `{"error":"no-session"}`
 if it cannot. Never default to `process.cwd()`.
 
@@ -92,12 +92,16 @@ if it cannot. Never default to `process.cwd()`.
 | `POST /excalidraw/api/active` | `{ session?, slug, name? }` | the editor's report of the scene it is showing: `{ ok: true, active: { slug, name, at } }`. Held in host memory per session (`GET /excalidraw/api/active?session=…` reads it back); a restart loses it and the next mounted tab re-reports |
 | `POST /excalidraw/api/diagnostic` | `{ session?, stage, detail }` | one appended line in `<scenesDir>/client-diagnostic.log` (OS temp when no session resolves); `{ ok: true, file }`. The browser half's only channel to the host log |
 | `POST /excalidraw/api/refresh` | `{ session?, sceneId?, slug?, name? }` | same as the tool result (§4); failures are `{ ok: false, error, message }` with the status from the table below |
-| `GET /excalidraw/api/prompt` | — | `{ enabled }`: whether the `dsh-excalidraw:canvas` system-prompt section is injected |
-| `POST /excalidraw/api/prompt` | `{ enabled: boolean }` | switch that section live and persist it in the row's config (best effort; a failed write is logged, the runtime value still applies); answers `{ enabled }` |
+| `GET /excalidraw/api/prompt` | `session` or `sessionId` | `{ enabled }`: whether the `dsh-excalidraw:canvas` system-prompt section is injected |
+| `POST /excalidraw/api/prompt` | `{ session, enabled: boolean }` | `{ enabled }` for this session only. Never writes to the global profile. |
 
 ### Workspace history
 
 A plugin overwrite with different bytes or a deletion captures the old document under the workspace lock before changing it. A failed backup blocks the mutation. The write path also handles restore, so restoring can itself be undone. IDs are opaque and bound to the slug. Direct edits by other software are outside this history. History stays local, including after deletion. Successful captures prune the workspace to 30 versions and 64 MiB, keeping at least the newest. Cleanup failures are logged and retried on the next capture.
+
+### Session canvas hint
+
+The switch is held in host memory by explicit DSH session ID. Missing and unknown sessions fail closed. A single registered function returns empty text unless the assembly carries an enabled session. DSH compares that text with the session's previous system section on its next step, including when removing an earlier instruction. Reloading the plugin or host clears the set. No canvas contents are placed in the section. Tool registrations and workspace storage remain shared.
 
 ### Scene version checks
 
@@ -126,7 +130,15 @@ Both spellings of the session parameter are accepted everywhere — `session`
 (this table) and `sessionId` (the client half's spelling) — in the query string
 and in the refresh body, `sessionId` first.
 
-## 4. Tool (host half)
+## 4. Tools (host half)
+
+### `excalidraw_import`
+
+Supply exactly one of `scene` (inline document) and `path` (workspace file). Optional `name` and `slug` retain their previous semantics. The optional boolean `optimize` defaults to true for inline documents and false for files. Pass false for verbatim geometry. No additional tool or service is required.
+
+The same pure geometry pass powers the editor menu. It fits explicitly bound labels before adjusting arrows. Offline sizing uses bundled Latin advance widths and a full em for CJK characters. The editor can measure the final lines with its live fonts. Unrotated rectangles, ellipses and diamonds are supported. Each bound arrow end uses an explicit target ID. Ordinary bends stay in world coordinates. Elbows use native fixed points. Fixed segments, rotated and locked arrows are skipped. No global node layout or obstacle routing is attempted. The result passes through the existing size guard, history and version checks.
+
+
 
 ```jsonc
 // name: excalidraw_refresh
@@ -164,7 +176,7 @@ Returns `{ ok: true, slug, name, file, active, revision, elements, kinds, summar
 `POST /excalidraw/api/active`; otherwise the newest stored scene is used and
 `active` is `false`, so the model can say it is looking at a fallback.
 `summary` lists up to 80 live elements as `{ type, text?, x, y, width, height }`
-and `kinds` counts them per Excalidraw type. A prompt section
+and `kinds` counts them per Excalidraw type. When enabled for this session, a prompt section
 (`dsh-excalidraw:canvas`, order 90) tells the model to call this tool before
 answering questions about "my canvas" instead of guessing from file timestamps.
 
@@ -382,6 +394,9 @@ export function sceneBounds(elements) -> { minX, minY, maxX, maxY } | null
   the tab draw the same images.
 
 ## 8. Testing
+
+- `test/geometry-repair.test.mjs` checks binding repair, endpoint geometry, label fitting and repeated application.
+- `node scripts/smoke-prompt.mjs <DSH installation root>` exercises the real DSH prompt assembler using two in-memory sessions. The optional root is the directory containing `node_modules/@deepseek-ai`. Tested on DSH Web 0.3.0-rc.5.
 
 - `test/editor-scene.test.mjs` exercises session transitions, in-flight saves and conflict handling with controlled promises.
 - `test/history.test.mjs` covers persistence, retention, path safety and recovery.

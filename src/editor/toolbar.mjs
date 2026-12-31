@@ -1,7 +1,7 @@
 import { createHistoryPanel } from './history.mjs'
 import { EDITOR_LANGUAGES, writeLanguageChoice } from './preferences.mjs'
 
-export function createToolbar(React, { getJson, postJson }) {
+export function createToolbar(React, { getJson }) {
   const HistoryPanel = createHistoryPanel(React, getJson)
   const h = React.createElement
   const { useState } = React
@@ -67,7 +67,7 @@ export function createToolbar(React, { getJson, postJson }) {
     )
   }
 
-  return function useToolbar(scene, { sessionId, t, language, setLanguage, readable, setReadable }) {
+  return function useToolbar(scene, { sessionId, t, language, setLanguage, readable, toggleReadable, promptPending }) {
     const { body, slug, scenes, status, busy, switchTo, createScene: create, removeScene: remove } = scene
     const [creating, setCreating] = useState(false)
     const [confirmingDelete, setConfirmingDelete] = useState(false)
@@ -123,14 +123,6 @@ export function createToolbar(React, { getJson, postJson }) {
         ),
         h('span', { className: 'dsh-exc-chevron', 'aria-hidden': 'true' }, chevronIcon()),
       )
-
-    // Flip the host's prompt section. The host applies it immediately and
-    // persists it in the background; a failed write reverts the switch.
-    const toggleReadable = () => {
-      const next = readable !== true
-      setReadable(next)
-      postJson('/prompt', { enabled: next }).catch(() => setReadable(!next))
-    }
 
     return confirmingDelete
       ? h(
@@ -239,6 +231,7 @@ export function createToolbar(React, { getJson, postJson }) {
             h('input', {
               type: 'checkbox',
               className: 'dsh-exc-switch-input',
+              disabled: promptPending,
               checked: readable,
               onChange: toggleReadable,
               role: 'switch',

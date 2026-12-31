@@ -154,6 +154,8 @@ export const DICT = {
     cancel: 'Cancel',
     delete: 'Delete',
     'delete.ask': 'Delete this scene? A local history copy will remain.',
+    tidy: 'Fit labels and align bound arrows',
+    'tidy.failed': 'Unable to adjust diagram',
     history: 'History',
     'history.empty': 'No earlier versions',
     'history.changes': 'Elements added / changed / removed. Restore replaces the whole scene.',
@@ -184,8 +186,8 @@ export const DICT = {
     'bg.slate': 'Slate',
     'bg.navy': 'Navy',
     'readable.label': 'DSH readable',
-    'readable.hint':
-      'Tell the agent about this canvas in its system prompt. Off: the plugin injects no prompt section at all.',
+    'readable.hint': 'Add a canvas hint for this conversation only. Tools remain available when off.',
+    'readable.failed': 'Could not sync the canvas hint for this conversation.',
   },
   zh: {
     'tab.title': 'Excalidraw',
@@ -199,6 +201,8 @@ export const DICT = {
     cancel: '取消',
     delete: '删除',
     'delete.ask': '删除场景？本地历史仍会保留。',
+    tidy: '整理文字框与箭头',
+    'tidy.failed': '整理图纸失败',
     history: '历史',
     'history.empty': '暂无历史版本',
     'history.changes': '新增 / 变更 / 删除的元素数。恢复会替换整张画布。',
@@ -229,7 +233,8 @@ export const DICT = {
     'bg.slate': '石板',
     'bg.navy': '深海',
     'readable.label': 'DSH可读',
-    'readable.hint': '让智能体的系统提示词知道这块画布的存在。关闭后插件不再注入任何提示词段落。',
+    'readable.hint': '仅为当前对话添加画布提示。关闭后绘图工具仍可调用。',
+    'readable.failed': '当前对话的画布提示开关同步失败。',
   },
 }
 /** Best-effort light/dark detection from the theme snapshot, then the document. */

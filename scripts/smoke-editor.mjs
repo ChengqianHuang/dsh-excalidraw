@@ -15,10 +15,11 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const slug = 'architecture'
 const doc = (id) => ({ elements: [{ id }] })
 const writes = []
+const enabled = new Set()
 const transport = {
   sendReport() {},
   async getJson(path, params, headers) {
-    if (path === '/prompt') return { enabled: false }
+    if (path === '/prompt') return { enabled: enabled.has(params.session) }
     if (path === '/scenes') return { revision: 1, items: [{ slug }] }
     if (path === '/scene') {
       headers(new Response(null, { headers: { 'x-scene-version': 'v1' } }))
@@ -30,6 +31,11 @@ const transport = {
   },
   async postJson(path, body) {
     if (path === '/active') return {}
+    if (path === '/prompt') {
+      if (body.enabled) enabled.add(body.session)
+      else enabled.delete(body.session)
+      return { enabled: enabled.has(body.session) }
+    }
     writes.push({ path, ...body })
     return { ok: true, slug, revision: 2, version: 'v2', scene: doc('old') }
   },
@@ -53,6 +59,10 @@ async function click(label) {
 try {
   await show('first')
   assert.equal(document.querySelector('output')?.textContent, 'first')
+  const toggle = () => document.querySelector('[role="switch"]')
+  await act(async () => toggle().click())
+  assert.equal(toggle().checked, true)
+  assert.deepEqual([...enabled], ['first'])
   await click('History')
   assert.match(document.body.textContent, /\+1\s+~0\s+−1/)
   await click('Restore version')
@@ -60,6 +70,9 @@ try {
   assert.deepEqual(writes, [{ path: '/restore', session: 'first', slug, id: 'one', baseVersion: 'v1' }])
   await show('second')
   assert.equal(document.querySelector('output')?.textContent, 'second')
+  assert.equal(toggle().checked, false)
+  await show('first')
+  assert.equal(toggle().checked, true)
   console.log('DSH editor smoke passed (React StrictMode, history and session switch)')
 } finally {
   await act(async () => root.unmount())

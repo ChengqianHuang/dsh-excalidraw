@@ -28,6 +28,7 @@ export function createUseEditorScene(React, transport) {
       apiRef: controller.apiRef,
       onChange: (elements) => controller.onChange(elements, view.slug),
       switchTo: controller.switchTo,
+      tidyDiagram: controller.tidyDiagram,
       createScene: controller.createScene,
       removeScene: controller.removeScene,
       restoreScene: controller.restoreScene,

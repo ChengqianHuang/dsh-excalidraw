@@ -1,3 +1,4 @@
+import { repairDiagram } from '../core/diagram.mjs'
 import { slugify, DEFAULT_SLUG, newSceneDocument, editorDocument } from '../core/scene.mjs'
 import { startPolling } from '../shared/polling.mjs'
 
@@ -266,6 +267,25 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
     }
   }
 
+  // This is one native undoable edit. Reuse the ordinary onChange/save path
+  // so the same conflict checks apply even if another save is in flight.
+  function tidyDiagram(measure) {
+    const api = apiRef.current
+    if (!api || !state.ready || state.disposed || view.busy || view.conflict) return false
+    try {
+      const current = api.getSceneElementsIncludingDeleted?.() ?? api.getSceneElements()
+      const repaired = repairDiagram(current, measure)
+      if (!repaired.some((el, i) => el !== current[i])) return false
+      const elements = repaired.map((el, i) => (el === current[i] ? el : library.newElementWith(current[i], el)))
+      api.updateScene({ elements, captureUpdate: 'IMMEDIATELY' })
+      onChange(elements)
+      return true
+    } catch (error) {
+      fail('tidy.failed', error)
+      return false
+    }
+  }
+
   function switchTo(next) {
     if (next === state.slug) return
     return transition(() => loadScene(next))
@@ -384,6 +404,7 @@ export function createSceneController({ initialSlug, sessionId, library, t, tran
     flush,
     onChange,
     switchTo,
+    tidyDiagram,
     createScene,
     removeScene,
     restoreScene,

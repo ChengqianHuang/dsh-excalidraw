@@ -27,6 +27,7 @@ async function editor(t, { load, write, revision = 1 } = {}) {
     },
   }
   const library = {
+    newElementWith: (element, next) => ({ ...next, version: element.version + 1 }),
     getSceneVersion: (elements) => elements[0]?.version ?? 0,
     hashElementsVersion: (elements) => elements[0]?.versionNonce ?? 0,
     serializeAsJSON: (elements) => JSON.stringify({ elements }),
@@ -313,4 +314,31 @@ test('restore conflict never discards the present scene, deleted targets are cre
   assert.equal(await e.state().restoreScene({ slug: 'a', id: 'two' }), false)
   assert.equal(e.state().conflict, true)
   assert.equal(e.state().body, before)
+})
+
+test('tidy is one native edit, participates in autosave and respects a version conflict', async (t) => {
+  const e = await editor(t, {
+    load: () => ({ elements: [
+      { id: 'a', type: 'rectangle', x: 0, y: 0, width: 60, height: 20, version: 1 },
+      { id: 't', type: 'text', text: 'A\nB', containerId: 'a', version: 1 },
+    ] }),
+    write: () => { throw error('conflict') },
+  })
+  const api = e.state().apiRef.current
+  const update = api.updateScene
+  const edits = []
+  api.updateScene = (change) => { edits.push(change); update(change) }
+  assert.equal(e.state().tidyDiagram(() => 100), true)
+  assert.equal(edits.length, 1)
+  assert.equal(edits[0].captureUpdate, 'IMMEDIATELY')
+  assert.ok(e.elements()[0].height > 50)
+  assert.equal(e.elements()[0].version, 2)
+  assert.equal(e.state().tidyDiagram(() => 100), false)
+  await e.tick(700)
+  assert.equal(e.writes.length, 1)
+  assert.equal(e.writes[0].baseVersion, 'a'.repeat(40))
+  assert.deepEqual(e.writes[0].scene.elements, e.elements())
+  assert.equal(e.state().conflict, true)
+  assert.equal(e.state().tidyDiagram(() => 120), false)
+  assert.equal(edits.length, 1)
 })
