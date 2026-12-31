@@ -7,6 +7,8 @@
  * browser against a scratch profile (see docs/CLIENT-NOTES.md).
  */
 import { test } from 'node:test';
+import { createSceneCanvas } from '../src/viewer/canvas.mjs';
+import { renderScene } from '../src/renderer.mjs';
 import { createEditorApi } from '../src/editor/api.mjs';
 import { createUseEditorScene } from '../src/editor/use-editor-scene.mjs';
 import assert from 'node:assert/strict';
@@ -1150,6 +1152,31 @@ test('screen/scene transforms round-trip and the box centre is the origin (round
   assert.equal(box.top, -110);
   assert.deepEqual(t.marqueeRect({ x: 10, y: 10 }, { x: -5, y: 30 }), { minX: -5, minY: 10, maxX: 10, maxY: 30 });
 })
+
+test('preview sizes the SVG viewport at the requested zoom without scaling a composited layer', () => {
+  const react = makeReactStub();
+  const view = { scale: 2.5, x: 12.5, y: -4.25 };
+  const state = react.useState;
+  react.useState = initial => initial?.scale === 1 ? [view, () => {}] : state(initial);
+  const rendered = { width: 240, height: 100, svg: '<svg viewBox="0 0 240 100"/>' };
+  const canvas = createSceneCanvas(react)({ rendered, t: key => key });
+  const paper = canvas.children[0].children[0].props;
+  assert.equal(paper.dangerouslySetInnerHTML.__html, rendered.svg);
+  assert.equal(paper.style.width, 600);
+  assert.equal(paper.style.height, 250);
+  assert.equal(paper.style.marginLeft, -287.5);
+  assert.equal(paper.style.marginTop, -129.25);
+  assert.equal(paper.style.transform, undefined);
+});
+
+test('preview zoom and hit testing use the actual SVG centre for offset and negative coordinates', () => {
+  const { mod } = loadBundle();
+  const t = mod.factory(() => makeReactStub()).__test;
+  const rendered = renderScene([{ id: 'node', type: 'rectangle', x: -340, y: 500, width: 80, height: 40 }]);
+  const view = { scale: 2.5, x: 12, y: -8 };
+  assert.deepEqual(t.sceneToScreen(view, rendered, { x: -300, y: 520 }), { x: 12, y: -8 });
+  assert.deepEqual(t.screenToScene(view, rendered, { x: -88, y: 42 }), { x: -340, y: 540 });
+});
 
 test('fit scale honours the margin, the viewport and the clamps (round 20)', () => {
   const { mod } = loadBundle();

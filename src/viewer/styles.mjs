@@ -21,15 +21,16 @@ const CSS = `
 .dsh-xcal-canvas { position:relative; flex:1 1 auto; min-height:0; overflow:hidden; cursor:grab; touch-action:none; background:transparent; }
 .dsh-xcal-canvas.dragging { cursor:grabbing; }
 .dsh-xcal-canvas:focus-visible { outline:2px solid #6965db; outline-offset:-2px; }
-.dsh-xcal-sel { position:absolute; border:1.5px solid #6965db; border-radius:4px; pointer-events:none; }
-.dsh-xcal-marquee { position:absolute; border:1px solid #6965db; background:rgba(105,101,219,.10); border-radius:2px; pointer-events:none; }
+.dsh-xcal-sel, .dsh-xcal-marquee { position:absolute; left:50%; top:50%; box-sizing:border-box; pointer-events:none; }
+.dsh-xcal-sel { border:1.5px solid #6965db; border-radius:4px; }
+.dsh-xcal-marquee { border:1px solid #6965db; background:rgba(105,101,219,.10); border-radius:2px; }
 .dsh-xcal-hint { position:absolute; left:10px; bottom:10px; font-size:10px; opacity:.58; pointer-events:none; max-width:60%; }
 .dsh-xcal-zoom { position:absolute; right:10px; bottom:10px; display:flex; align-items:center; gap:2px; padding:2px; border:1px solid rgba(128,128,128,.28); border-radius:8px; background:rgba(127,127,127,.10); }
 .dsh-xcal-zbtn { appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-size:11px; line-height:1; min-width:24px; height:24px; padding:0 6px; border-radius:6px; cursor:pointer; }
 .dsh-xcal-zbtn:hover { background:rgba(128,128,128,.16); }
 .dsh-xcal-viewport { position:absolute; inset:0; pointer-events:none; }
-.dsh-xcal-viewport > div { position:absolute; left:50%; top:50%; transform-origin:center center; will-change:transform; }
-.dsh-xcal-viewport svg { display:block; max-width:none; }
+.dsh-xcal-viewport > div { position:absolute; left:50%; top:50%; }
+.dsh-xcal-viewport > div > svg { display:block; width:100%; height:100%; max-width:none; max-height:none; }
 .dsh-xcal-note { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; opacity:.7; font-size:12px; line-height:1.6; pointer-events:none; }
 .dsh-xcal-note-error { color:#c92a2a; opacity:.95; }
 .dsh-xcal-foot { display:flex; align-items:center; gap:8px; padding:6px 10px; border-top:1px solid rgba(128,128,128,.14); font-size:10px; opacity:.72; flex:0 0 auto; }

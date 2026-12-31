@@ -58,9 +58,12 @@ in the response decides which session's sidebar gets the tab.
 
 ## Rendering
 
-`renderScene(elements)` returns the whole SVG string; the tab only positions it
-(`translate/scale`), so zoom/pan never re-renders the scene. A `ResizeObserver`
-keeps the fit scale fresh; double-click refits.
+The read-only viewer sizes the inline SVG to the current zoom and pans it
+relative to the centre of the pane. The SVG viewBox scales the artwork directly.
+Avoid forcing a composited CSS transform layer here, since fractional pans can
+blur text and strokes. Hit testing uses the centre of the scene bounds, including
+negative coordinates. Double-click an element to frame it or empty space to fit
+the diagram. A `ResizeObserver` refits the scene while it remains in fit mode.
 
 The shipped fonts are registered with `@font-face` by `injectFontFaces(ctx)` (CONTRACT §6): Comic Shanns, Virgil and Lilita One are served by the host `/excalidraw/fonts/` route with a `?v=<sha8>` suffix so `immutable` caching cannot pin stale glyphs. Family 5 (Excalifont) is not shipped, so it falls through to the shipped Virgil. Exports (SVG and the PNG path) embed the fonts the scene draws with, plus a `<metadata>` notice, because a document's `@font-face` rules do not apply inside an `<img>`; both formats go through one `exportArtifacts()` helper so the PNG path cannot rasterise the bare SVG.
 with bundled fonts is the documented follow-up if fidelity matters.

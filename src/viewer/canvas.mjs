@@ -31,14 +31,13 @@ export function createSceneCanvas(React) {
   return function SceneCanvas({ rendered, scene, t, error, status = 'ready', onDoubleClick }) {
     const hostRef = useRef(null)
     const [view, setView] = useState({ scale: 1, x: 0, y: 0 })
-    const [, setHostSize] = useState({ w: 0, h: 0 })
     const [dragging, setDragging] = useState(false)
     const [selection, setSelection] = useState([])
     const [marquee, setMarquee] = useState(null)
     const dragRef = useRef(null)
     const pointersRef = useRef(new Map())
     const pinchRef = useRef(null)
-    const sizeRef = useRef({ w: 0, h: 0, fitScale: 1 })
+    const fitScaleRef = useRef(1)
     const viewRef = useRef(view)
     const fitRef = useRef(null)
     const renderedRef = useRef(rendered)
@@ -72,8 +71,7 @@ export function createSceneCanvas(React) {
       const box = host.getBoundingClientRect()
       if (box.width < 8 || box.height < 8) return
       const scale = fitScaleFor(renderedRef.current, box.width, box.height)
-      sizeRef.current = { w: box.width, h: box.height, fitScale: scale }
-      setHostSize({ w: box.width, h: box.height })
+      fitScaleRef.current = scale
       setView({ scale, x: 0, y: 0 })
     }, [])
 
@@ -94,11 +92,8 @@ export function createSceneCanvas(React) {
         if (pending !== null) clearTimeout(pending)
         pending = setTimeout(() => {
           pending = null
-          const box = host.getBoundingClientRect()
-          sizeRef.current = { w: box.width, h: box.height, fitScale: sizeRef.current.fitScale }
-          setHostSize({ w: box.width, h: box.height })
           const rest = viewRef.current
-          const fitted = rest.x === 0 && rest.y === 0 && Math.abs(rest.scale - sizeRef.current.fitScale) < 1e-6
+          const fitted = rest.x === 0 && rest.y === 0 && Math.abs(rest.scale - fitScaleRef.current) < 1e-6
           if (fitted) fitRef.current?.()
         }, 60)
       })
@@ -247,7 +242,8 @@ export function createSceneCanvas(React) {
         }
         if (drag.mode === 'marquee' && drag.moved) {
           const current = screenToScene(viewRef.current, renderedRef.current, pointOf(event))
-          const rect = marqueeRect(drag.startPoint, current)
+          const start = screenToScene(drag.startView, renderedRef.current, drag.startPoint)
+          const rect = marqueeRect(start, current)
           const picked = elementsInRect(geometriesRef.current, rect)
           setSelection((ids) => {
             const merged = new Set(event.shiftKey === true ? ids : [])
@@ -381,19 +377,8 @@ export function createSceneCanvas(React) {
         .map((geometry) => ({ id: geometry.id, box: geometryScreenBox(screenView, rendered, geometry) }))
     }, [geometries, rendered, selection, view])
 
-    const marqueeBox =
-      marquee === null
-        ? null
-        : (() => {
-            const a = sceneToScreen(view, rendered, marquee.a)
-            const b = sceneToScreen(view, rendered, marquee.b)
-            return {
-              left: Math.min(a.x, b.x),
-              top: Math.min(a.y, b.y),
-              width: Math.abs(a.x - b.x),
-              height: Math.abs(a.y - b.y),
-            }
-          })()
+    // Pointer positions and overlay offsets are relative to the host centre.
+    const marqueeBox = marquee && marqueeRect(marquee.a, marquee.b)
 
     if (rendered === null) {
       const note = () => {
@@ -416,6 +401,10 @@ export function createSceneCanvas(React) {
       )
     }
 
+    // Give the SVG its displayed size so its viewBox handles zoom. A CSS
+    // scale on a promoted layer can resample text even on fractional pans.
+    const width = rendered.width * view.scale
+    const height = rendered.height * view.scale
     const zoomLabel = `${Math.round(view.scale * 100)}%`
     return h(
       'div',
@@ -437,11 +426,10 @@ export function createSceneCanvas(React) {
         { className: 'dsh-xcal-viewport' },
         h('div', {
           style: {
-            width: rendered.width,
-            height: rendered.height,
-            marginLeft: -rendered.width / 2,
-            marginTop: -rendered.height / 2,
-            transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
+            width,
+            height,
+            marginLeft: view.x - width / 2,
+            marginTop: view.y - height / 2,
           },
           dangerouslySetInnerHTML: { __html: rendered.svg },
         }),
@@ -451,8 +439,8 @@ export function createSceneCanvas(React) {
           key: `sel-${entry.id}`,
           className: 'dsh-xcal-sel',
           style: {
-            left: entry.box.left,
-            top: entry.box.top,
+            marginLeft: entry.box.left,
+            marginTop: entry.box.top,
             width: entry.box.width,
             height: entry.box.height,
             transform: entry.box.rotate === 0 ? undefined : `rotate(${entry.box.rotate}rad)`,
@@ -463,7 +451,12 @@ export function createSceneCanvas(React) {
         ? null
         : h('div', {
             className: 'dsh-xcal-marquee',
-            style: { left: marqueeBox.left, top: marqueeBox.top, width: marqueeBox.width, height: marqueeBox.height },
+            style: {
+              marginLeft: marqueeBox.minX,
+              marginTop: marqueeBox.minY,
+              width: marqueeBox.maxX - marqueeBox.minX,
+              height: marqueeBox.maxY - marqueeBox.minY,
+            },
           }),
       h(
         'div',

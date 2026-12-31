@@ -43,19 +43,29 @@ export function panBy(view, dx, dy) {
   return { scale: view.scale, x: view.x + dx, y: view.y + dy }
 }
 
+// The renderer pads both sides equally. Scene coordinates can start anywhere,
+// including far outside the positive quadrant of the SVG.
+function sceneCentre({ bounds, width, height }) {
+  return bounds
+    ? { x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2 }
+    : { x: width / 2, y: height / 2 }
+}
+
 /** Host-relative screen point -> scene coordinates (the box is centred). */
 export function screenToScene(view, rendered, point) {
+  const centre = sceneCentre(rendered)
   return {
-    x: (point.x - view.x) / view.scale + rendered.width / 2,
-    y: (point.y - view.y) / view.scale + rendered.height / 2,
+    x: (point.x - view.x) / view.scale + centre.x,
+    y: (point.y - view.y) / view.scale + centre.y,
   }
 }
 
 /** Scene coordinates -> host-relative screen point. */
 export function sceneToScreen(view, rendered, point) {
+  const centre = sceneCentre(rendered)
   return {
-    x: (point.x - rendered.width / 2) * view.scale + view.x,
-    y: (point.y - rendered.height / 2) * view.scale + view.y,
+    x: (point.x - centre.x) * view.scale + view.x,
+    y: (point.y - centre.y) * view.scale + view.y,
   }
 }
 

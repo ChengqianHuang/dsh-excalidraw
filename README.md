@@ -22,6 +22,8 @@ dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.0.tgz
 
 任选一种方式安装后，重启 DSH，打开工作区中的对话，点击右侧栏的 **Excalidraw**。对话内的图纸预览是只读的，编辑请到右侧栏。找不到入口时，检查当前配置的 **设置 → 插件 → Excalidraw 设计图** 是否已启用。
 
+**预览大图时**，双击元素可放大查看，双击空白处可回到全图。点击右下角的缩放百分比可回到 100%。
+
 > 使用 [v1.0.0](https://github.com/ChengqianHuang/dsh-excalidraw/releases/tag/v1.0.0) 时，画布提示开关是全局的。按对话设置提示和整理文字框与箭头是该版本之后新增的功能。
 
 ## 试画一张订单图

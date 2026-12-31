@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE — edit the sources under src/ and run `npm run build`.
- * sources-signature: bdbe3e2bb63587c7
+ * sources-signature: 6b0947f7cd7d86ff
  * Registers the dsh-excalidraw client half into DSH's browser module table.
  */
 (function () {
@@ -780,15 +780,16 @@ var dshClient = (() => {
 .dsh-xcal-canvas { position:relative; flex:1 1 auto; min-height:0; overflow:hidden; cursor:grab; touch-action:none; background:transparent; }
 .dsh-xcal-canvas.dragging { cursor:grabbing; }
 .dsh-xcal-canvas:focus-visible { outline:2px solid #6965db; outline-offset:-2px; }
-.dsh-xcal-sel { position:absolute; border:1.5px solid #6965db; border-radius:4px; pointer-events:none; }
-.dsh-xcal-marquee { position:absolute; border:1px solid #6965db; background:rgba(105,101,219,.10); border-radius:2px; pointer-events:none; }
+.dsh-xcal-sel, .dsh-xcal-marquee { position:absolute; left:50%; top:50%; box-sizing:border-box; pointer-events:none; }
+.dsh-xcal-sel { border:1.5px solid #6965db; border-radius:4px; }
+.dsh-xcal-marquee { border:1px solid #6965db; background:rgba(105,101,219,.10); border-radius:2px; }
 .dsh-xcal-hint { position:absolute; left:10px; bottom:10px; font-size:10px; opacity:.58; pointer-events:none; max-width:60%; }
 .dsh-xcal-zoom { position:absolute; right:10px; bottom:10px; display:flex; align-items:center; gap:2px; padding:2px; border:1px solid rgba(128,128,128,.28); border-radius:8px; background:rgba(127,127,127,.10); }
 .dsh-xcal-zbtn { appearance:none; border:0; background:transparent; color:inherit; font:inherit; font-size:11px; line-height:1; min-width:24px; height:24px; padding:0 6px; border-radius:6px; cursor:pointer; }
 .dsh-xcal-zbtn:hover { background:rgba(128,128,128,.16); }
 .dsh-xcal-viewport { position:absolute; inset:0; pointer-events:none; }
-.dsh-xcal-viewport > div { position:absolute; left:50%; top:50%; transform-origin:center center; will-change:transform; }
-.dsh-xcal-viewport svg { display:block; max-width:none; }
+.dsh-xcal-viewport > div { position:absolute; left:50%; top:50%; }
+.dsh-xcal-viewport > div > svg { display:block; width:100%; height:100%; max-width:none; max-height:none; }
 .dsh-xcal-note { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; opacity:.7; font-size:12px; line-height:1.6; pointer-events:none; }
 .dsh-xcal-note-error { color:#c92a2a; opacity:.95; }
 .dsh-xcal-foot { display:flex; align-items:center; gap:8px; padding:6px 10px; border-top:1px solid rgba(128,128,128,.14); font-size:10px; opacity:.72; flex:0 0 auto; }
@@ -2107,16 +2108,21 @@ ${rules.join("\n")}`;
   function panBy(view, dx, dy) {
     return { scale: view.scale, x: view.x + dx, y: view.y + dy };
   }
+  function sceneCentre({ bounds, width, height }) {
+    return bounds ? { x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2 } : { x: width / 2, y: height / 2 };
+  }
   function screenToScene(view, rendered, point) {
+    const centre = sceneCentre(rendered);
     return {
-      x: (point.x - view.x) / view.scale + rendered.width / 2,
-      y: (point.y - view.y) / view.scale + rendered.height / 2
+      x: (point.x - view.x) / view.scale + centre.x,
+      y: (point.y - view.y) / view.scale + centre.y
     };
   }
   function sceneToScreen(view, rendered, point) {
+    const centre = sceneCentre(rendered);
     return {
-      x: (point.x - rendered.width / 2) * view.scale + view.x,
-      y: (point.y - rendered.height / 2) * view.scale + view.y
+      x: (point.x - centre.x) * view.scale + view.x,
+      y: (point.y - centre.y) * view.scale + view.y
     };
   }
   function selectionBounds(geometries, ids) {
@@ -2188,14 +2194,13 @@ ${rules.join("\n")}`;
     return function SceneCanvas({ rendered, scene, t, error, status = "ready", onDoubleClick }) {
       const hostRef = useRef(null);
       const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
-      const [, setHostSize] = useState({ w: 0, h: 0 });
       const [dragging, setDragging] = useState(false);
       const [selection, setSelection] = useState([]);
       const [marquee, setMarquee] = useState(null);
       const dragRef = useRef(null);
       const pointersRef = useRef(/* @__PURE__ */ new Map());
       const pinchRef = useRef(null);
-      const sizeRef = useRef({ w: 0, h: 0, fitScale: 1 });
+      const fitScaleRef = useRef(1);
       const viewRef = useRef(view);
       const fitRef = useRef(null);
       const renderedRef = useRef(rendered);
@@ -2228,8 +2233,7 @@ ${rules.join("\n")}`;
         if (box.width < 8 || box.height < 8)
           return;
         const scale = fitScaleFor(renderedRef.current, box.width, box.height);
-        sizeRef.current = { w: box.width, h: box.height, fitScale: scale };
-        setHostSize({ w: box.width, h: box.height });
+        fitScaleRef.current = scale;
         setView({ scale, x: 0, y: 0 });
       }, []);
       useEffect(() => {
@@ -2247,11 +2251,8 @@ ${rules.join("\n")}`;
             clearTimeout(pending);
           pending = setTimeout(() => {
             pending = null;
-            const box = host.getBoundingClientRect();
-            sizeRef.current = { w: box.width, h: box.height, fitScale: sizeRef.current.fitScale };
-            setHostSize({ w: box.width, h: box.height });
             const rest = viewRef.current;
-            const fitted = rest.x === 0 && rest.y === 0 && Math.abs(rest.scale - sizeRef.current.fitScale) < 1e-6;
+            const fitted = rest.x === 0 && rest.y === 0 && Math.abs(rest.scale - fitScaleRef.current) < 1e-6;
             if (fitted)
               fitRef.current?.();
           }, 60);
@@ -2407,7 +2408,8 @@ ${rules.join("\n")}`;
           }
           if (drag.mode === "marquee" && drag.moved) {
             const current = screenToScene(viewRef.current, renderedRef.current, pointOf(event));
-            const rect = marqueeRect(drag.startPoint, current);
+            const start = screenToScene(drag.startView, renderedRef.current, drag.startPoint);
+            const rect = marqueeRect(start, current);
             const picked = elementsInRect(geometriesRef.current, rect);
             setSelection((ids) => {
               const merged = new Set(event.shiftKey === true ? ids : []);
@@ -2436,11 +2438,11 @@ ${rules.join("\n")}`;
           const geometry = geometriesRef.current.find((candidate) => candidate.id === hit.id);
           if (geometry === void 0)
             return;
-          const width = Math.max(Math.abs(geometry.box.width), 24);
-          const height = Math.max(Math.abs(geometry.box.height), 24);
+          const width2 = Math.max(Math.abs(geometry.box.width), 24);
+          const height2 = Math.max(Math.abs(geometry.box.height), 24);
           const scale = Math.min(
             USER_MAX_SCALE,
-            Math.max(USER_MIN_SCALE, Math.min(rect.width / width, rect.height / height) * 0.8)
+            Math.max(USER_MIN_SCALE, Math.min(rect.width / width2, rect.height / height2) * 0.8)
           );
           const centre = sceneToScreen({ scale, x: 0, y: 0 }, renderedRef.current, {
             x: geometry.box.x + geometry.box.width / 2,
@@ -2457,11 +2459,11 @@ ${rules.join("\n")}`;
         if (host === null || bounds === null)
           return;
         const rect = host.getBoundingClientRect();
-        const width = Math.max(bounds.maxX - bounds.minX, 24);
-        const height = Math.max(bounds.maxY - bounds.minY, 24);
+        const width2 = Math.max(bounds.maxX - bounds.minX, 24);
+        const height2 = Math.max(bounds.maxY - bounds.minY, 24);
         const scale = Math.min(
           USER_MAX_SCALE,
-          Math.max(USER_MIN_SCALE, Math.min(rect.width / width, rect.height / height) * 0.8)
+          Math.max(USER_MIN_SCALE, Math.min(rect.width / width2, rect.height / height2) * 0.8)
         );
         const centre = sceneToScreen({ scale, x: 0, y: 0 }, renderedRef.current, {
           x: (bounds.minX + bounds.maxX) / 2,
@@ -2528,16 +2530,7 @@ ${rules.join("\n")}`;
         const screenView = view;
         return geometries.filter((geometry) => wanted.has(geometry.id)).map((geometry) => ({ id: geometry.id, box: geometryScreenBox(screenView, rendered, geometry) }));
       }, [geometries, rendered, selection, view]);
-      const marqueeBox = marquee === null ? null : (() => {
-        const a = sceneToScreen(view, rendered, marquee.a);
-        const b = sceneToScreen(view, rendered, marquee.b);
-        return {
-          left: Math.min(a.x, b.x),
-          top: Math.min(a.y, b.y),
-          width: Math.abs(a.x - b.x),
-          height: Math.abs(a.y - b.y)
-        };
-      })();
+      const marqueeBox = marquee && marqueeRect(marquee.a, marquee.b);
       if (rendered === null) {
         const note = () => {
           if (error !== void 0 && error !== null)
@@ -2561,6 +2554,8 @@ ${rules.join("\n")}`;
           h("div", { className: "dsh-xcal-note dsh-xcal-note-error" }, rendered.error ?? t("empty"))
         );
       }
+      const width = rendered.width * view.scale;
+      const height = rendered.height * view.scale;
       const zoomLabel = `${Math.round(view.scale * 100)}%`;
       return h(
         "div",
@@ -2582,11 +2577,10 @@ ${rules.join("\n")}`;
           { className: "dsh-xcal-viewport" },
           h("div", {
             style: {
-              width: rendered.width,
-              height: rendered.height,
-              marginLeft: -rendered.width / 2,
-              marginTop: -rendered.height / 2,
-              transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`
+              width,
+              height,
+              marginLeft: view.x - width / 2,
+              marginTop: view.y - height / 2
             },
             dangerouslySetInnerHTML: { __html: rendered.svg }
           })
@@ -2596,8 +2590,8 @@ ${rules.join("\n")}`;
             key: `sel-${entry.id}`,
             className: "dsh-xcal-sel",
             style: {
-              left: entry.box.left,
-              top: entry.box.top,
+              marginLeft: entry.box.left,
+              marginTop: entry.box.top,
               width: entry.box.width,
               height: entry.box.height,
               transform: entry.box.rotate === 0 ? void 0 : `rotate(${entry.box.rotate}rad)`
@@ -2606,7 +2600,12 @@ ${rules.join("\n")}`;
         ),
         marqueeBox === null ? null : h("div", {
           className: "dsh-xcal-marquee",
-          style: { left: marqueeBox.left, top: marqueeBox.top, width: marqueeBox.width, height: marqueeBox.height }
+          style: {
+            marginLeft: marqueeBox.minX,
+            marginTop: marqueeBox.minY,
+            width: marqueeBox.maxX - marqueeBox.minX,
+            height: marqueeBox.maxY - marqueeBox.minY
+          }
         }),
         h(
           "div",

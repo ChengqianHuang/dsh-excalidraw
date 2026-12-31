@@ -22,6 +22,8 @@ dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.0.tgz
 
 After either installation, restart DSH, open a conversation in a workspace, and select **Excalidraw** in the right sidebar. The conversation preview is read-only. Use the sidebar to edit. If the tab is missing, check that **Settings → Plugins → Excalidraw Scenes** is enabled in the active profile.
 
+**To inspect a large diagram**, double-click an element in the preview to zoom in. Double-click empty space to fit the diagram or click the zoom percentage in the lower right to return to 100%.
+
 > In [v1.0.0](https://github.com/ChengqianHuang/dsh-excalidraw/releases/tag/v1.0.0), the canvas hint applies globally. Per-conversation hints and the command to fit labels and align arrows were added after that release.
 
 ## Try the order service diagram
