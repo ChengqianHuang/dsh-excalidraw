@@ -1,5 +1,8 @@
 import { advances } from './font-advances.mjs'
 
+const DEFAULT_NODE_SIZE = 24
+const MIN_NODE_SIZE = 20
+const NODE_PADDING = 12
 const lineHeights = { 2: 1.15, 3: 1.2, 6: 1.35, 7: 1.15, 9: 1.15 }
 const positive = (value) => Number.isFinite(value) && value > 0
 
@@ -44,7 +47,9 @@ function wrap(source, size, family, limit) {
 }
 
 export function fitLabel(box, label, measure) {
-  const size = positive(label.fontSize) ? label.fontSize : 20
+  // Match the SVG renderer's legacy size fallback before measuring or wrapping.
+  const requested = positive(label.fontSize) ? label.fontSize : label.baseFontSize
+  const size = positive(requested) ? Math.max(requested, MIN_NODE_SIZE) : DEFAULT_NODE_SIZE
   const family = Number.isInteger(label.fontFamily) ? label.fontFamily : 5
   const lineHeight = positive(label.lineHeight) ? label.lineHeight : (lineHeights[family] ?? 1.25)
   const original = typeof label.originalText === 'string' && label.originalText ? label.originalText : label.text
@@ -53,7 +58,8 @@ export function fitLabel(box, label, measure) {
   // Same inscribed text region as Excalidraw, with a little spare width to
   // accommodate font substitution on a different device.
   const fraction = box.type === 'diamond' ? 0.5 : box.type === 'ellipse' ? Math.SQRT1_2 : 1
-  const limit = Math.max(size * 4, (box.width ?? 0) * fraction - 16)
+  const inset = NODE_PADDING * 2
+  const limit = Math.max(size * 4, (box.width ?? 0) * fraction - inset)
   const lines = wrap(source, size, family, limit)
   let width = 1
   for (const [line, units] of lines) {
@@ -61,12 +67,12 @@ export function fitLabel(box, label, measure) {
     width = Math.max(width, positive(live) ? live : (units * size) / 1000)
   }
   const height = lines.length * lineHeight * size
-  box.width = Math.max(box.width ?? 0, Math.ceil((width + 16) / fraction))
-  box.height = Math.max(box.height ?? 0, Math.ceil((height + 16) / fraction))
+  box.width = Math.max(box.width ?? 0, Math.ceil((width + inset) / fraction))
+  box.height = Math.max(box.height ?? 0, Math.ceil((height + inset) / fraction))
   const textAlign = label.textAlign ?? 'center',
     verticalAlign = label.verticalAlign ?? 'middle'
-  const dx = (box.width * fraction - 10 - width) / 2,
-    dy = (box.height * fraction - 10 - height) / 2
+  const dx = (box.width * fraction - inset - width) / 2,
+    dy = (box.height * fraction - inset - height) / 2
   Object.assign(label, {
     text: lines.map(([line]) => line).join('\n'),
     originalText: original,

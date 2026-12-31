@@ -320,7 +320,7 @@ test('tidy is one native edit, participates in autosave and respects a version c
   const e = await editor(t, {
     load: () => ({ elements: [
       { id: 'a', type: 'rectangle', x: 0, y: 0, width: 60, height: 20, version: 1 },
-      { id: 't', type: 'text', text: 'A\nB', containerId: 'a', version: 1 },
+      { id: 't', type: 'text', text: 'A\nB', containerId: 'a', fontSize: 14, version: 1 },
     ] }),
     write: () => { throw error('conflict') },
   })
@@ -328,7 +328,9 @@ test('tidy is one native edit, participates in autosave and respects a version c
   const update = api.updateScene
   const edits = []
   api.updateScene = (change) => { edits.push(change); update(change) }
+  assert.equal(e.elements()[1].fontSize, 14)
   assert.equal(e.state().tidyDiagram(() => 100), true)
+  assert.equal(e.elements()[1].fontSize, 20)
   assert.equal(edits.length, 1)
   assert.equal(edits[0].captureUpdate, 'IMMEDIATELY')
   assert.ok(e.elements()[0].height > 50)

@@ -7,9 +7,9 @@
       "id": "order",
       "type": "rectangle",
       "x": 40,
-      "y": 87,
+      "y": 73,
       "width": 180,
-      "height": 116,
+      "height": 144,
       "backgroundColor": "#dceafe",
       "strokeColor": "#34476a",
       "strokeWidth": 2,
@@ -40,11 +40,11 @@
     {
       "id": "torder",
       "type": "text",
-      "x": 69.99000000000001,
-      "y": 95,
-      "width": 120.02,
-      "height": 100,
-      "fontSize": 20,
+      "x": 57.988,
+      "y": 85,
+      "width": 144.024,
+      "height": 120,
+      "fontSize": 24,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -59,7 +59,7 @@
       "type": "rectangle",
       "x": 423,
       "y": 20,
-      "width": 200,
+      "width": 230,
       "height": 60,
       "backgroundColor": "#daf5eb",
       "strokeColor": "#34476a",
@@ -83,11 +83,11 @@
     {
       "id": "tstock",
       "type": "text",
-      "x": 447.42,
-      "y": 37.5,
-      "width": 151.16,
-      "height": 25,
-      "fontSize": 20,
+      "x": 447.304,
+      "y": 35,
+      "width": 181.392,
+      "height": 30,
+      "fontSize": 24,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -101,9 +101,9 @@
       "id": "e0",
       "type": "arrow",
       "x": 225,
-      "y": 116,
+      "y": 109,
       "width": 193,
-      "height": 66,
+      "height": 59,
       "points": [
         [
           0,
@@ -111,7 +111,7 @@
         ],
         [
           193,
-          -66
+          -59
         ]
       ],
       "roughness": 0,
@@ -120,12 +120,12 @@
       "strokeColor": "#3560ad",
       "startBinding": {
         "elementId": "order",
-        "focus": 0.039279,
+        "focus": -0.069926,
         "gap": 5
       },
       "endBinding": {
         "elementId": "stock",
-        "focus": 0.559322,
+        "focus": 0.563022,
         "gap": 5
       }
     },
@@ -134,7 +134,7 @@
       "type": "rectangle",
       "x": 423,
       "y": 115,
-      "width": 200,
+      "width": 230,
       "height": 60,
       "backgroundColor": "#daf5eb",
       "strokeColor": "#34476a",
@@ -158,11 +158,11 @@
     {
       "id": "tdb",
       "type": "text",
-      "x": 453.52,
-      "y": 132.5,
-      "width": 138.96,
-      "height": 25,
-      "fontSize": 20,
+      "x": 454.624,
+      "y": 130,
+      "width": 166.752,
+      "height": 30,
+      "fontSize": 24,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -209,7 +209,7 @@
       "type": "rectangle",
       "x": 423,
       "y": 210,
-      "width": 200,
+      "width": 230,
       "height": 60,
       "backgroundColor": "#daf5eb",
       "strokeColor": "#34476a",
@@ -233,11 +233,11 @@
     {
       "id": "taudit",
       "type": "text",
-      "x": 484.09000000000003,
-      "y": 227.5,
-      "width": 77.82,
-      "height": 25,
-      "fontSize": 20,
+      "x": 491.308,
+      "y": 225,
+      "width": 93.384,
+      "height": 30,
+      "fontSize": 24,
       "fontFamily": 2,
       "textAlign": "center",
       "verticalAlign": "middle",
@@ -251,9 +251,9 @@
       "id": "e2",
       "type": "arrow",
       "x": 225,
-      "y": 174,
+      "y": 181,
       "width": 193,
-      "height": 66,
+      "height": 59,
       "points": [
         [
           0,
@@ -261,7 +261,7 @@
         ],
         [
           193,
-          66
+          59
         ]
       ],
       "roughness": 0,
@@ -270,12 +270,12 @@
       "strokeColor": "#3560ad",
       "startBinding": {
         "elementId": "order",
-        "focus": -0.039279,
+        "focus": 0.069926,
         "gap": 5
       },
       "endBinding": {
         "elementId": "audit",
-        "focus": -0.559322,
+        "focus": -0.563022,
         "gap": 5
       }
     }

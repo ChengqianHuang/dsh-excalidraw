@@ -44,6 +44,56 @@ test('fit the bound label before placing arrow endpoints, without mutating input
   assert.deepEqual(repairDiagram([a, t, e, b]), [a, t, e, b])
 })
 
+test('bound node labels default to 24, floor at 20 and keep larger sizes before measuring', () => {
+  for (const [fontSize, expected] of [[undefined, 24], [0, 24], [14, 20], [20, 20], [22, 22], [32, 32]]) {
+    const label = { type: 'text', id: 't', containerId: 'a', text: '订单服务', fontSize }
+    const [a, t, arrow] = repairDiagram([box('a'), label, link('e', 'a', 'b'), box('b', 500)], (line, size) => {
+      assert.equal(size, expected)
+      return line.length * size
+    })
+    assert.equal(t.fontSize, expected)
+    assert.equal(t.width, expected * 4)
+    assert.equal(t.x, 12)
+    assert.ok(a.height >= t.height + 24)
+    assert.equal(arrow.x, a.width + arrow.startBinding.gap)
+    assert.equal(label.fontSize, fontSize)
+  }
+})
+
+test('legacy baseFontSize is respected when fontSize is absent', () => {
+  const text = { type: 'text', id: 't', containerId: 'a', text: '缓存', baseFontSize: 30 }
+  assert.equal(repairDiagram([box('a'), text])[1].fontSize, 30)
+  assert.equal(repairDiagram([box('a'), { ...text, fontSize: 16 }])[1].fontSize, 20)
+})
+
+test('node padding fits each inscribed region and repeated cleanup stays stable', () => {
+  for (const [type, fraction] of [['rectangle', 1], ['diamond', 0.5], ['ellipse', Math.SQRT1_2]]) {
+    const shape = { ...box('a'), type }
+    const label = { id: 't', type: 'text', text: '库存管理\n重试队列', containerId: 'a', fontSize: 12 }
+    const [a, t] = repairDiagram([shape, label])
+    assert.equal(t.fontSize, 20)
+    assert.ok(a.width * fraction >= t.width + 24)
+    assert.ok(a.height * fraction >= t.height + 24)
+    assert.equal(t.originalText, label.text)
+    const again = repairDiagram([a, t])
+    assert.equal(again[0], a)
+    assert.equal(again[1], t)
+  }
+})
+
+test('cleanup leaves headings, arrow captions, locked and rotated text alone', () => {
+  const text = { type: 'text', text: '说明', fontSize: 14 }
+  const labels = [
+    { ...text, id: 'heading' },
+    { ...text, id: 'caption', containerId: 'e' },
+    { ...text, id: 'locked', containerId: 'a', locked: true },
+    { ...text, id: 'rotated', containerId: 'b', angle: 0.5 },
+    { ...text, id: 'protected', containerId: 'c' },
+  ]
+  const fixed = repairDiagram([...labels, box('a'), box('b', 400), { ...box('c'), locked: true }, link('e', 'a', 'b')])
+  labels.forEach((el, i) => assert.equal(fixed[i], el))
+})
+
 test('mixed incoming and outgoing edges share a side in spatial order, independent of input order', () => {
   const input = [box('a'), box('b', 400, -40), box('c', 400, 40), link('lower', 'c', 'a'), link('upper', 'a', 'b')]
   const fixed = repairDiagram(input)

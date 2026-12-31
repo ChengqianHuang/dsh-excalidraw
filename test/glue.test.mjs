@@ -1335,7 +1335,7 @@ test('DSH import repairs inline geometry, preserves file imports and respects op
   const scene = {
     elements: [
       { id: 'a', type: 'rectangle', x: 0, y: 0, width: 130, height: 32 },
-      { id: 't', type: 'text', text: '订单服务\n校验库存\n写入订单', fontSize: 20, containerId: 'a' },
+      { id: 't', type: 'text', text: '订单服务\n校验库存\n写入订单', fontSize: 14, containerId: 'a' },
       { id: 'b', type: 'rectangle', x: 400, y: 0, width: 100, height: 60 },
       { id: 'ab', type: 'arrow', startBinding: { elementId: 'a' }, endBinding: { elementId: 'b' } },
     ],
@@ -1351,7 +1351,9 @@ test('DSH import repairs inline geometry, preserves file imports and respects op
   }
   const fixed = await read('inline', { scene })
   const [a, text, b, arrow] = fixed.elements
-  assert.ok(a.height >= text.height + 10)
+  assert.equal(text.fontSize, 20)
+  assert.ok(a.height >= text.height + 24)
+  assert.equal(scene.elements[1].fontSize, 14)
   assert.equal(arrow.x, a.x + a.width + arrow.startBinding.gap)
   assert.equal(arrow.y, a.y + a.height / 2)
   assert.equal(arrow.x + arrow.points[1][0], b.x - arrow.endBinding.gap)

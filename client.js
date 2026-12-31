@@ -1,6 +1,6 @@
 /**
  * GENERATED FILE — edit the sources under src/ and run `npm run build`.
- * sources-signature: 6b0947f7cd7d86ff
+ * sources-signature: 23f148607da7fe5a
  * Registers the dsh-excalidraw client half into DSH's browser module table.
  */
 (function () {
@@ -4182,6 +4182,9 @@ ${rules.join("\n")}`;
   };
 
   // src/core/labels.mjs
+  var DEFAULT_NODE_SIZE = 24;
+  var MIN_NODE_SIZE = 20;
+  var NODE_PADDING = 12;
   var lineHeights = { 2: 1.15, 3: 1.2, 6: 1.35, 7: 1.15, 9: 1.15 };
   var positive = (value) => Number.isFinite(value) && value > 0;
   function glyphWidth(char, table) {
@@ -4220,7 +4223,8 @@ ${rules.join("\n")}`;
     return lines;
   }
   function fitLabel(box, label, measure) {
-    const size = positive(label.fontSize) ? label.fontSize : 20;
+    const requested = positive(label.fontSize) ? label.fontSize : label.baseFontSize;
+    const size = positive(requested) ? Math.max(requested, MIN_NODE_SIZE) : DEFAULT_NODE_SIZE;
     const family = Number.isInteger(label.fontFamily) ? label.fontFamily : 5;
     const lineHeight = positive(label.lineHeight) ? label.lineHeight : lineHeights[family] ?? 1.25;
     const original = typeof label.originalText === "string" && label.originalText ? label.originalText : label.text;
@@ -4228,7 +4232,8 @@ ${rules.join("\n")}`;
       return;
     const source = original.replace(/\r\n?/g, "\n").replace(/\t/g, "        ");
     const fraction = box.type === "diamond" ? 0.5 : box.type === "ellipse" ? Math.SQRT1_2 : 1;
-    const limit = Math.max(size * 4, (box.width ?? 0) * fraction - 16);
+    const inset = NODE_PADDING * 2;
+    const limit = Math.max(size * 4, (box.width ?? 0) * fraction - inset);
     const lines = wrap(source, size, family, limit);
     let width = 1;
     for (const [line, units] of lines) {
@@ -4236,10 +4241,10 @@ ${rules.join("\n")}`;
       width = Math.max(width, positive(live) ? live : units * size / 1e3);
     }
     const height = lines.length * lineHeight * size;
-    box.width = Math.max(box.width ?? 0, Math.ceil((width + 16) / fraction));
-    box.height = Math.max(box.height ?? 0, Math.ceil((height + 16) / fraction));
+    box.width = Math.max(box.width ?? 0, Math.ceil((width + inset) / fraction));
+    box.height = Math.max(box.height ?? 0, Math.ceil((height + inset) / fraction));
     const textAlign = label.textAlign ?? "center", verticalAlign = label.verticalAlign ?? "middle";
-    const dx = (box.width * fraction - 10 - width) / 2, dy = (box.height * fraction - 10 - height) / 2;
+    const dx = (box.width * fraction - inset - width) / 2, dy = (box.height * fraction - inset - height) / 2;
     Object.assign(label, {
       text: lines.map(([line]) => line).join("\n"),
       originalText: original,

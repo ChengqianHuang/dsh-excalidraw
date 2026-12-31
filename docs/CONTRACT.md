@@ -136,6 +136,8 @@ and in the refresh body, `sessionId` first.
 
 Supply exactly one of `scene` (inline document) and `path` (workspace file). Optional `name` and `slug` retain their previous semantics. The optional boolean `optimize` defaults to true for inline documents and false for files. Pass false for verbatim geometry. No additional tool or service is required.
 
+For editable text bound to supported nodes, fitting uses a positive `fontSize` or the legacy `baseFontSize`, defaults to 24px, and raises sizes below 20px to 20px before measuring. The inscribed label area reserves 12px per side. Standalone text and arrow captions retain their sizes. The import tool suggests 28–36px for headings and 20px for arrow captions. Manual drawing and reopening stored scenes do not run this pass.
+
 The same pure geometry pass powers the editor menu. It fits explicitly bound labels before adjusting arrows. Offline sizing uses bundled Latin advance widths and a full em for CJK characters. The editor can measure the final lines with its live fonts. Unrotated rectangles, ellipses and diamonds are supported. Each bound arrow end uses an explicit target ID. Ordinary bends stay in world coordinates. Elbows use native fixed points. Fixed segments, rotated and locked arrows are skipped. No global node layout or obstacle routing is attempted. The result passes through the existing size guard, history and version checks.
 
 

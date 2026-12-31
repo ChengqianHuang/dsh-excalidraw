@@ -61,6 +61,8 @@ dsh plugin --profile desktop add ./dsh-excalidraw-plus-1.1.1.tgz
 
 打开画布左上角菜单，选择 **整理文字框与箭头**。插件会按当前字体测量绑定文字，扩展过小的未旋转矩形、菱形和椭圆，把同侧的箭头端点分开。可以用 Excalidraw 的撤销操作退回这次整理。普通折线保留手工拐点，其他节点不会自动让位，跨泳道长线仍需手动避障。
 
+整理时，框内绑定文字未指定字号则用 **24px**，小于 20px 的调至 **20px**，其他字号保留。插件会为文字四周预留 12px 空间，按新尺寸调整框和箭头。独立标题和箭头说明保留原字号。手绘或打开已有图纸时不会自动整理。
+
 通过 `excalidraw_import` 导入时，内联 `scene` 默认整理，文件 `path` 默认保留原图。可用 `optimize: true` 或 `optimize: false` 覆盖默认行为。生成图纸时，给每个元素唯一 ID，用 `containerId` 绑定文字，用 `startBinding.elementId` 和 `endBinding.elementId` 绑定箭头两端。
 
 ## 保存冲突与历史恢复

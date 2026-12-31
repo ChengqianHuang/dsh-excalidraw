@@ -61,6 +61,8 @@ Turning it off removes the hint the next time DSH builds the prompt. Existing me
 
 Open the menu in the upper left of the canvas and choose **Fit labels and align bound arrows**. The editor measures bound text with the current font, expands unrotated rectangles, diamonds, and ellipses as needed, and spaces arrow endpoints along each edge. Use Excalidraw’s undo command to revert the change. Ordinary bends stay in place. You still position neighboring shapes and route long arrows around obstacles yourself.
 
+When fitting labels, the plugin uses **24px** for missing node label sizes and raises sizes below **20px** to 20px. It preserves larger sizes, reserves 12px of space on each side, and adjusts shapes and arrows to match. Standalone headings and arrow captions keep their sizes. Drawing or opening a saved scene never runs this command automatically.
+
 For `excalidraw_import`, fitting is on by default for inline `scene` documents and off for files imported by `path`. Override either default with `optimize: true` or `optimize: false`. When generating a scene, give each element a unique ID. Bind labels with `containerId` and arrow endpoints with `startBinding.elementId` and `endBinding.elementId`.
 
 ## Save conflicts and recovery
