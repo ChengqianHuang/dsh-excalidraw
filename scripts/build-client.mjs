@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // DSH supplies React and invokes the factory. Keep the browser-only SDK lazy.
 import { sourceSignature } from './source-signature.mjs'
+import { checkClientSafety, omitHostedFirebase } from './client-safety.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
@@ -84,7 +85,7 @@ async function editorBundle() {
   if (result.outputFiles === undefined || result.outputFiles.length !== 1) {
     throw new Error('editor bundle must be exactly one file')
   }
-  return result.outputFiles[0].text
+  return omitHostedFirebase(result.outputFiles[0].text)
 }
 
 const editor = await editorBundle()
@@ -141,6 +142,7 @@ const body = [
 ].join('\n')
 
 const target = path.join(ROOT, 'client.js')
+checkClientSafety(body)
 if (/^\s*(import|export)\s/m.test(body)) throw new Error('Unexpected module syntax in client.js')
 fs.writeFileSync(target, body)
 const size = fs.statSync(target).size

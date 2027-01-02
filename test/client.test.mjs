@@ -7,6 +7,7 @@
  * browser against a scratch profile (see docs/CLIENT-NOTES.md).
  */
 import { test } from 'node:test';
+import { checkClientSafety, omitHostedFirebase } from '../scripts/client-safety.mjs';
 import { createSceneCanvas } from '../src/viewer/canvas.mjs';
 import { renderScene } from '../src/renderer.mjs';
 import { createEditorApi } from '../src/editor/api.mjs';
@@ -209,6 +210,33 @@ test('client.js registers under the package name the host requests', () => {
   assert.equal(typeof plugin.apply, 'function');
   assert.ok(Array.isArray(plugin.inject));
   assert.equal(mod.factory(() => makeReactStub()), plugin, 'materialisation is memoized');
+});
+
+test('client.js excludes upstream Firebase settings and Google API keys', () => {
+  const source = fs.readFileSync(path.join(ROOT, 'client.js'), 'utf8');
+  checkClientSafety(source);
+  assert.equal(source.includes('VITE_APP_FIREBASE_CONFIG'), false);
+});
+
+test('Firebase removal preserves adjacent SDK settings and rejects unfamiliar syntax', () => {
+  const sdk = "{a:1,VITE_APP_FIREBASE_CONFIG:'{\"apiKey\":\"placeholder\"}',b:2}";
+  assert.equal(omitHostedFirebase(sdk), '{a:1,b:2}');
+  const changed = '{a:1,VITE_APP_FIREBASE_CONFIG:getConfig(),b:2}';
+  assert.throws(() => checkClientSafety(omitHostedFirebase(changed)), /Firebase configuration/);
+});
+
+test('client build rejects credential patterns without echoing their values', () => {
+  for (const sample of [
+    'AIza' + 'x'.repeat(35),
+    'ghp_' + 'x'.repeat(36),
+    'github_pat_' + 'x'.repeat(82),
+    'npm_' + 'x'.repeat(36),
+    '-----BEGIN ' + 'RSA PRIVATE KEY-----',
+  ]) {
+    assert.throws(() => checkClientSafety(sample), (error) =>
+      error.message.startsWith('Refusing to write client.js') && !error.message.includes(sample));
+  }
+  checkClientSafety('-----BEGIN PUBLIC KEY-----');
 });
 
 test('client.js contains no module syntax and stays small', () => {

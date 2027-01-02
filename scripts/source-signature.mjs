@@ -12,7 +12,8 @@ export function sourceSignature(root, manifest) {
   const files = readdirSync(join(root, 'src'), { recursive: true, withFileTypes: true })
     .filter((file) => file.isFile() && /\.(mjs|css|json)$/.test(file.name))
     .map((file) => join(file.parentPath, file.name).slice(root.length + 1).replaceAll('\\', '/'))
-  for (const file of [...files.sort(), 'cordis.patch.yml', 'scripts/build-client.mjs', 'scripts/source-signature.mjs']) {
+  const scripts = ['scripts/build-client.mjs', 'scripts/client-safety.mjs', 'scripts/source-signature.mjs']
+  for (const file of [...files.sort(), 'cordis.patch.yml', ...scripts]) {
     add(file, readFileSync(join(root, file)))
   }
   add('bundle', Buffer.from(JSON.stringify([manifest.name, manifest.devDependencies])))
